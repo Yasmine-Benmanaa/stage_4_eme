@@ -1,0 +1,61 @@
+<div class="translate-page">
+  <header class="topbar">
+    <div class="brand">
+      <button type="button" class="btn back-btn" (click)="goBack()" title="Retour" aria-label="Retour à la sélection">
+        ←
+      </button>
+      <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+      <div class="brand-text">
+        <span class="brand-name">SmartModuleGenerator</span>
+        <span class="brand-subtitle">Traduction pédagogique FR → EN</span>
+      </div>
+    </div>
+
+    <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
+      <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
+      <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+    </button>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h1>Traduire un support de cours</h1>
+    </section>
+
+    <section class="translate-panel">
+      <div
+        class="dropzone"
+        [class.has-file]="!!fileName"
+        (click)="fileInput.click()"
+      >
+        <input
+          #fileInput
+          type="file"
+          hidden
+          accept=".txt,.doc,.docx,.pdf,.md"
+          (change)="onFileSelected($event)"
+        />
+
+        <div class="dropzone-icon">📄</div>
+        <h2>Glissez votre fichier ici</h2>
+        <p>ou cliquez pour choisir un support de cours</p>
+        <span class="formats">TXT, DOCX, PDF, MD...</span>
+      </div>
+
+      <div class="file-info" *ngIf="fileName">
+        <span class="file-name">{{ fileName }}</span>
+        <button type="button" class="btn-link" (click)="clearFile()">Supprimer</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn secondary" [disabled]="!translatedContent" (click)="onDownload()">
+          Télécharger la traduction
+        </button>
+        <button type="button" class="btn primary" [disabled]="!fileContent || translating" (click)="onTranslate()">
+          <span *ngIf="!translating">Traduire FR → EN</span>
+          <span *ngIf="translating">Traduction en cours...</span>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>

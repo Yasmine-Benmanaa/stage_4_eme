@@ -1,0 +1,70 @@
+<div class="selector-page">
+    <header class="topbar">
+        <div class="brand">
+            <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+            <div class="brand-text">
+                <span class="brand-name">SmartModuleGenerator</span>
+                <span class="brand-subtitle">Plateforme intelligente d'ingénierie pédagogique</span>
+            </div>
+        </div>
+
+        <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
+            <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
+            <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+        </button>
+    </header>
+
+    <main class="content">
+        <section class="hero">
+            <h1>Sélection des cours</h1>
+        </section>
+
+        <section class="upload-panel">
+            <div class="dropzone" [class.dragover]="isDragOver" [class.has-files]="files.length > 0"
+                (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)"
+                (click)="fileInput.click()">
+                <input #fileInput type="file" multiple hidden accept=".pdf,.doc,.docx,.txt,.ppt,.pptx"
+                    (change)="onFiles($event)" />
+
+                <div class="dropzone-icon">📁</div>
+                <h2>Glissez vos supports ici</h2>
+                <p>ou cliquez pour parcourir vos fichiers</p>
+                <span class="formats">PDF, DOCX, TXT, PPT...</span>
+            </div>
+
+            <div class="file-list" *ngIf="files.length">
+                <div class="file-list-header">
+                    <strong>{{ files.length }} fichier(s) sélectionné(s)</strong>
+                    <button type="button" class="btn-link" (click)="clearFiles()">Tout effacer</button>
+                </div>
+                <ul>
+                    <li *ngFor="let file of files; let i = index">
+                        <span class="file-name">{{ file.name }}</span>
+                        <span class="file-size">{{ formatSize(file.size) }}</span>
+                        <button type="button" class="remove-btn"
+                            (click)="removeFile(i); $event.stopPropagation()">×</button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn arrow-btn" (click)="navigateToTranslate()"
+                    title="Aller à la traduction" aria-label="Aller à la page de traduction">
+                    →
+                </button>
+                <button type="button" class="btn primary" [disabled]="!files.length || loading" (click)="generate()">
+                    <span *ngIf="!loading">Générer et télécharger</span>
+                    <span *ngIf="loading">Génération en cours...</span>
+                </button>
+            </div>
+
+            <div class="result-panel" *ngIf="result">
+                <div class="result-header">
+                    <h3>Résultat généré</h3>
+                    <span class="success-tag">Prêt au téléchargement</span>
+                </div>
+                <pre>{{ result | json }}</pre>
+            </div>
+        </section>
+    </main>
+</div>

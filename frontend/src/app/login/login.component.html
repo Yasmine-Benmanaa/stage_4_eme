@@ -1,0 +1,26 @@
+<div class="login-page">
+  <button type="button" class="theme-toggle" (click)="toggleTheme()">
+    <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
+    <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+  </button>
+
+  <div class="login-card">
+    <div class="login-header">
+      <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+      <p class="eyebrow">SmartModuleGenerator</p>
+      <h1>Connexion administrateur</h1>
+      <p class="subtitle">Accédez à la plateforme d'automatisation des fiches modules.</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="login()">
+      <label for="username">Utilisateur</label>
+      <input id="username" [(ngModel)]="username" name="username" placeholder="admin" />
+
+      <label for="password">Mot de passe</label>
+      <input id="password" [(ngModel)]="password" name="password" type="password" placeholder="admin" />
+
+      <button type="submit" class="btn primary">Se connecter</button>
+      <div class="error" *ngIf="error">{{ error }}</div>
+    </form>
+  </div>
+</div>

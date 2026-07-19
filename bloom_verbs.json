@@ -1,0 +1,72 @@
+{
+    "1": {
+        "niveau": "Mémoriser",
+        "verbes": [
+            "définir",
+            "identifier",
+            "nommer",
+            "citer",
+            "rappeler",
+            "énumérer",
+            "reconnaître"
+        ]
+    },
+    "2": {
+        "niveau": "Comprendre",
+        "verbes": [
+            "expliquer",
+            "décrire",
+            "résumer",
+            "interpréter",
+            "illustrer",
+            "classer",
+            "comparer"
+        ]
+    },
+    "3": {
+        "niveau": "Appliquer",
+        "verbes": [
+            "appliquer",
+            "utiliser",
+            "exécuter",
+            "implémenter",
+            "calculer",
+            "démontrer",
+            "manipuler"
+        ]
+    },
+    "4": {
+        "niveau": "Analyser",
+        "verbes": [
+            "analyser",
+            "différencier",
+            "examiner",
+            "organiser",
+            "contraster",
+            "décomposer"
+        ]
+    },
+    "5": {
+        "niveau": "Évaluer",
+        "verbes": [
+            "évaluer",
+            "justifier",
+            "critiquer",
+            "argumenter",
+            "valider",
+            "juger"
+        ]
+    },
+    "6": {
+        "niveau": "Créer",
+        "verbes": [
+            "concevoir",
+            "créer",
+            "développer",
+            "planifier",
+            "élaborer",
+            "produire",
+            "proposer"
+        ]
+    }
+}

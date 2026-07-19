@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartModuleGenerator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        input[type="file"] {
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 16px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Générateur de fiche de module</h1>
+    <input id="files" type="file" multiple />
+    <button onclick="uploadFiles()">Générer</button>
+    <pre id="output">En attente...</pre>
+
+    <script>
+        async function uploadFiles() {
+            const input = document.getElementById('files');
+            const files = Array.from(input.files);
+            if (!files.length) {
+                alert('Choisissez au moins un fichier');
+                return;
+            }
+
+            const formData = new FormData();
+            files.forEach((file) => formData.append('files', file));
+
+            const output = document.getElementById('output');
+            output.textContent = 'Envoi en cours...';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                output.textContent = 'Erreur : ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
