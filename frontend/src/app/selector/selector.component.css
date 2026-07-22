@@ -92,6 +92,41 @@
     box-shadow: var(--shadow);
 }
 
+.subject-name-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.subject-name-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.subject-name-field input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-muted);
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.subject-name-field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(194, 0, 0, 0.12);
+}
+
+.subject-name-field input::placeholder {
+    color: var(--text-muted);
+}
+
 .dropzone {
     border: 2px dashed #cbd5e1;
     border-radius: var(--radius);

@@ -1,6 +1,13 @@
 from app.bloom_classifier import classify_learning_outcomes, generate_aa_table, build_bloom_code
 
 
+def test_classify_interpreter_verb_at_analyze_level():
+    text = "AA4 : Interpréter une situation professionnelle complexe."
+    result = classify_learning_outcomes(text)
+    assert result["AA4"]["niveau"] == 4
+    assert result["AA4"]["nom_niveau"] == "Analyser"
+
+
 def test_classify_learning_outcomes_returns_bloom_levels():
     text = """AA1 : Définir le concept Big Data.
 AA2 : Expliquer le fonctionnement de Hadoop.

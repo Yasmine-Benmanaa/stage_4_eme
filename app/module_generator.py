@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import List
 
@@ -14,6 +15,11 @@ from .ollama_service import ask_ollama
 MAX_DOC_CHARS = 3_000
 
 
+def natural_sort_key(path: Path) -> list:
+    """Clé de tri naturel pour ordonner les fichiers selon leur numéro 1, 2, ..., 10."""
+    return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', path.name)]
+
+
 def collect_course_documents(source_path: str) -> List[tuple[str, str]]:
     """Lit plusieurs supports de cours et retourne leurs noms et textes nettoyés."""
     documents: List[tuple[str, str]] = []
@@ -22,9 +28,12 @@ def collect_course_documents(source_path: str) -> List[tuple[str, str]]:
     if source.is_file():
         documents.append((source.name, clean_text(extract_text(str(source)))))
     elif source.is_dir():
-        for file_path in sorted(source.glob("**/*")):
-            if file_path.suffix.lower() in {".pdf", ".docx", ".pptx"}:
-                documents.append((file_path.name, clean_text(extract_text(str(file_path)))))
+        file_paths = [
+            f for f in source.glob("**/*")
+            if f.is_file() and f.suffix.lower() in {".pdf", ".docx", ".pptx", ".txt", ".md"}
+        ]
+        for file_path in sorted(file_paths, key=natural_sort_key):
+            documents.append((file_path.name, clean_text(extract_text(str(file_path)))))
     else:
         raise FileNotFoundError(f"Chemin introuvable : {source_path}")
 

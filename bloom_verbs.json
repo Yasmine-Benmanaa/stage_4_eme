@@ -17,10 +17,10 @@
             "expliquer",
             "décrire",
             "résumer",
-            "interpréter",
             "illustrer",
             "classer",
-            "comparer"
+            "comparer",
+            "distinguer"
         ]
     },
     "3": {
@@ -43,7 +43,8 @@
             "examiner",
             "organiser",
             "contraster",
-            "décomposer"
+            "décomposer",
+            "interpréter"
         ]
     },
     "5": {

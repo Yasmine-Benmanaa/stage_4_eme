@@ -52,3 +52,25 @@ def test_prepare_course_text_for_llm_summarizes_long_documents(tmp_path, monkeyp
 
     assert "Résumé du document cours_long.pdf" in prepared
     assert "Document : cours_long.pdf" in prepared
+
+
+def test_collect_course_documents_natural_sort(tmp_path, monkeypatch):
+    ch10 = tmp_path / "Chapitre_10_Projet.pdf"
+    ch1 = tmp_path / "Chapitre_1_Introduction.pdf"
+    ch2 = tmp_path / "Chapitre_2_Bases.pdf"
+
+    write_sample_file(ch10, "Contenu 10")
+    write_sample_file(ch1, "Contenu 1")
+    write_sample_file(ch2, "Contenu 2")
+
+    monkeypatch.setattr(module_generator, "extract_text", lambda path: f"contenu {Path(path).name}")
+    monkeypatch.setattr(module_generator, "clean_text", lambda text: text.strip())
+
+    docs = module_generator.collect_course_documents(str(tmp_path))
+    filenames = [doc[0] for doc in docs]
+
+    assert filenames == [
+        "Chapitre_1_Introduction.pdf",
+        "Chapitre_2_Bases.pdf",
+        "Chapitre_10_Projet.pdf",
+    ]

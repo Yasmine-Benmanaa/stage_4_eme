@@ -47,15 +47,16 @@ def module_objective_prompt(course_text: str) -> str:
     """Génère l'objectif général du module."""
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Le texte ci-dessous est une synthèse/résumé de plusieurs documents de formation.
-Analyse ce texte pour produire un objectif de module global.
+Le texte ci-dessous est une synthèse de plusieurs documents de formation.
+Analyse ce texte pour produire l'OBJECTIF GLOBAL et unifié du module (fiche module), sans devenir un résumé des chapitres ni du cours.
 
 Ta mission : rédiger l'objectif général du module.
 
 Consignes :
 - Commence EXACTEMENT par : "À la fin de ce module, l'apprenant sera capable de..."
 - Écris un seul paragraphe.
-- Présente les compétences générales développées.
+- Formule des compétences globales transférables. L'objectif doit être réellement global et holistique, et ne doit absolument pas être une juxtaposition ou un résumé des chapitres.
+- Ne reprends pas les détails, exemples, sous-cas ou outils ; ceux-ci appartiennent au contenu détaillé.
 - Représente l'ensemble des thèmes abordés dans les supports de cours, de manière équilibrée, sans se concentrer sur un seul chapitre, une seule méthode ou un seul outil.
 - Ne cite aucun titre de chapitre ni nom de document.
 - Ne fais pas une liste.
@@ -101,42 +102,55 @@ def learning_outcomes_prompt(course_text: str) -> str:
     """Génère les acquis d'apprentissage selon la taxonomie de Bloom."""
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Le texte ci-dessous est une synthèse/résumé de plusieurs documents de cours.
-Analyse ces informations et génère EXACTEMENT 8 acquis d'apprentissage (AA).
+Le texte ci-dessous est une synthèse de plusieurs documents de cours.
+Analyse ces informations et génère EXACTEMENT 8 acquis d'apprentissage (AA) pour une FICHE MODULE.
 
-Ta mission : produire les acquis d'apprentissage du module au format strict suivant, sans aucune introduction, conclusion ou mise en forme Markdown supplémentaire.
+Ta mission : produire des acquis d'apprentissage orientés COMPÉTENCE, au format strict suivant, sans aucune introduction, conclusion ou mise en forme Markdown supplémentaire.
 
 Format OBLIGATOIRE (commence chaque ligne directement par AAx) :
-AA1 : [verbe Bloom] [complément précis]
-AA2 : [verbe Bloom] [complément précis]
-AA3 : [verbe Bloom] [complément précis]
-AA4 : [verbe Bloom] [complément précis]
-AA5 : [verbe Bloom] [complément précis]
-AA6 : [verbe Bloom] [complément précis]
-AA7 : [verbe Bloom] [complément précis]
-AA8 : [verbe Bloom] [complément précis]
+AA1 : [verbe Bloom] [objet d'apprentissage clair]
+AA2 : [verbe Bloom] [objet d'apprentissage clair]
+AA3 : [verbe Bloom] [objet d'apprentissage clair]
+AA4 : [verbe Bloom] [objet d'apprentissage clair]
+AA5 : [verbe Bloom] [objet d'apprentissage clair]
+AA6 : [verbe Bloom] [objet d'apprentissage clair]
+AA7 : [verbe Bloom] [objet d'apprentissage clair]
+AA8 : [verbe Bloom] [objet d'apprentissage clair]
 
 Règles impératives :
 - Commence DIRECTEMENT chaque ligne par "AA1 : ", "AA2 : ", etc.
 - N'ajoute AUCUN caractère au début de la ligne (pas de tiret, pas de puce, pas d'étoile, pas de chiffre).
 - N'écris pas de texte d'explication ou de salutations avant ou après.
-- Chaque AA commence par UN SEUL verbe d'action Bloom.
+- Chaque AA = UNE SEULE phrase TRÈS courte (maximum 15 mots).
+- Chaque AA commence par UN SEUL verbe d'action Bloom, suivi d'un objet d'apprentissage clair axé sur la compétence.
+- Chaque AA exprime une COMPÉTENCE observable, pas un résumé du contenu du cours.
+- INTERDICTION FORMELLE de reprendre des listes d'exemples, d'outils ou de détails techniques dans les AA. Pas de liste de technologies, pas de liste d'articles de loi, etc.
+- Les détails techniques appartiennent au contenu détaillé des chapitres, pas aux AA.
 - Utilise uniquement des verbes de Bloom de la liste autorisée ci-dessous.
 - N'utilise PAS de sous-listes ou de commentaires.
-- Chaque acquis doit être spécifique au contenu du module étudié.
 - Les acquis doivent être déduits uniquement des supports de cours fournis.
 - N'invente pas de notions absentes du cours.
 - Représente l'ensemble des thèmes abordés dans le module, sans privilégier un seul chapitre, une seule technologie ou une seule méthode.
-- Évite une distribution artificielle de tous les acquis au même niveau de Bloom ; varie les niveaux de manière cohérente en fonction du contenu.
-- Évite de produire huit acquis tous au même niveau ; mélange les niveaux de Bloom selon la complexité réelle des notions présentes.
+- Varie les niveaux de Bloom de manière cohérente avec la complexité des compétences visées.
+- Évite de produire huit acquis tous au même niveau ; mélange les niveaux de Bloom selon la complexité réelle des compétences.
+- Le verbe choisi doit correspondre réellement au niveau visé (ex. "interpréter" = niveau 4, "analyser" = niveau 4, "évaluer" = niveau 5).
 
 Verbes Bloom autorisés :
 - Niveau 1 (Mémoriser) : définir, identifier, nommer, citer, rappeler, énumérer, reconnaître
-- Niveau 2 (Comprendre) : expliquer, décrire, résumer, interpréter, illustrer, classer, comparer
+- Niveau 2 (Comprendre) : expliquer, décrire, résumer, illustrer, classer, comparer, distinguer
 - Niveau 3 (Appliquer) : appliquer, utiliser, exécuter, implémenter, calculer, démontrer, manipuler
-- Niveau 4 (Analyser) : analyser, différencier, examiner, organiser, contraster, décomposer
+- Niveau 4 (Analyser) : analyser, différencier, examiner, organiser, contraster, décomposer, interpréter
 - Niveau 5 (Évaluer) : évaluer, justifier, critiquer, argumenter, valider, juger
 - Niveau 6 (Créer) : concevoir, créer, développer, planifier, élaborer, produire, proposer
+
+Exemples de formulation attendue :
+- AA1 : Définir les concepts fondamentaux du domaine étudié.
+- AA4 : Analyser une situation professionnelle complexe du secteur concerné.
+- AA5 : Évaluer la pertinence d'une démarche proposée dans un cas donné.
+
+Exemples à éviter :
+- AA4 : Interpréter l'article 12, l'article 15, la loi X, le décret Y et les exceptions... (contient une liste d'exemples/détails)
+- AA2 : Comprendre tout le chapitre 3 sur... (résumé de contenu, pas une compétence)
 
 Résumé du module :
 -----------------------
@@ -147,31 +161,57 @@ Acquis d'apprentissage :
 """
 
 
-def chapters_prompt(course_text: str) -> str:
+def chapters_prompt(course_text: str, num_chapters: int = None, chapter_titles: List[str] = None) -> str:
     """Extrait le contenu détaillé par séance avec objectifs Bloom, durée et rendu."""
+    if num_chapters and num_chapters > 0:
+        seance_rule = f"- Génère EXACTEMENT {num_chapters} séance(s) au total (numérotées de 1 à {num_chapters}). Tu dois créer exactement 1 séance par chapitre/support fourni, dans l'ordre de 1 à {num_chapters}."
+    else:
+        seance_rule = "- Génère exactement le nombre de séances correspondant au nombre de chapitres fournis."
+
+    titles_rule = ""
+    if chapter_titles:
+        formatted_titles = "\n".join([f"  Séance {i+1} -> CHAPITRE: {title}" for i, title in enumerate(chapter_titles)])
+        titles_rule = f"\nTitres OBLIGATOIRES des chapitres (à réutiliser EXACTEMENT sans aucune modification pour la balise CHAPITRE:) :\n{formatted_titles}\n"
+
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Le texte ci-dessous est une synthèse/résumé de plusieurs documents de cours.
-Ton objectif est de produire un plan de séances/chapitres structuré pour la formation.
+Le texte ci-dessous est une synthèse de plusieurs documents de cours.
+Ton objectif est de produire le CONTENU DÉTAILLÉ d'une fiche module (séances/chapitres), pas un résumé global du cours.
 
-Tu dois générer de réelles séances d'apprentissage, pas un simple résumé de document.
+Règle ABSOLUE : tu ne peux utiliser QUE les informations présentes dans les documents sources.
+- N'invente JAMAIS une durée, un rendu ou une situation d'apprentissage absent du document.
+- Si une information est absente du document source, laisse le champ VIDE ou écris "Non spécifié".
+- N'ajoute JAMAIS de connaissances externes ou de valeurs par défaut inventees.
+
+Tu dois générer de réelles séances d'apprentissage structurées pour la formation.
 
 Format EXACT requis pour chaque séance (respecte scrupuleusement les balises) :
 
 SEANCE: [numéro de séance, ex: 1, 2, 3]
-CHAPITRE: [Titre du chapitre ou de la séance]
+CHAPITRE: [Titre exact d'origine du chapitre ou du support]
 OBJECTIFS:
-- [Verbe Bloom de la liste] [objectif précis]
-- [Verbe Bloom de la liste] [objectif précis]
-SITUATION: [Cours intégré / TP / Workshop / PowerPoint / Autre]
-DUREE: [ex: 1h30min / 3h / 1h30]
-RENDU: [Homework / TP / Workshop / (laisser vide si aucun)]
+- [Verbe Bloom de la liste] [objectif pédagogique court et global]
+- [Verbe Bloom de la liste] [objectif pédagogique court et global]
+CONTENU:
+- [Notion ou point technique réellement présent dans le support]
+- [Notion ou point technique réellement présent dans le support]
+SITUATION: [Cours intégré / TP / Workshop — ou laisser vide si absent du document]
+DUREE: [Uniquement si mentionnée dans le document source, sinon laisser vide]
+RENDU: [Uniquement si mentionné dans le document source, sinon laisser vide]
 ---
-
+{titles_rule}
 Règles importantes :
+- OBJECTIFS : compétences pédagogiques globales de la séance (2 à 3 objectifs maximum, phrases courtes).
+- CONTENU : détails techniques, notions, méthodes, exemples ou points de cours réellement présents dans le support correspondant.
+- Ne mets pas dans OBJECTIFS ce qui relève du CONTENU détaillé (articles, outils, étapes techniques, listes d'exemples).
 - Chaque objectif commence OBLIGATOIREMENT par un verbe d'action de Bloom.
-- Génère entre 5 et 10 séances au total couvrant l'ensemble des concepts du module.
-- Représente l'ensemble des notions essentielles présentes dans les supports, de manière équilibrée, sans te limiter à un seul chapitre, une seule technologie ou une seule partie du cours.
+{seance_rule}
+- Pour le champ CHAPITRE:, conserve IMPÉRATIVEMENT le titre d'origine exact sans le modifier, le paraphraser ou l'inventer.
+- Ne rajoute AUCUN crochet ou traduction de catégorie (ex: [Analyse], [Évaluation], [Niveau 4]) à côté des verbes d'action.
+- SITUATION : Choisis parmi [Cours intégré / TP / Workshop / Autre]. NE METS JAMAIS le type ou nom d'un fichier (ex: 'PowerPoint', 'PPT', 'PDF', 'Fichier') ; utilise 'Cours intégré' à la place.
+- DUREE : NE jamais inventer une durée. Si la durée n'est pas explicitement indiquée dans le support, écris exactement : Non spécifiée
+- RENDU : NE jamais inventer un rendu. Si le rendu n'est pas explicitement indiqué dans le support, laisse le champ vide.
+- Représente l'ensemble des notions essentielles présentes dans les supports, de manière équilibrée.
 - Répond uniquement avec les séances formatées, sans texte explicatif, introduction ou mise en forme Markdown supplémentaire.
 - Ne saute jamais la balise "---" entre les séances.
 
@@ -188,7 +228,7 @@ def evaluation_table_prompt(learning_outcomes: str) -> str:
     """Génère le tableau croisé compétences × modes d'évaluation."""
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Voici les acquis d'apprentissage du module :
+Voici les acquis d'apprentissage du module (formulations orientées compétence) :
 {learning_outcomes}
 
 Ta mission : Générer le tableau d'évaluation qui associe chaque compétence à ses modes d'évaluation.
@@ -202,14 +242,15 @@ Modes d'évaluation disponibles :
 - Project
 
 Format EXACT pour chaque entrée (respecte les balises) :
-COMPETENCE: [description courte de la compétence]
+COMPETENCE: [reformulation courte de la compétence visée]
 EVALUATION: [mode1, mode2]
 ---
 
 Règles d'attribution :
+- Reprends chaque AA comme une compétence évaluable, sans copier une liste de contenu du cours.
 - Niveau 1-2 (Mémoriser, Comprendre) → Written exam/MCQ
 - Niveau 3 (Appliquer) → TP
-- Niveau 4 (Analyser) → Report/Homework ou Project
+- Niveau 4 (Analyser, Interpréter) → Report/Homework ou Project
 - Niveau 5 (Évaluer) → Oral assessment ou Report/Homework
 - Niveau 6 (Créer) → Project ou Presentation
 - Les compétences pratiques (manipuler, implémenter) → toujours TP
@@ -220,25 +261,19 @@ Tableau d'évaluation :
 
 
 def references_prompt(course_text: str) -> str:
-    """Extrait les références bibliographiques du cours ou en suggère."""
+    """Extrait les références bibliographiques du cours ou retourne un message spécifique."""
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Analyse la synthèse/résumé de cours ci-dessous et extrait toutes les références bibliographiques mentionnées (sites web, livres, documentations, plateformes).
+Analyse la synthèse/résumé de cours ci-dessous et extrait UNIQUEMENT les références bibliographiques (sites web, livres, documentations, plateformes) qui y sont EXPLICITEMENT mentionnées.
 
-Si la synthèse ne contient pas de références explicites, propose des références clés, officielles et reconnues sur les thèmes réellement présents dans le module.
-
-Priorité de sélection :
-1. Documentation officielle
-2. Livres de référence
-3. Articles scientifiques
-4. Normes ou standards officiels si pertinents
-
-Si plusieurs thèmes ou domaines sont présents, choisis des références adaptées à l'ensemble du contenu, sans te limiter à un seul sujet.
-
-Réponds uniquement par des lignes commençant par :
-REFERENCE: [référence complète]
-
-Génère au minimum 3 références.
+Règles impératives :
+- NE propose et n'invente AUCUNE référence si elle n'est pas présente dans le texte de cours.
+- Si le texte de cours ne contient aucune référence bibliographique explicite, réponds EXACTEMENT par la phrase suivante : "Aucune référence bibliographique explicitement mentionnée" et rien d'autre.
+- Si des références sont présentes, réponds uniquement par des lignes commençant par :
+REFERENCE: [Titre ou Nom du support - Auteur/Éditeur (Année ou Lien URL)]
+- Génère entre 1 et 5 références clés au MAXIMUM.
+- Chaque référence doit être courte, claire et tenir sur une seule ligne concise (max 15 mots par référence).
+- N'ajoute pas de descriptions longues, de résumés ou de paragraphes explicatifs.
 
 Synthèse de cours :
 -----------------------
@@ -247,6 +282,24 @@ Synthèse de cours :
 
 Références bibliographiques :
 """
+
+
+def extract_chapter_title_prompt(file_name: str, content_sample: str) -> str:
+    """Demande à l'LLM d'extraire le titre pédagogique d'un chapitre à partir de son contenu."""
+    return f"""Tu es un expert en ingénierie pédagogique.
+Analyse le début du document de cours ci-dessous pour en extraire le VRAI TITRE PÉDAGOGIQUE du chapitre ou de la séance.
+
+Consignes :
+- Retourne uniquement le titre propre, sans préfixe comme "Chapitre 1 :", "Titre :", "Title:", ni guillemets.
+- Ne fais aucune phrase d'introduction ou de conclusion.
+- Si aucun titre pédagogique clair n'est présent dans le texte, retourne le nom de fichier nettoyé : {file_name.split('.')[0].replace('_', ' ').replace('-', ' ')}
+- Maximum 10 mots.
+
+Texte du document (début) :
+{content_sample[:2000]}
+
+Titre pédagogique :"""
+
 
 
 def module_consolidation_prompt(course_summaries: str) -> str:

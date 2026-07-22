@@ -7,6 +7,7 @@ de la fiche module pédagogique.
 """
 
 from typing import Dict
+import re
 
 from .module_generator import collect_course_documents, prepare_course_text_for_llm
 from .prompt_manager import (
@@ -16,9 +17,21 @@ from .prompt_manager import (
     evaluation_table_prompt,
     references_prompt,
     validate_prompt_genericity,
+    extract_chapter_title_prompt,
 )
 from .ollama_service import ask_ollama
 from .bloom_classifier import classify_learning_outcomes, generate_aa_table
+from .aa_refiner import refine_learning_outcomes_raw, apply_refined_content
+
+
+def _format_classified_for_prompt(classified: Dict) -> str:
+    lines = []
+    for aa_id in sorted(classified, key=lambda k: int(re.search(r"\d+", k).group()) if re.search(r"\d+", k) else 9999):
+        info = classified[aa_id]
+        niveau = info.get("niveau", "?")
+        content = info.get("content", "")
+        lines.append(f"{aa_id} (niveau {niveau}) : {content}")
+    return "\n".join(lines)
 
 
 def generate_complete_fiche(source_path: str, metadata: Dict) -> Dict:
@@ -70,14 +83,30 @@ def generate_complete_fiche(source_path: str, metadata: Dict) -> Dict:
 
     print("[2/6] Generation des acquis d'apprentissage (AA)...")
     aa_raw = ask_ollama(aa_prompt)
+    aa_raw = refine_learning_outcomes_raw(aa_raw.strip())
     print("   OK : Acquis generes.\n")
 
     print("[3/6] Classification Bloom des acquis...")
     classified = classify_learning_outcomes(aa_raw)
+    classified = apply_refined_content(classified)
     aa_table_md = generate_aa_table(classified)
     print(f"   OK : {len(classified)} acquis classifies selon la taxonomie de Bloom.\n")
 
-    chapters_prompt_text = chapters_prompt(merged)
+    from pathlib import Path
+    chapter_titles = []
+    for doc in documents:
+        file_name, content = doc
+        title_prompt = extract_chapter_title_prompt(file_name, content)
+        print(f"[INFO] Extraction du titre pédagogique pour {file_name}...")
+        extracted_title = ask_ollama(title_prompt).strip()
+        # Nettoyer les guillemets et préfixes possibles
+        extracted_title = extracted_title.strip('"\'')
+        if not extracted_title or "erreur ollama" in extracted_title.lower():
+            extracted_title = Path(file_name).stem.replace("_", " ").replace("-", " ")
+        print(f"   Vrai titre extrait : {extracted_title}")
+        chapter_titles.append(extracted_title)
+
+    chapters_prompt_text = chapters_prompt(merged, num_chapters=len(documents), chapter_titles=chapter_titles)
     chapters_validation = validate_prompt_genericity(chapters_prompt_text)
     if not chapters_validation["is_generic"]:
         print("[WARN] Prompt de séances contient encore des termes trop spécifiques :")
@@ -91,7 +120,7 @@ def generate_complete_fiche(source_path: str, metadata: Dict) -> Dict:
     print("   OK : Chapitres generes.\n")
 
     print("[5/6] Generation du tableau d'evaluation...")
-    eval_raw = ask_ollama(evaluation_table_prompt(aa_raw))
+    eval_raw = ask_ollama(evaluation_table_prompt(_format_classified_for_prompt(classified)))
     print("   OK : Tableau d'evaluation genere.\n")
 
     refs_prompt_text = references_prompt(merged)

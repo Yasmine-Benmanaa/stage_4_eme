@@ -16,6 +16,15 @@ from typing import Dict, List
 # PARSEURS — convertissent les sorties LLM brutes en structures Python
 # ═══════════════════════════════════════════════════════════════════════════════
 
+def clean_objective(obj: str) -> str:
+    """Nettoie les catégories ou traductions entre crochets (ex: [Analyse], [Évaluation], [Niveau 4])."""
+    cleaned = re.sub(
+        r"\[(Mémoriser|Comprendre|Appliquer|Analyser|Analyse|Évaluer|Evaluation|Évaluation|Créer|Creation|Création|Niveau\s*\d*)\]",
+        "", obj, flags=re.IGNORECASE
+    )
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
 def parse_chapters(raw: str) -> List[Dict]:
     """
     Parse le texte brut LLM du contenu détaillé par chapitre/séance.
@@ -33,6 +42,7 @@ def parse_chapters(raw: str) -> List[Dict]:
     chapters: List[Dict] = []
     current: Dict = {}
     in_objectives = False
+    in_content = False
 
     for line in raw.splitlines():
         line_stripped = line.strip()
@@ -47,21 +57,23 @@ def parse_chapters(raw: str) -> List[Dict]:
             if current.get("title") or current.get("seance"):
                 chapters.append(current)
             seance = re.sub(r"^S[EÉ]ANCE\s*:\s*", "", clean_line, flags=re.IGNORECASE).strip()
-            current = {"seance": seance, "title": "", "objectives": [], "situation": "", "duree": "", "rendu": ""}
+            current = {"seance": seance, "title": "", "objectives": [], "content_points": [], "situation": "", "duree": "", "rendu": ""}
             in_objectives = False
+            in_content = False
             continue
 
         # ── Nouveau chapitre ───────────────────────────────────
         if re.match(r"^CHAPITRE\s*:", clean_line, re.IGNORECASE):
             title = re.sub(r"^CHAPITRE\s*:\s*", "", clean_line, flags=re.IGNORECASE).strip()
             if not current:
-                current = {"seance": "", "title": title, "objectives": [], "situation": "", "duree": "", "rendu": ""}
+                current = {"seance": "", "title": title, "objectives": [], "content_points": [], "situation": "", "duree": "", "rendu": ""}
             elif current.get("title"):
                 chapters.append(current)
-                current = {"seance": "", "title": title, "objectives": [], "situation": "", "duree": "", "rendu": ""}
+                current = {"seance": "", "title": title, "objectives": [], "content_points": [], "situation": "", "duree": "", "rendu": ""}
             else:
                 current["title"] = title
             in_objectives = False
+            in_content = False
             continue
 
         # Si current n'est pas encore initialisé, on ignore les lignes orphelines
@@ -71,19 +83,30 @@ def parse_chapters(raw: str) -> List[Dict]:
         # ── Section objectifs ──────────────────────────────────
         if re.match(r"^OBJECTIFS?\s*:", clean_line, re.IGNORECASE):
             in_objectives = True
+            in_content = False
 
-        # ── Ligne d'objectif (puce) ────────────────────────────
+        elif re.match(r"^CONTENU\s*:", clean_line, re.IGNORECASE):
+            in_content = True
+            in_objectives = False
+
+        # ── Ligne d'objectif ou de contenu (puce) ────────────────────────────
         elif re.match(r"^[-•*]\s+", clean_line):
-            obj = re.sub(r"^[-•*]\s+", "", clean_line).strip()
-            if obj:
-                current["objectives"].append(obj)
-            in_objectives = True
+            item = clean_objective(re.sub(r"^[-•*]\s+", "", clean_line).strip())
+            if item:
+                if in_content:
+                    current.setdefault("content_points", []).append(item)
+                else:
+                    current["objectives"].append(item)
+            in_objectives = not in_content
 
         # ── Situation d'apprentissage / Supports ────────────────
         elif re.match(r"^(SITUATION|SUPPORT|SUPPORTS)\s*:", clean_line, re.IGNORECASE):
             val = re.sub(r"^(SITUATION|SUPPORT|SUPPORTS)\s*:\s*", "", clean_line, flags=re.IGNORECASE).strip()
+            if any(k in val.lower() for k in ["powerpoint", "ppt", "pdf", "fichier", "slide"]):
+                val = "Cours intégré"
             current["situation"] = val
             in_objectives = False
+            in_content = False
 
         # ── Durée ─────────────────────────────────────────────
         elif re.match(r"^DUR[EÉ]E\s*:", clean_line, re.IGNORECASE):
@@ -101,16 +124,35 @@ def parse_chapters(raw: str) -> List[Dict]:
                 chapters.append(current)
                 current = {}
                 in_objectives = False
+                in_content = False
 
-        # ── Continuation objectifs (ligne sans puce) ───────────
-        elif in_objectives and clean_line:
-            # Ignore si c'est une balise (ex: SITUATION: ...)
+        # ── Continuation objectifs/contenu (ligne sans puce) ───────────────
+        elif (in_objectives or in_content) and clean_line:
             if not re.match(r"^[A-ZÉÈÊÀÙ]{3,}\s*:", clean_line):
-                current["objectives"].append(clean_line)
+                item = clean_objective(clean_line)
+                if item:
+                    if in_content:
+                        current.setdefault("content_points", []).append(item)
+                    else:
+                        current["objectives"].append(item)
 
     # Dernier chapitre sans séparateur ---
     if current and (current.get("title") or current.get("seance")):
         chapters.append(current)
+
+    # Appliquer les règles de fallback pour les champs absents
+    for ch in chapters:
+        # Durée : si vide ou valeur inventée générique, marquer comme non spécifiée
+        duree = ch.get("duree", "").strip()
+        if not duree:
+            ch["duree"] = "Non spécifiée"
+        # Rendu : si vide, laisser vide (ne pas inventer)
+        rendu = ch.get("rendu", "").strip()
+        ch["rendu"] = rendu  # garde la valeur brute (vide si absent)
+        # Situation : fallback si vide
+        situation = ch.get("situation", "").strip()
+        if not situation:
+            ch["situation"] = "Cours intégré"
 
     return chapters
 
@@ -160,8 +202,13 @@ def parse_references(raw: str) -> List[str]:
       - Les préfixes REFERENCE:
       - Les listes à puces (*, -, •)
       - Les listes numérotées (1., [1], 1 -)
+    Limite les résultats aux 5 premières références concises.
     """
+    if not raw or any(k in raw.lower() for k in ["aucune référence bibliographique explicitement mentionnée", "aucune référence détectée", "aucune référence explicitement"]):
+        return []
+
     refs: List[str] = []
+
 
     for line in raw.splitlines():
         line_stripped = line.strip()
@@ -171,34 +218,36 @@ def parse_references(raw: str) -> List[str]:
         # Supprimer le gras ou l'italique Markdown
         clean_line = re.sub(r"\*\*|\*", "", line_stripped).strip()
 
+        ref_str = None
         # Si commence par REFERENCE:
         if re.match(r"^REF[EÉ]RENCE\s*:", clean_line, re.IGNORECASE):
-            ref = re.sub(r"^REF[EÉ]RENCE\s*:\s*", "", clean_line, flags=re.IGNORECASE).strip()
-            if ref:
-                refs.append(ref)
-            continue
+            ref_str = re.sub(r"^REF[EÉ]RENCE\s*:\s*", "", clean_line, flags=re.IGNORECASE).strip()
 
         # Fallback 1: Si c'est une liste numérotée (ex: "1. Hadoop Book" ou "[1] MongoDB Doc")
-        numbered_match = re.match(r"^(?:\[?\d+\]?[\.\s\-]+)\s*(.+)$", clean_line)
-        if numbered_match:
-            ref = numbered_match.group(1).strip()
-            if ref and len(ref) > 5:
-                refs.append(ref)
-            continue
+        elif re.match(r"^(?:\[?\d+\]?[\.\s\-]+)\s*(.+)$", clean_line):
+            m = re.match(r"^(?:\[?\d+\]?[\.\s\-]+)\s*(.+)$", clean_line)
+            if m:
+                ref_str = m.group(1).strip()
 
         # Fallback 2: Si c'est une puce (ex: "- Hadoop Book" ou "* MongoDB Doc")
-        bullet_match = re.match(r"^[-•*]\s+(.+)$", clean_line)
-        if bullet_match:
-            ref = bullet_match.group(1).strip()
-            if ref and len(ref) > 5:
-                refs.append(ref)
-            continue
+        elif re.match(r"^[-•*]\s+(.+)$", clean_line):
+            m = re.match(r"^[-•*]\s+(.+)$", clean_line)
+            if m:
+                ref_str = m.group(1).strip()
 
         # Fallback 3: Ligne brute si elle est assez longue
-        if len(clean_line) > 10 and not clean_line.lower().startswith(("voici", "here are", "références")):
-            refs.append(clean_line)
+        elif len(clean_line) > 10 and not clean_line.lower().startswith(("voici", "here are", "références", "reference")):
+            ref_str = clean_line
 
-    return refs
+        if ref_str and len(ref_str) > 3:
+            # Raccourcir si la ligne de référence est exagérément longue (> 120 caractères)
+            if len(ref_str) > 120:
+                ref_str = ref_str[:117] + "..."
+            if ref_str not in refs:
+                refs.append(ref_str)
+
+    # Limiter à 5 références au maximum
+    return refs[:5]
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -254,7 +303,7 @@ def format_chapters(chapters: List[Dict]) -> str:
     Formate le contenu détaillé par chapitre et séance.
 
     Chaque chapitre génère un bloc :
-        ### Séance X - Chapitre : Titre
+        ### Séance X – Chapitre X : Titre
           - Objectif 1
           - Objectif 2
         | Situation | Cours intégré |
@@ -266,25 +315,15 @@ def format_chapters(chapters: List[Dict]) -> str:
 
     lines: List[str] = []
     for i, ch in enumerate(chapters, 1):
-        title = ch.get("title", "")
-        seance = ch.get("seance", "")
+        seance_num = str(i)
+        title_raw = ch.get("title", "")
+        # Nettoyer le préfixe "Chapitre X :" du titre pour éviter la répétition
+        clean_title = re.sub(r"^(?:[Cc]hapitre|[Cc]hap|[Cc]h)\s*\d*[\s:\-]*", "", title_raw).strip()
+        if not clean_title:
+            clean_title = title_raw.strip()
 
-        header_parts = []
-        if seance:
-            header_parts.append(f"Séance {seance}")
-        else:
-            header_parts.append(f"Séance {i}")
-
-        if title:
-            # Éviter la duplication "Chapitre Y : Chapitre Y : ..."
-            if not re.match(r"^[Cc]hapitre\s+\d+", title):
-                header_parts.append(f"Chapitre : {title}")
-            else:
-                header_parts.append(title)
-        else:
-            header_parts.append("Chapitre non spécifié")
-
-        lines.append(f"### {' - '.join(header_parts)}")
+        header_text = f"Séance {seance_num} – Chapitre {seance_num}" + (f" : {clean_title}" if clean_title else "")
+        lines.append(f"### {header_text}")
         lines.append("")
 
         for obj in ch.get("objectives", []):
@@ -292,6 +331,13 @@ def format_chapters(chapters: List[Dict]) -> str:
 
         if not ch.get("objectives"):
             lines.append("  *Aucun objectif extrait.*")
+
+        content_points = ch.get("content_points", [])
+        if content_points:
+            lines.append("")
+            lines.append("**Contenu détaillé :**")
+            for point in content_points:
+                lines.append(f"  - {point}")
 
         lines.append("")
         lines.append(f"| **Situation(s) d'apprentissage** | {ch.get('situation', '')} |")
@@ -337,13 +383,14 @@ def format_evaluation_table(entries: List[Dict]) -> str:
 
 def format_references(refs: List[str]) -> str:
     """Formate les références bibliographiques."""
-    if not refs:
-        return "*Aucune référence détectée.*"
+    if not refs or any("aucune" in r.lower() and "référence" in r.lower() and "explicitement" in r.lower() for r in refs):
+        return "Aucune référence bibliographique explicitement mentionnée"
 
     lines = ["| Références bibliographiques |", "|---|"]
     for ref in refs:
         lines.append(f"| {ref} |")
     return "\n".join(lines)
+
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -381,8 +428,9 @@ def format_fiche_module(fiche_data: Dict) -> str:
     lines: List[str] = []
 
     # ── 1. ENTÊTE ─────────────────────────────────────────────────────────────
+    # Titre principal = nom de la matière uniquement
     lines += [
-        f"# Module : {module_name}",
+        f"# {module_name}",
         f"**Dernière mise à jour :** {meta.get('last_update', '')}",
         "",
         "| Code | HE | HNE | ECTS |",

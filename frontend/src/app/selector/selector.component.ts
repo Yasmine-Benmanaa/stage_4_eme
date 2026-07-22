@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService } from '../services/api.service';
 import { ThemeService } from '../services/theme.service';
@@ -7,12 +8,13 @@ import { ThemeService } from '../services/theme.service';
 @Component({
     selector: 'app-selector',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, FormsModule],
     templateUrl: './selector.component.html',
     styleUrls: ['./selector.component.css']
 })
 export class SelectorComponent {
     files: File[] = [];
+    subjectName: string = '';
     result: any = null;
     loading = false;
     isDragOver = false;
@@ -31,10 +33,16 @@ export class SelectorComponent {
         this.router.navigate(['/translate']);
     }
 
+    private sortFiles(files: File[]): File[] {
+        return [...files].sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+        );
+    }
+
     onFiles(event: Event) {
         const input = event.target as HTMLInputElement;
         if (input.files?.length) {
-            this.files = [...this.files, ...Array.from(input.files)];
+            this.files = this.sortFiles([...this.files, ...Array.from(input.files)]);
             input.value = '';
         }
     }
@@ -53,7 +61,7 @@ export class SelectorComponent {
         event.preventDefault();
         this.isDragOver = false;
         if (event.dataTransfer?.files?.length) {
-            this.files = [...this.files, ...Array.from(event.dataTransfer.files)];
+            this.files = this.sortFiles([...this.files, ...Array.from(event.dataTransfer.files)]);
         }
     }
 
@@ -74,20 +82,17 @@ export class SelectorComponent {
 
     async generate() {
         if (!this.files.length) return;
+        if (!this.subjectName.trim()) {
+            alert('Veuillez saisir le nom de la matière avant de générer.');
+            return;
+        }
         this.loading = true;
         this.result = null;
         try {
-            const res = await this.api.generate(this.files);
-            this.result = res;
-
-            const firstFile = this.files[0];
-            const baseName = firstFile.name.substring(0, firstFile.name.lastIndexOf('.')) || 'module';
-            const cleanName = baseName.toLowerCase().replace(/[^a-z0-9_]/gi, '_');
-            const downloadName = `fiche_module_${cleanName}.md`;
-
-            const markdownContent = res.markdown || '';
-            const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
-            const url = window.URL.createObjectURL(blob);
+            const zipBlob = await this.api.generateDownload(this.files, this.subjectName.trim());
+            const cleanName = this.subjectName.trim().toLowerCase().replace(/[^a-z0-9]/gi, '_');
+            const downloadName = `fiche_module_${cleanName}.zip`;
+            const url = window.URL.createObjectURL(zipBlob);
             const a = document.createElement('a');
             a.href = url;
             a.download = downloadName;
