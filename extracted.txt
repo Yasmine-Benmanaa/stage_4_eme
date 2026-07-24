@@ -1,0 +1,176 @@
+Module : Initiation à l’informatique Décisionnelle 
+Dernière mise à jour : 27/01/2025 
+Code 
+HE 
+HNE 
+ECTS 
+21h 
+2 
+Responsable Module 
+Lilia Gossa 
+Enseignants–
+Intervenants 
+Lilia Gossa ,Zoulaikha ouali ,Seifeddine Nagra ,Amine Bouzouita, Wiem 
+Baazouzi 
+Unité pédagogique 
+UP BD 
+Unité 
+d’enseignement 
+Prérequis 
+Python 
+Niveaux et Options 
+4 ERP-BI 
+Objectif du module : 
+À la fin de ce module, l’apprenant sera capable de comprendre les bases des systèmes ERP (Enterprise Resource Planning) et 
+CRM (Customer Relationship Management), d’analyser les besoins organisationnels et les problématiques spécifiques, de 
+concevoir des solutions adaptées à différents cas d’usage en s’appuyant sur des outils ERP/CRM, et d'utiliser un ERP pour des 
+opérations de base, y compris la personnalisation de modules via des outils low-code. 
+Mode d’évaluation : 
+La moyenne de ce module est calculée comme suit : 
+Moyenne = 60% Projet + 40% CC 
+Acquis d’apprentissage : 
+à la validation de ce module l’étudiant sera capable de : 
+ 
+AA 
+Acquis d’apprentissage 
+Niveau d’approfondissement (*) 
+AA1 
+Définir les concepts de base des systèmes ERP et CRM 
+1,2 
+AA2 
+Analyser les besoins organisationnels pour choisir la 
+solution ERP et/ou CRM adéquate 
+2,3 
+ 
+AA3 
+Comprendre et appliquer les principes d'intégration et 
+d'interopérabilité entre les solutions ERP, CRM 
+4 
+ 
+AA4 
+Utiliser les modules CRM et ERP d’Odoo 
+3 
+ 
+AA5 
+Créer un module personnalisé en utilisant Odoo Studio 
+5,6 
+AA6 
+Concevoir une solution adaptée à un cas d’usage 
+spécifique en s'appuyant sur des outils ERP/CRM. 
+4,6 
+* : (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer). 
+Contenu détaillé 
+Séance 1 : AA1 Introduction aux ERP 
+✓ 
+Comprendre la notion d’ERP et ses applications 
+✓ 
+Identifier les caractéristiques des systèmes ERP 
+Situation(s) 
+d’apprentissage 
+Cours
+Durée 
+3h
+Rendu(s) 
+TD
+Séance 2 :AA1/AA2 Introduction aux CRM 
+ 
+✓ Comprendre la notion de CRM et ses applications dans la gestion de la relation client. 
+✓ Identifier les caractéristiques des systèmes CRM. 
+✓ Analyser les besoins organisationnels pour déterminer si l’entreprise a besoin d’un ERP ou d’un CRM 
+Situation(s) 
+d’apprentissage 
+Cours 
+Durée 
+3h 
+Rendu(s) 
+TD/Certification 
+Séance 3: AA3 : Intégration ERP&CRM 
+ 
+✓ Identifier les différentes stratégies d’implémentation des ERP dans un écosystème d’entreprise. 
+✓ Détecter les défis potentiels associés à cette migration 
+Situation(s) 
+d’apprentissage 
+Cours 
+Durée 
+3h 
+Rendu(s) 
+TD 
+Séance 4: AA4 : Découverte d’Odoo 
+ 
+✓ Découvrir les modules de base d’Odoo pour ERP/CRM. 
+✓ Utiliser les modules pour des opérations commerciales simples 
+Situation(s) 
+d’apprentissage 
+Workshop intégré 
+Durée 
+3h 
+Rendu(s) 
+Workshop 
+Séance 5 : AA5: Utilisation d’Odoo Studio (Low Code) 
+ 
+✓ Apprendre à personnaliser des modules en utilisant Odoo Studio. 
+✓ Créer un module commercial basique. 
+Situation(s) 
+d’apprentissage 
+Workshop intégré 
+Durée 
+3h
+Rendu(s) 
+Workshop 
+Séance 6 : AA6 
+ 
+✓ 
+Détecter les problèmes organisationnels de l’entreprise cible et identifier leurs besoins. 
+✓ 
+Elaborer un plan pour résoudre les problèmes identifiés en utilisant les outils étudiés. 
+✓ 
+Application pratique sur le mini projet 
+Situation(s) 
+d’apprentissage 
+APP 
+Durée 
+3h
+Rendu(s) 
+Mini projet 
+Séance 7 : AA6 :Validation 
+ 
+✓ 
+Evaluer la qualité de la solution proposée 
+Situation(s) 
+d’apprentissage 
+APP 
+Durée 
+3h
+Rendu(s) 
+Mini projet 
+ 
+Évaluation 
+orale 
+écrite 
+QCM 
+Rapport 
+Devoir 
+TP 
+Projet 
+Définir les concepts de base des 
+systèmes ERP et CRM 
+X 
+X 
+Analyser un cas d’usage et détecter les 
+problématiques organisationnelles 
+X 
+Concevoir et personnaliser une solution 
+adaptée avec des outils ERP/CRM 
+X 
+X 
+Utiliser les modules d’Odoo pour des 
+opérations simples 
+X 
+X 
+Créer un module personnalisé avec 
+Odoo Studio (low-code) 
+X 
+X 
+Qualité de la présentation et de la 
+restitution des travaux 
+X 

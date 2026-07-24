@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pathlib import Path
@@ -8,7 +8,8 @@ import os
 import tempfile
 from app.fiche_generator import generate_complete_fiche
 from app.output_formatter import format_fiche_module
-from app.pdf_word_generator import generate_zip_bundle
+from app.pdf_word_generator import generate_zip_bundle, generate_pdf, generate_docx
+from app.translator import translate_file, translate_text, generate_translation_pdf, translate_fiche_data, generate_translation_zip
 
 app = FastAPI(title="SmartModuleGenerator API")
 
@@ -38,6 +39,113 @@ def extract_subject_name(filename: str) -> str:
 @app.get("/")
 def root():
     return {"message": "SmartModuleGenerator API is running"}
+
+
+SUPPORTED_TRANSLATION_EXTENSIONS = {".pdf", ".docx", ".pptx", ".txt", ".md"}
+
+
+import json
+
+
+@app.post("/translate")
+async def translate_course(file: UploadFile = File(...)):
+    """Traduit un support de cours FR → EN via LLM (traduction pédagogique)."""
+    suffix = Path(file.filename or "").suffix.lower()
+    if suffix not in SUPPORTED_TRANSLATION_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Format non supporté : {suffix or 'inconnu'}",
+        )
+
+    temp_dir = tempfile.mkdtemp(dir=str(UPLOAD_DIR))
+    temp_path = Path(temp_dir) / (file.filename or f"upload{suffix}")
+
+    try:
+        with temp_path.open("wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+
+        if suffix in {".txt", ".md"}:
+            raw = temp_path.read_text(encoding="utf-8", errors="replace")
+            translated = translate_text(raw)
+        else:
+            translated = translate_file(str(temp_path))
+
+        is_fiche = isinstance(translated, dict)
+        return {
+            "success": True, 
+            "translated": json.dumps(translated) if is_fiche else translated,
+            "is_fiche": is_fiche
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+@app.post("/translate-download-pdf")
+async def translate_download_pdf(
+    text: str = Form(...), 
+    filename: str = Form(""),
+    is_fiche: bool = Form(False)
+):
+    """Génère un PDF à partir du texte traduit OU d'un fiche_data JSON."""
+    if not text.strip():
+        raise HTTPException(status_code=400, detail="Aucun texte traduit à exporter.")
+
+    stem = Path(filename or "cours").stem or "cours"
+    title = stem.replace("_", " ").replace("-", " ")
+    
+    if is_fiche:
+        try:
+            input_data = json.loads(text)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Invalid fiche JSON: {e}")
+    else:
+        input_data = text
+
+    pdf_bytes = generate_translation_pdf(input_data, title=f"{title} (EN)")
+
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", stem).strip("_") or "cours"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_name}_en.pdf"',
+        },
+    )
+
+
+@app.post("/translate-download-zip")
+async def translate_download_zip(
+    text: str = Form(...), 
+    filename: str = Form(""),
+    is_fiche: bool = Form(False)
+):
+    """Génère un ZIP contenant le PDF et le DOCX à partir du texte traduit OU d'un fiche_data JSON."""
+    if not text.strip():
+        raise HTTPException(status_code=400, detail="Aucun texte traduit à exporter.")
+
+    stem = Path(filename or "cours").stem or "cours"
+    title = stem.replace("_", " ").replace("-", " ")
+    
+    if is_fiche:
+        try:
+            input_data = json.loads(text)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Invalid fiche JSON: {e}")
+    else:
+        input_data = text
+        
+    zip_bytes = generate_translation_zip(input_data, title=f"{title} (EN)")
+
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", stem).strip("_") or "cours"
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_name}_en.zip"',
+        },
+    )
 
 
 @app.post("/generate")
@@ -153,3 +261,98 @@ async def generate_download(files: list[UploadFile] = File(...), subject_name: s
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+@app.post("/translate-fiche")
+async def translate_fiche_endpoint(fiche_data: dict = Body(...)):
+    """Translate fiche data to English and return translated data + markdown."""
+    try:
+        translated_fiche = translate_fiche_data(fiche_data)
+        translated_markdown = format_fiche_module(translated_fiche, language="en")
+        return {
+            "success": True,
+            "result": translated_fiche,
+            "markdown": translated_markdown
+        }
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/translate-fiche-download-pdf")
+async def translate_fiche_download_pdf(request_body: dict = Body(...)):
+    """Translate fiche data and return English PDF. Request body: {"fiche_data": ..., "base_name": "fiche_module"}."""
+    try:
+        fiche_data = request_body.get("fiche_data")
+        base_name = request_body.get("base_name", "fiche_module")
+        if not fiche_data:
+            raise HTTPException(status_code=400, detail="Missing fiche_data in request body")
+        translated_fiche = translate_fiche_data(fiche_data)
+        pdf_bytes = generate_pdf(translated_fiche, language="en")
+        safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", base_name).strip("_") or "fiche_module"
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="{safe_name}_en.pdf"',
+            },
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/translate-fiche-download-docx")
+async def translate_fiche_download_docx(request_body: dict = Body(...)):
+    """Translate fiche data and return English DOCX. Request body: {"fiche_data": ..., "base_name": "fiche_module"}."""
+    try:
+        fiche_data = request_body.get("fiche_data")
+        base_name = request_body.get("base_name", "fiche_module")
+        if not fiche_data:
+            raise HTTPException(status_code=400, detail="Missing fiche_data in request body")
+        translated_fiche = translate_fiche_data(fiche_data)
+        docx_bytes = generate_docx(translated_fiche, language="en")
+        safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", base_name).strip("_") or "fiche_module"
+        return Response(
+            content=docx_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="{safe_name}_en.docx"',
+            },
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/translate-fiche-download-zip")
+async def translate_fiche_download_zip(request_body: dict = Body(...)):
+    """Translate fiche data and return English ZIP (PDF+DOCX). Request body: {"fiche_data": ..., "base_name": "fiche_module"}."""
+    try:
+        fiche_data = request_body.get("fiche_data")
+        base_name = request_body.get("base_name", "fiche_module")
+        if not fiche_data:
+            raise HTTPException(status_code=400, detail="Missing fiche_data in request body")
+        translated_fiche = translate_fiche_data(fiche_data)
+        zip_bytes = generate_zip_bundle(translated_fiche, base_name=base_name, language="en")
+        safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", base_name).strip("_") or "fiche_module"
+        return Response(
+            content=zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": f'attachment; filename="{safe_name}_en.zip"',
+            },
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc)) from exc

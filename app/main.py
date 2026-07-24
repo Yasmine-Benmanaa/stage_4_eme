@@ -30,20 +30,20 @@ from app.output_formatter import format_fiche_module
 # ══════════════════════════════════════════════════════════════════════════════
 
 MODULE_METADATA = {
-    "module_name":        "Advanced BigData",
-    "last_update":        "Septembre 2025",
-    "code":               "INFABD-01",
-    "he":                 "42h",
+    "module_name":        "",
+    "last_update":        "",
+    "code":               "",
+    "he":                 "",
     "hne":                "",
     "ects":               "",
-    "responsable":        "Rim Bouhaouel (rim.bouhaouel@esprit.tn)",
-    "enseignants":        "Rim Bouhaouel, Manel Khamessi, Nesrine Bouazizi, Mariem Glaa, "
-                          "Lilia Gossa, Noura Abddaoui, Med Amine Bouzouita, Jihene Jebri, "
-                          "Marouan Raddaoui",
-    "unite_pedagogique":  "GL-BD",
-    "unite_enseignement": "Informatique Décisionnelle",
-    "prerequis":          "Base de données, Python, Java",
-    "niveaux":            "4ème ERP-BI, 4ème DS, 4ème SAE, 4ème TWIN",
+    "responsable":        "",
+    "enseignants":        " "
+                          " "
+                          "",
+    "unite_pedagogique":  "",
+    "unite_enseignement": "",
+    "prerequis":          "",
+    "niveaux":            "",
 }
 
 # Dossier source contenant les PDFs du module

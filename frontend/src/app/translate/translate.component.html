@@ -23,18 +23,8 @@
     </section>
 
     <section class="translate-panel">
-      <div
-        class="dropzone"
-        [class.has-file]="!!fileName"
-        (click)="fileInput.click()"
-      >
-        <input
-          #fileInput
-          type="file"
-          hidden
-          accept=".txt,.doc,.docx,.pdf,.md"
-          (change)="onFileSelected($event)"
-        />
+      <div class="dropzone" [class.has-file]="!!fileName" (click)="fileInput.click()">
+        <input #fileInput type="file" hidden accept=".txt,.doc,.docx,.pdf,.md" (change)="onFileSelected($event)" />
 
         <div class="dropzone-icon">📄</div>
         <h2>Glissez votre fichier ici</h2>
@@ -47,15 +37,20 @@
         <button type="button" class="btn-link" (click)="clearFile()">Supprimer</button>
       </div>
 
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
       <div class="actions">
-        <button type="button" class="btn secondary" [disabled]="!translatedContent" (click)="onDownload()">
-          Télécharger la traduction
+        <button type="button" class="btn secondary" [disabled]="!translatedContent || downloading"
+          (click)="onDownload()">
+          <span *ngIf="!downloading">Télécharger la traduction (PDF)</span>
+          <span *ngIf="downloading">Génération du PDF...</span>
         </button>
-        <button type="button" class="btn primary" [disabled]="!fileContent || translating" (click)="onTranslate()">
+        <button type="button" class="btn primary" [disabled]="!selectedFile || translating" (click)="onTranslate()">
           <span *ngIf="!translating">Traduire FR → EN</span>
           <span *ngIf="translating">Traduction en cours...</span>
         </button>
       </div>
+
     </section>
   </main>
 </div>

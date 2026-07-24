@@ -181,6 +181,12 @@
   flex-shrink: 0;
 }
 
+.error-message {
+  margin-top: 12px;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
 .actions {
   margin-top: 24px;
   display: flex;

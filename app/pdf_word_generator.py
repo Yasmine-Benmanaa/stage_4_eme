@@ -110,16 +110,88 @@ def _make_red_bar(text: str, styles) -> Table:
     return t
 
 
-def generate_pdf(fiche_data: Dict) -> bytes:
+def generate_pdf(fiche_data: Dict, language: str = "fr") -> bytes:
     """
     Génère un PDF conforme au design ESPRIT.
 
     Args:
         fiche_data: Dictionnaire produit par generate_complete_fiche()
+        language: "fr" pour français, "en" pour anglais (défaut: "fr")
 
     Returns:
         Contenu binaire du fichier PDF
     """
+    # Définir les labels en fonction de la langue
+    labels = {
+        "fr": {
+            "fiche_module": "Fiche Module",
+            "last_update": "Dernière mise à jour",
+            "code": "Code",
+            "he": "HE",
+            "hne": "HNE",
+            "ects": "ECTS",
+            "responsable": "Responsable Module",
+            "enseignants": "Enseignants – Intervenants",
+            "unite_pedagogique": "Unité pédagogique",
+            "unite_enseignement": "Unité d'enseignement",
+            "prerequis": "Prérequis",
+            "niveaux_options": "Niveaux et Options",
+            "objective": "Objectif du module",
+            "mode_eval": "Mode d'évaluation",
+            "moyenne_text": "La moyenne de ce module est calculée comme suit :",
+            "learning_outcomes": "Acquis d'apprentissage",
+            "lo_text": "À la validation de ce module l'étudiant sera capable de :",
+            "level": "Niveau (*)",
+            "bloom_note": "* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)",
+            "detailed_content": "Contenu détaillé",
+            "session": "Séance",
+            "chapter": "Chapitre",
+            "situation": "Situation(s) d'apprentissage",
+            "duration": "Durée",
+            "output": "Rendu(s)",
+            "no_chapters": "Aucun chapitre extrait.",
+            "evaluation": "Évaluation",
+            "competence": "Compétence",
+            "no_eval": "Tableau d'évaluation non généré.",
+            "references": "Références bibliographiques",
+            "no_refs": "Aucune référence bibliographique explicitement mentionnée",
+        },
+        "en": {
+            "fiche_module": "Module Sheet",
+            "last_update": "Last update",
+            "code": "Code",
+            "he": "HE",
+            "hne": "HNE",
+            "ects": "ECTS",
+            "responsable": "Module Manager",
+            "enseignants": "Teachers – Instructors",
+            "unite_pedagogique": "Pedagogical Unit",
+            "unite_enseignement": "Teaching Unit",
+            "prerequis": "Prerequisites",
+            "niveaux_options": "Levels and Options",
+            "objective": "Module Objective",
+            "mode_eval": "Evaluation Mode",
+            "moyenne_text": "The average for this module is calculated as follows:",
+            "learning_outcomes": "Learning Outcomes",
+            "lo_text": "Upon completion of this module, the student will be able to:",
+            "level": "Level (*)",
+            "bloom_note": "* (1: Remember, 2: Understand, 3: Apply, 4: Analyze, 5: Evaluate, 6: Create)",
+            "detailed_content": "Detailed Content",
+            "session": "Session",
+            "chapter": "Chapter",
+            "situation": "Learning Situation(s)",
+            "duration": "Duration",
+            "output": "Output(s)",
+            "no_chapters": "No chapters extracted.",
+            "evaluation": "Evaluation",
+            "competence": "Competence",
+            "no_eval": "Evaluation table not generated.",
+            "references": "Bibliographic References",
+            "no_refs": "No bibliographic references explicitly mentioned",
+        }
+    }
+    lbl = labels.get(language, labels["fr"])  # Fallback sur français si langue invalide
+
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(
         buffer,
@@ -163,17 +235,17 @@ def generate_pdf(fiche_data: Dict) -> bytes:
             pass
 
     elements.append(Spacer(1, 5 * mm))
-    elements.append(Paragraph(f"Fiche Module : {module_name}", title_style))
+    elements.append(Paragraph(f"{lbl['fiche_module']} : {module_name}", title_style))
     elements.append(Spacer(1, 3 * mm))
-    elements.append(Paragraph("Dernière mise à jour : ___/___/______", normal))
+    elements.append(Paragraph(f"{lbl['last_update']} : ___/___/______", normal))
     elements.append(Spacer(1, 5 * mm))
 
     # ── 2. Tableau Code / HE / HNE / ECTS ────────────────────────────────
     code_header = [
-        Paragraph("<b>Code</b>", white_hdr),
-        Paragraph("<b>HE</b>", white_hdr),
-        Paragraph("<b>HNE</b>", white_hdr),
-        Paragraph("<b>ECTS</b>", white_hdr),
+        Paragraph(f"<b>{lbl['code']}</b>", white_hdr),
+        Paragraph(f"<b>{lbl['he']}</b>", white_hdr),
+        Paragraph(f"<b>{lbl['hne']}</b>", white_hdr),
+        Paragraph(f"<b>{lbl['ects']}</b>", white_hdr),
     ]
     code_values = ["", "", "", ""]  # Vide — l'utilisateur remplit
 
@@ -194,12 +266,12 @@ def generate_pdf(fiche_data: Dict) -> bytes:
 
     # ── 3. Tableau de métadonnées (valeurs vides) ─────────────────────────
     metadata_rows = [
-        "Responsable Module",
-        "Enseignants – Intervenants",
-        "Unité pédagogique",
-        "Unité d'enseignement",
-        "Prérequis",
-        "Niveaux et Options",
+        lbl["responsable"],
+        lbl["enseignants"],
+        lbl["unite_pedagogique"],
+        lbl["unite_enseignement"],
+        lbl["prerequis"],
+        lbl["niveaux_options"],
     ]
 
     meta_data = []
@@ -222,7 +294,7 @@ def generate_pdf(fiche_data: Dict) -> bytes:
     elements.append(Spacer(1, 8 * mm))
 
     # ── 4. Objectif du module ─────────────────────────────────────────────
-    elements.append(_make_red_bar("Objectif du module", styles))
+    elements.append(_make_red_bar(lbl["objective"], styles))
     elements.append(Spacer(1, 3 * mm))
     objective = fiche_data.get("objective", "")
     for line in objective.split('\n'):
@@ -234,27 +306,23 @@ def generate_pdf(fiche_data: Dict) -> bytes:
     elements.append(Spacer(1, 6 * mm))
 
     # ── 5. Mode d'évaluation ──────────────────────────────────────────────
-    elements.append(_make_red_bar("Mode d'évaluation", styles))
+    elements.append(_make_red_bar(lbl["mode_eval"], styles))
     elements.append(Spacer(1, 3 * mm))
-    elements.append(Paragraph(
-        "La moyenne de ce module est calculée comme suit :", normal
-    ))
+    elements.append(Paragraph(lbl["moyenne_text"], normal))
     elements.append(Spacer(1, 6 * mm))
 
     # ── 6. Acquis d'apprentissage ─────────────────────────────────────────
-    elements.append(_make_red_bar("Acquis d'apprentissage", styles))
+    elements.append(_make_red_bar(lbl["learning_outcomes"], styles))
     elements.append(Spacer(1, 3 * mm))
-    elements.append(Paragraph(
-        "À la validation de ce module l'étudiant sera capable de :", normal
-    ))
+    elements.append(Paragraph(lbl["lo_text"], normal))
     elements.append(Spacer(1, 3 * mm))
 
     classified = fiche_data.get("classified_outcomes", {})
     if classified:
         aa_header = [
             Paragraph("<b>Code</b>", white_hdr),
-            Paragraph("<b>Acquis d'apprentissage</b>", white_hdr),
-            Paragraph("<b>Niveau (*)</b>", white_hdr),
+            Paragraph(f"<b>{lbl['learning_outcomes']}</b>", white_hdr),
+            Paragraph(f"<b>{lbl['level']}</b>", white_hdr),
         ]
         aa_rows = [aa_header]
 
@@ -282,16 +350,12 @@ def generate_pdf(fiche_data: Dict) -> bytes:
         ]))
         elements.append(aa_table)
         elements.append(Spacer(1, 2 * mm))
-        elements.append(Paragraph(
-            "<i>* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, "
-            "4 : Analyser, 5 : Évaluer, 6 : Créer)</i>",
-            small_style,
-        ))
+        elements.append(Paragraph(f"<i>{lbl['bloom_note']}</i>", small_style))
 
     elements.append(Spacer(1, 6 * mm))
 
     # ── 7. Contenu détaillé ───────────────────────────────────────────────
-    elements.append(_make_red_bar("Contenu détaillé", styles))
+    elements.append(_make_red_bar(lbl["detailed_content"], styles))
     elements.append(Spacer(1, 3 * mm))
 
     chapters_raw = fiche_data.get("chapters_raw", "")
@@ -306,9 +370,9 @@ def generate_pdf(fiche_data: Dict) -> bytes:
                 clean_title = title_raw.strip()
 
             if clean_title:
-                header_text = f"Séance {seance_num} – Chapitre {seance_num} : {clean_title}"
+                header_text = f"{lbl['session']} {seance_num} – {lbl['chapter']} {seance_num} : {clean_title}"
             else:
-                header_text = f"Séance {seance_num} – Chapitre {seance_num}"
+                header_text = f"{lbl['session']} {seance_num} – {lbl['chapter']} {seance_num}"
 
             elements.append(Paragraph(f"<b>{header_text}</b>", bold_style))
             elements.append(Spacer(1, 1 * mm))
@@ -317,11 +381,11 @@ def generate_pdf(fiche_data: Dict) -> bytes:
                 elements.append(Paragraph(f"&nbsp;&nbsp;• {obj}", normal))
 
             detail_data = [
-                [Paragraph("<b>Situation(s) d'apprentissage</b>", label_style),
+                [Paragraph(f"<b>{lbl['situation']}</b>", label_style),
                  ch.get("situation", "")],
-                [Paragraph("<b>Durée</b>", label_style),
+                [Paragraph(f"<b>{lbl['duration']}</b>", label_style),
                  ch.get("duree", "")],
-                [Paragraph("<b>Rendu(s)</b>", label_style),
+                [Paragraph(f"<b>{lbl['output']}</b>", label_style),
                  ch.get("rendu", "")],
             ]
             detail_table = Table(detail_data, colWidths=[55 * mm, 115 * mm])
@@ -336,12 +400,12 @@ def generate_pdf(fiche_data: Dict) -> bytes:
             elements.append(detail_table)
             elements.append(Spacer(1, 4 * mm))
     else:
-        elements.append(Paragraph("<i>Aucun chapitre extrait.</i>", normal))
+        elements.append(Paragraph(f"<i>{lbl['no_chapters']}</i>", normal))
 
     elements.append(Spacer(1, 6 * mm))
 
     # ── 8. Évaluation ─────────────────────────────────────────────────────
-    elements.append(_make_red_bar("Évaluation", styles))
+    elements.append(_make_red_bar(lbl["evaluation"], styles))
     elements.append(Spacer(1, 3 * mm))
 
     eval_raw = fiche_data.get("eval_raw", "")
@@ -356,7 +420,7 @@ def generate_pdf(fiche_data: Dict) -> bytes:
             '_eval_cell', parent=normal, fontSize=7,
         )
 
-        header_row = [Paragraph("<b>Compétence</b>", eval_hdr_style)]
+        header_row = [Paragraph(f"<b>{lbl['competence']}</b>", eval_hdr_style)]
         for et in EVAL_TYPES:
             header_row.append(Paragraph(f"<b>{et}</b>", eval_hdr_style))
 
@@ -387,23 +451,19 @@ def generate_pdf(fiche_data: Dict) -> bytes:
         ]))
         elements.append(eval_table)
     else:
-        elements.append(Paragraph(
-            "<i>Tableau d'évaluation non généré.</i>", normal
-        ))
+        elements.append(Paragraph(f"<i>{lbl['no_eval']}</i>", normal))
 
     elements.append(Spacer(1, 6 * mm))
 
     # ── 9. Références bibliographiques ────────────────────────────────────
-    elements.append(_make_red_bar("Références bibliographiques", styles))
+    elements.append(_make_red_bar(lbl["references"], styles))
     elements.append(Spacer(1, 3 * mm))
 
     refs_raw = fiche_data.get("references_raw", "")
     refs = parse_references(refs_raw)
 
     if refs:
-        ref_hdr = [Paragraph(
-            "<b>Références bibliographiques</b>", _pdf_white_bold(normal),
-        )]
+        ref_hdr = [Paragraph(f"<b>{lbl['references']}</b>", _pdf_white_bold(normal))]
         ref_rows = [ref_hdr]
         for ref in refs:
             ref_rows.append([Paragraph(ref, normal)])
@@ -420,9 +480,7 @@ def generate_pdf(fiche_data: Dict) -> bytes:
         ]))
         elements.append(ref_table)
     else:
-        elements.append(Paragraph(
-            "Aucune référence bibliographique explicitement mentionnée", normal
-        ))
+        elements.append(Paragraph(lbl["no_refs"], normal))
 
     # Construire le PDF
     doc.build(elements)
@@ -469,16 +527,88 @@ def _docx_set_header_row(table, headers: List[str], font_size: int = 10):
         _set_cell_bg(cell, ESPRIT_RED_HEX)
 
 
-def generate_docx(fiche_data: Dict) -> bytes:
+def generate_docx(fiche_data: Dict, language: str = "fr") -> bytes:
     """
     Génère un DOCX conforme au design ESPRIT.
 
     Args:
         fiche_data: Dictionnaire produit par generate_complete_fiche()
+        language: "fr" pour français, "en" pour anglais (défaut: "fr")
 
     Returns:
         Contenu binaire du fichier DOCX
     """
+    # Définir les labels en fonction de la langue
+    labels = {
+        "fr": {
+            "fiche_module": "Fiche Module",
+            "last_update": "Dernière mise à jour",
+            "code": "Code",
+            "he": "HE",
+            "hne": "HNE",
+            "ects": "ECTS",
+            "responsable": "Responsable Module",
+            "enseignants": "Enseignants – Intervenants",
+            "unite_pedagogique": "Unité pédagogique",
+            "unite_enseignement": "Unité d'enseignement",
+            "prerequis": "Prérequis",
+            "niveaux_options": "Niveaux et Options",
+            "objective": "Objectif du module",
+            "mode_eval": "Mode d'évaluation",
+            "moyenne_text": "La moyenne de ce module est calculée comme suit :",
+            "learning_outcomes": "Acquis d'apprentissage",
+            "lo_text": "À la validation de ce module l'étudiant sera capable de :",
+            "level": "Niveau (*)",
+            "bloom_note": "* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)",
+            "detailed_content": "Contenu détaillé",
+            "session": "Séance",
+            "chapter": "Chapitre",
+            "situation": "Situation(s) d'apprentissage",
+            "duration": "Durée",
+            "output": "Rendu(s)",
+            "no_chapters": "Aucun chapitre extrait.",
+            "evaluation": "Évaluation",
+            "competence": "Compétence",
+            "no_eval": "Tableau d'évaluation non généré.",
+            "references": "Références bibliographiques",
+            "no_refs": "Aucune référence bibliographique explicitement mentionnée",
+        },
+        "en": {
+            "fiche_module": "Module Sheet",
+            "last_update": "Last update",
+            "code": "Code",
+            "he": "HE",
+            "hne": "HNE",
+            "ects": "ECTS",
+            "responsable": "Module Manager",
+            "enseignants": "Teachers – Instructors",
+            "unite_pedagogique": "Pedagogical Unit",
+            "unite_enseignement": "Teaching Unit",
+            "prerequis": "Prerequisites",
+            "niveaux_options": "Levels and Options",
+            "objective": "Module Objective",
+            "mode_eval": "Evaluation Mode",
+            "moyenne_text": "The average for this module is calculated as follows:",
+            "learning_outcomes": "Learning Outcomes",
+            "lo_text": "Upon completion of this module, the student will be able to:",
+            "level": "Level (*)",
+            "bloom_note": "* (1: Remember, 2: Understand, 3: Apply, 4: Analyze, 5: Evaluate, 6: Create)",
+            "detailed_content": "Detailed Content",
+            "session": "Session",
+            "chapter": "Chapter",
+            "situation": "Learning Situation(s)",
+            "duration": "Duration",
+            "output": "Output(s)",
+            "no_chapters": "No chapters extracted.",
+            "evaluation": "Evaluation",
+            "competence": "Competence",
+            "no_eval": "Evaluation table not generated.",
+            "references": "Bibliographic References",
+            "no_refs": "No bibliographic references explicitly mentioned",
+        }
+    }
+    lbl = labels.get(language, labels["fr"])  # Fallback sur français si langue invalide
+
     doc = Document()
 
     # Marges de page
@@ -500,18 +630,18 @@ def generate_docx(fiche_data: Dict) -> bytes:
             pass
 
     # ── 2. Titre ──────────────────────────────────────────────────────────
-    title_para = doc.add_heading(f"Fiche Module : {module_name}", level=1)
+    title_para = doc.add_heading(f"{lbl['fiche_module']} : {module_name}", level=1)
     for run in title_para.runs:
         run.font.color.rgb = ESPRIT_RED_RGB
 
-    doc.add_paragraph("Dernière mise à jour : ___/___/______")
+    doc.add_paragraph(f"{lbl['last_update']} : ___/___/______")
     doc.add_paragraph()
 
     # ── 3. Code / HE / HNE / ECTS ────────────────────────────────────────
     code_table = doc.add_table(rows=2, cols=4)
     code_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     code_table.style = 'Table Grid'
-    _docx_set_header_row(code_table, ["Code", "HE", "HNE", "ECTS"])
+    _docx_set_header_row(code_table, [lbl["code"], lbl["he"], lbl["hne"], lbl["ects"]])
     # Ligne de valeurs vide
     for i in range(4):
         code_table.rows[1].cells[i].text = ""
@@ -520,12 +650,12 @@ def generate_docx(fiche_data: Dict) -> bytes:
 
     # ── 4. Métadonnées (vides) ────────────────────────────────────────────
     metadata_labels = [
-        "Responsable Module",
-        "Enseignants – Intervenants",
-        "Unité pédagogique",
-        "Unité d'enseignement",
-        "Prérequis",
-        "Niveaux et Options",
+        lbl["responsable"],
+        lbl["enseignants"],
+        lbl["unite_pedagogique"],
+        lbl["unite_enseignement"],
+        lbl["prerequis"],
+        lbl["niveaux_options"],
     ]
 
     meta_table = doc.add_table(rows=len(metadata_labels), cols=2)
@@ -549,7 +679,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
     doc.add_paragraph()
 
     # ── 5. Objectif du module ─────────────────────────────────────────────
-    _docx_add_section_header(doc, "Objectif du module")
+    _docx_add_section_header(doc, lbl["objective"])
     doc.add_paragraph()
     objective = fiche_data.get("objective", "")
     for line in objective.split('\n'):
@@ -560,17 +690,15 @@ def generate_docx(fiche_data: Dict) -> bytes:
             doc.add_paragraph(line)
 
     # ── 6. Mode d'évaluation ──────────────────────────────────────────────
-    _docx_add_section_header(doc, "Mode d'évaluation")
+    _docx_add_section_header(doc, lbl["mode_eval"])
     doc.add_paragraph()
-    doc.add_paragraph("La moyenne de ce module est calculée comme suit :")
+    doc.add_paragraph(lbl["moyenne_text"])
     doc.add_paragraph()
 
     # ── 7. Acquis d'apprentissage ─────────────────────────────────────────
-    _docx_add_section_header(doc, "Acquis d'apprentissage")
+    _docx_add_section_header(doc, lbl["learning_outcomes"])
     doc.add_paragraph()
-    doc.add_paragraph(
-        "À la validation de ce module l'étudiant sera capable de :"
-    )
+    doc.add_paragraph(lbl["lo_text"])
 
     classified = fiche_data.get("classified_outcomes", {})
     if classified:
@@ -579,7 +707,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
         aa_table.style = 'Table Grid'
         _docx_set_header_row(
             aa_table,
-            ["Code", "Acquis d'apprentissage", "Niveau (*)"],
+            ["Code", lbl["learning_outcomes"], lbl["level"]],
             font_size=9,
         )
 
@@ -595,17 +723,14 @@ def generate_docx(fiche_data: Dict) -> bytes:
             aa_table.rows[j].cells[2].paragraphs[0].alignment = \
                 WD_ALIGN_PARAGRAPH.CENTER
 
-        bloom_note = doc.add_paragraph(
-            "* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, "
-            "4 : Analyser, 5 : Évaluer, 6 : Créer)"
-        )
+        bloom_note = doc.add_paragraph(lbl["bloom_note"])
         if bloom_note.runs:
             bloom_note.runs[0].font.size = Pt(8)
 
     doc.add_paragraph()
 
     # ── 8. Contenu détaillé ───────────────────────────────────────────────
-    _docx_add_section_header(doc, "Contenu détaillé")
+    _docx_add_section_header(doc, lbl["detailed_content"])
     doc.add_paragraph()
 
     chapters_raw = fiche_data.get("chapters_raw", "")
@@ -620,9 +745,9 @@ def generate_docx(fiche_data: Dict) -> bytes:
                 clean_title = title_raw.strip()
 
             if clean_title:
-                header_text = f"Séance {seance_num} – Chapitre {seance_num} : {clean_title}"
+                header_text = f"{lbl['session']} {seance_num} – {lbl['chapter']} {seance_num} : {clean_title}"
             else:
-                header_text = f"Séance {seance_num} – Chapitre {seance_num}"
+                header_text = f"{lbl['session']} {seance_num} – {lbl['chapter']} {seance_num}"
 
             p = doc.add_paragraph()
             run = p.add_run(header_text)
@@ -635,8 +760,8 @@ def generate_docx(fiche_data: Dict) -> bytes:
             detail_table = doc.add_table(rows=3, cols=2)
             detail_table.style = 'Table Grid'
 
-            labels = [
-                "Situation(s) d'apprentissage", "Durée", "Rendu(s)",
+            lbl_list = [
+                lbl["situation"], lbl["duration"], lbl["output"],
             ]
             values = [
                 ch.get("situation", ""),
@@ -644,10 +769,10 @@ def generate_docx(fiche_data: Dict) -> bytes:
                 ch.get("rendu", ""),
             ]
 
-            for k, (lbl, val) in enumerate(zip(labels, values)):
+            for k, (lbl_text, val) in enumerate(zip(lbl_list, values)):
                 cell_l = detail_table.rows[k].cells[0]
                 cell_l.text = ""
-                run = cell_l.paragraphs[0].add_run(lbl)
+                run = cell_l.paragraphs[0].add_run(lbl_text)
                 run.bold = True
                 run.font.color.rgb = ESPRIT_RED_RGB
                 run.font.size = Pt(9)
@@ -656,10 +781,10 @@ def generate_docx(fiche_data: Dict) -> bytes:
 
             doc.add_paragraph()
     else:
-        doc.add_paragraph("Aucun chapitre extrait.")
+        doc.add_paragraph(lbl["no_chapters"])
 
     # ── 9. Évaluation ─────────────────────────────────────────────────────
-    _docx_add_section_header(doc, "Évaluation")
+    _docx_add_section_header(doc, lbl["evaluation"])
     doc.add_paragraph()
 
     eval_raw = fiche_data.get("eval_raw", "")
@@ -672,7 +797,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
         eval_table.style = 'Table Grid'
         _docx_set_header_row(
             eval_table,
-            ["Compétence"] + EVAL_TYPES,
+            [lbl["competence"]] + EVAL_TYPES,
             font_size=7,
         )
 
@@ -694,12 +819,12 @@ def generate_docx(fiche_data: Dict) -> bytes:
                 cell.text = "X" if matched else ""
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
     else:
-        doc.add_paragraph("Tableau d'évaluation non généré.")
+        doc.add_paragraph(lbl["no_eval"])
 
     doc.add_paragraph()
 
     # ── 10. Références bibliographiques ───────────────────────────────────
-    _docx_add_section_header(doc, "Références bibliographiques")
+    _docx_add_section_header(doc, lbl["references"])
     doc.add_paragraph()
 
     refs_raw = fiche_data.get("references_raw", "")
@@ -711,7 +836,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
 
         cell = ref_table.rows[0].cells[0]
         cell.text = ""
-        run = cell.paragraphs[0].add_run("Références bibliographiques")
+        run = cell.paragraphs[0].add_run(lbl["references"])
         run.bold = True
         run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
         _set_cell_bg(cell, ESPRIT_RED_HEX)
@@ -719,7 +844,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
         for j, ref in enumerate(refs, 1):
             ref_table.rows[j].cells[0].text = ref
     else:
-        doc.add_paragraph("Aucune référence bibliographique explicitement mentionnée")
+        doc.add_paragraph(lbl["no_refs"])
 
     # Sauvegarder
     buf = io.BytesIO()
@@ -734,6 +859,7 @@ def generate_docx(fiche_data: Dict) -> bytes:
 def generate_zip_bundle(
     fiche_data: Dict,
     base_name: str = "fiche_module",
+    language: str = "fr",
 ) -> bytes:
     """
     Génère un ZIP contenant à la fois le PDF et le DOCX.
@@ -741,12 +867,13 @@ def generate_zip_bundle(
     Args:
         fiche_data: Dictionnaire produit par generate_complete_fiche()
         base_name:  Nom de base pour les fichiers (sans extension)
+        language: "fr" pour français, "en" pour anglais (défaut: "fr")
 
     Returns:
         Contenu binaire du fichier ZIP
     """
-    pdf_bytes = generate_pdf(fiche_data)
-    docx_bytes = generate_docx(fiche_data)
+    pdf_bytes = generate_pdf(fiche_data, language=language)
+    docx_bytes = generate_docx(fiche_data, language=language)
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zf:
