@@ -1,0 +1,266 @@
+
+=========================================
+FILE: data/base_de_donne/Fiche module DBA 2024-2025.pdf
+=========================================
+--- RAW LINES AROUND EVALUATION ---
+172: 'TP '
+173: 'Chapitre4 : Export/Import et transposition des données de la base   '
+174: 'Chapitre5 : Sécurité et audit de la base de données'
+175: ''
+176: '[Page 4]'
+177: 'Evaluation : '
+178: ' '
+179: 'Oral '
+180: 'assessment '
+181: 'Written '
+182: 'exam/ '
+183: 'MCQ '
+184: 'Report/ '
+185: 'Homework '
+186: 'Presentation '
+187: 'TP '
+188: 'Project '
+189: 'Comprendre '
+190: 'et '
+191: 'analyser '
+192: 'les '
+193: 'besoins '
+194: 'informationnels d’un système d’information (SI) '
+195: 'X '
+196: 'X '
+197: 'X '
+198: 'Concevoir le modèle conceptuel de données '
+199: 'X '
+200: 'X '
+201: 'X '
+202: 'Déduire le modèle logique de donnée à partir '
+203: 'd’un modèle conceptuel '
+204: 'X '
+205: 'X '
+206: 'X '
+207: 'Appliquer les règles de normalisation sur un '
+208: 'modèle logique '
+209: 'X '
+210: 'X '
+211: 'X '
+212: 'Créer et manipuler la structure des objets dans '
+213: 'la base de données (BD) relationnelle '
+214: 'X '
+215: 'X '
+216: 'X '
+217: 'Manipuler les données existantes dans les '
+218: 'différents objets de la base de données '
+219: 'X '
+220: 'X '
+221: 'X '
+--- EXTRACTED EVALUATION ---
+0: 'Comprendre et analyser les besoins informationnels d’un système d’information (SI)' -> ['written', 'homework', 'presentation']
+1: 'Concevoir le modèle conceptuel de données' -> ['written', 'homework', 'tp']
+2: 'Déduire le modèle logique de donnée à partir d’un modèle conceptuel' -> ['written', 'homework', 'tp']
+3: 'Appliquer les règles de normalisation sur un modèle logique' -> ['written', 'homework', 'tp']
+4: 'Créer et manipuler la structure des objets dans la base de données (BD) relationnelle' -> ['written', 'homework', 'tp']
+5: 'Manipuler les données existantes dans les différents objets de la base de données' -> ['written', 'homework', 'tp']
+6: 'Appliquer les commandes d’interrogation des données' -> ['written', 'homework', 'tp']
+7: 'Identifier les types de programmes et les instructions procédurales' -> ['written', 'homework', 'tp']
+8: 'Manipuler les programmes procéduraux' -> ['written', 'homework', 'tp']
+--- EXTRACTED REFERENCES ---
+0: 'D50079FR20 Oracle Database 11g: Administration Workshop II DBA Release 2 - French Support de certification Oracle DBA (OCA-OCP)'
+
+=========================================
+FILE: data/droit/Fiche Module Droit de la propriété intellectuelle MAJ  25-26 .pdf
+=========================================
+--- RAW LINES AROUND EVALUATION ---
+155: 'Durée '
+156: '3h '
+157: 'Rendu '
+158: 'Quiz '
+159: ' '
+160: 'Evaluation :  '
+161: ' '
+162: 'Oral '
+163: 'assessment '
+164: 'Writte'
+165: 'n '
+166: 'exam/ '
+167: 'MCQ '
+168: 'Report/ '
+169: 'Homew'
+170: 'ork '
+171: 'Presenta'
+172: 'tion '
+173: 'TP '
+174: 'Project'
+175: ''
+176: '[OCR Image Page 3]'
+177: '>'
+178: ''
+179: 'Se former autrement'
+180: ''
+181: '[Page 4]'
+182: 'Comprendre les concepts de propriété '
+183: 'intellectuelle (PI)  et des start ups. '
+184: ' '
+185: 'X '
+186: ' '
+187: ' '
+188: ' '
+189: ' '
+190: 'Comprendre le rôle stratégique de la PI, sa gestion '
+191: 'et son exploitation '
+192: ' '
+193: 'X '
+194: 'X '
+195: ' '
+196: ' '
+197: ' '
+198: "Appliquer les concepts de la gestion de l'innovation "
+199: 'en fonction de la PI existante et émergente en '
+200: 'milieu professionnel ou universitaire '
+201: '  '
+202: ' '
+203: ' '
+204: 'X '
+--- RAW LINES AROUND REFERENCES ---
+315: "Compétence n° 14 : La capacité à se connaître, à s'autoévaluer, à gérer ses compétences à opérer ses choix "
+316: 'professionnels. '
+317: ' '
+318: 'Références:  '
+319: 'Références '
+320: 'bibliographiques :  '
+321: '• '
+322: ' Corbel, P., Management stratégique des droits de la '
+323: 'propriété intellectuelle , Gualino, 2007 : ouvrage qui '
+324: 'cherche à appliquer aux droits de la propriété intellectuelle '
+325: 'un angle résolument managérial. '
+326: '• '
+327: 'François Dessemontet, Cedidac, 2000)La Propriété '
+328: 'Intellectuelle,  ; '
+329: '• '
+330: 'Jean-Michel Bruguière, Droit des propriétés '
+331: 'intellectuelles, 2e édition, Paris, Éditions Ellipses, Mise au '
+332: 'point, 2011. '
+333: '• '
+334: 'Oren Yager, « Intellectual Property : Observations on '
+335: 'Efforts to Quantify the Economic Effects of Counterfeit and '
+336: 'Pirated Goods », GAO, no 10-423, avril 2010  '
+337: '• '
+338: 'A. et H.-J. Lucas, Traité de la propriété littéraire et '
+339: 'artistique, 4ème éd., 2012.  '
+340: '• '
+341: "C. Caron, Droit d'auteur et droits voisins, Litec, 2ème "
+342: 'éd., 2009.  '
+343: '• '
+344: 'P.-Y. Gautier, Propriété littéraire et artistique, PUF, '
+345: '7ème éd., 2010.'
+346: ''
+347: '[OCR Image Page 5]'
+348: '>'
+349: ''
+350: 'Se former autrement'
+351: ''
+352: '[Page 6]'
+353: '• '
+354: "F. Pollaud-Dulian, Le droit d'auteur, Economica, "
+--- EXTRACTED EVALUATION ---
+0: 'Comprendre les concepts de propriété intellectuelle (PI) et des start ups.' -> ['oral']
+1: 'Comprendre le rôle stratégique de la PI, sa gestion et son exploitation' -> ['oral', 'written']
+2: 'Appliquer les concepts de la gestion de l'innovation en fonction de la PI existante et émergente en milieu professionnel ou universitaire' -> ['oral', 'written']
+3: 'Appliquer les concepts du cours afin de comprendre les étapes du processus menant à l’obtention des droits ainsi que les éléments clés pour la gestion du capital intellectuel et l’obtention de label.' -> ['oral']
+4: 'Analyser les divers outils, accords, et ententes contractuelles liés à la PI incluant ceux adaptés aux projets de développement technologique, d'amélioration de la production ou de création d'un nouveau design ou service' -> ['oral', 'written']
+5: 'Matrice de compétences L'acquisition des connaissances scientifiques et techniques et la maîtrise de leur mise en œuvre L'adaptation aux exigences propres de l'entreprise et de la société prise en compte de la dimension organisationnelle personnelle, et culturelle 1 2 3 4 5 6 7 8 9 10 11 12 13 14 Module 1' -> ['oral', 'written', 'homework', 'tp', 'project']
+--- EXTRACTED REFERENCES ---
+0: 'Corbel, P., Management stratégique des droits de la propriété intellectuelle , Gualino, 2007 : ouvrage qui cherche à appliquer aux droits de la propriété intellectuelle un angle résolument managérial.'
+1: 'François Dessemontet, Cedidac, 2000)La Propriété Intellectuelle, ;'
+2: 'Jean-Michel Bruguière, Droit des propriétés intellectuelles, 2e édition, Paris, Éditions Ellipses, Mise au point, 2011.'
+3: 'Oren Yager, « Intellectual Property : Observations on Efforts to Quantify the Economic Effects of Counterfeit and Pirated Goods », GAO, no 10-423, avril 2010'
+4: 'A. et H.-J. Lucas, Traité de la propriété littéraire et artistique, 4ème éd., 2012.'
+5: 'C. Caron, Droit d'auteur et droits voisins, Litec, 2ème éd., 2009.'
+6: 'P.-Y. Gautier, Propriété littéraire et artistique, PUF,'
+7: 'F. Pollaud-Dulian, Le droit d'auteur, Economica,'
+
+=========================================
+FILE: data/big_data/Fiche module Advanced bigdata.pdf
+=========================================
+--- RAW LINES AROUND EVALUATION ---
+264: 'Cours intégré '
+265: '3h '
+266: 'Atelier'
+267: ''
+268: '[Page 6]'
+269: 'Evaluation :  '
+270: ' '
+271: 'Oral '
+272: 'assessment '
+273: 'Written '
+274: 'exam/ '
+275: 'MCQ '
+276: 'Report/ '
+277: 'Homewo'
+278: 'rk '
+279: 'Presentati'
+280: 'on '
+281: 'TP '
+282: 'Project '
+283: ' '
+284: 'Définir le concept Big Data et citer ses termes '
+285: 'clefs '
+286: 'X '
+287: 'X '
+288: ' '
+289: ' '
+290: ' '
+291: ' '
+292: 'Illustrer les spécificités d’une architecture '
+293: 'distribuée '
+294: 'X '
+295: ' '
+296: ' '
+297: 'X '
+298: ' '
+299: ' '
+300: 'Faire de la programmation parallèle avec '
+301: 'MapReduce '
+302: ' '
+303: ' '
+304: ' '
+305: ' '
+306: 'X '
+307: ' '
+308: 'Comparer les langages de requête Hadoop   '
+309: 'X '
+310: ' '
+311: ' '
+312: 'X '
+313: 'X '
+--- RAW LINES AROUND REFERENCES ---
+367: ' '
+368: 'X '
+369: 'X '
+370: ' '
+371: 'Références :  '
+372: 'Références bibliographiques '
+373: ' '
+374: ' bigdatauniversity.com '
+375: ' Support formation IBM BigInsight'
+376: ''
+377: '[OCR Page 7]'
+378: 'Se former autrement'
+379: ''
+380: 'HONORIS UNITED UNIVERSITIES'
+381: ''
+382: '| atabricks.com'
+--- EXTRACTED EVALUATION ---
+0: 'Définir le concept Big Data et citer ses termes clefs' -> ['oral', 'written']
+1: 'Illustrer les spécificités d’une architecture distribuée' -> ['oral', 'presentation']
+2: 'Faire de la programmation parallèle avec MapReduce' -> ['tp']
+3: 'Comparer les langages de requête Hadoop' -> ['oral', 'presentation', 'tp']
+4: 'Identifier et décrire les concepts clé du NOSQL' -> ['tp', 'project']
+5: 'Définir et expliquer les termes clés de MongoDB' -> ['homework', 'tp', 'project']
+6: 'Décrire l’architecture distribuée du MongoDB' -> ['oral', 'written', 'presentation']
+7: 'Expliquer et Manipuler la base de données NOSQL avecMongoDB' -> ['tp', 'project']
+8: 'Manipuler la base de données NOSQL avec Hbase' -> ['oral', 'written', 'presentation']
+9: 'Expliquer et manipuler la base de données NOSQL NEO4J' -> ['tp', 'project']
+--- EXTRACTED REFERENCES ---
+0: 'bigdatauniversity.com'
+1: 'Support formation IBM BigInsight'
+2: 'atabricks.com'

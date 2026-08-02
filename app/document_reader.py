@@ -1,26 +1,27 @@
 import os
 import io
 import fitz  # PyMuPDF
-import pytesseract
+
+try:
+    import pytesseract
+    # Configuration de Tesseract
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+except Exception:
+    pytesseract = None
 
 from PIL import Image
 from docx import Document
 from pptx import Presentation
 
 
-# ---------------------------------------------------------
-# Configuration de Tesseract (décommente si nécessaire)
-#
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
-# ---------------------------------------------------------
-
-
 def _ocr_from_image(image):
     """
     Extrait du texte d'une image PIL via Tesseract.
     """
+    if pytesseract is None:
+        return ""
 
     try:
         text = pytesseract.image_to_string(

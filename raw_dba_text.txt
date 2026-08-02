@@ -1,0 +1,284 @@
+[Page 1]
+Module : Administration des bases de données 
+ 
+Dernière mise à jour :19/09/2024 
+ 
+ 
+Code 
+HE 
+HNE 
+ECTS 
+BD-05 
+21H 
+30H 
+2 
+ 
+Responsable Module 
+Wiem ZAouga 
+Enseignants 
+– 
+Intervenants 
+Chokri CHAARAOUI, Hanene Ennine, Fares Kechana, Wiem Baazouzi,  
+Zoulaika Ouali, Bilel Farah, Noura Abdaoui 
+Unité pédagogique 
+GL-BD 
+Unité 
+d’enseignement 
+INFSSR2108 
+Prérequis 
+BD-01/ BD-02 
+Niveaux et Options 
+4éme années ARCTIC / ERP-BI / INFINI / DS / TWIN / SAE / SE / SIM / SLEAM/ 
+NIDS / GAMIX/IA 
+ 
+Objectif du module : 
+A la fin de ce module l’apprenant sera capable d’identifier l’architecture du serveur oracle et manipuler les 
+opérations d’un administrateur de bases de données. 
+Mode d’évaluation : 
+La moyenne de ce module est calculée comme suit : 
+● Moyenne (BD-05) = contrôle continu*40%+ Examen pratique*60%. 
+Acquis d’apprentissage : 
+ 
+à la validation de ce module l’étudiant sera capable de: 
+AA 
+Acquis d’apprentissage 
+Niveau d’approfondissement (*) 
+AA1 
+Représenter les composants du serveur base de données 
+2 
+AA2 
+Utiliser les vues du dictionnaire de données 
+3
+
+[Page 2]
+AA3 
+Manipuler la structure logique de la base de données 
+3 
+AA4 
+Administrer les comptes utilisateurs 
+3 
+AA5 
+Planifier une tâche d’audit 
+6 
+AA6 
+Planifier un import ou un export de données 
+6 
+AA7 
+Planifier un chargement de données 
+6 
+* : (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Evaluer, 6 : Créer). 
+ 
+Contenu détaillé 
+ 
+ Chapitre1 : Architecture d’un serveur Oracle 
+ 
+• 
+Distinguer les composants du serveur de base de données : 
+o Structures mémoires 
+o Structures process 
+o Structures de stockage physique et logique 
+• 
+Différencier entre les vues du dictionnaire de données 
+o Vues statiques 
+o Vues dynamiques 
+• 
+Déterminer les paramètres d’initialisation 
+• 
+Décrire les étapes de démarrage et d’arrêt d’une instance du serveur de base de données 
+• 
+Décrire les modes de démarrage et d’arrêt d’une instance du serveur de base de données 
+Situation(s) 
+d’apprentissage 
+Cours 
+Durée 
+6h 
+Rendu(s) 
+TP 
+ 
+ Chapitre2 : Structures de stockage logiques 
+ 
+• 
+Définir les espaces disque logiques 
+• 
+Manipuler la structure logique du serveur 
+• 
+Utiliser les vues du dictionnaire de données liées aux espaces disques logiques 
+Situation(s) 
+d’apprentissage 
+Cours intégré 
+Durée 
+3h 
+Rendu(s) 
+TP 
+ 
+ Chapitre3 : Gestion des utilisateurs, profils, privilèges et rôles 
+ 
+• 
+Manipuler des utilisateurs, des rôles et des profils 
+• 
+Distinguer les privilèges système et des privilèges objet
+
+[Page 3]
+• 
+Contrôler l’attribution des privilèges et des rôles 
+• 
+Utiliser les vues du dictionnaire de données liées aux utilisateurs, profils, privilèges et les rôles 
+Situation(s) 
+d’apprentissage 
+Cours intégré 
+Durée 
+6H 
+Rendu(s) 
+TP 
+ 
+ 
+• 
+Différencier entre l’import et l’export de données 
+• 
+Organiser un export ou un import des objets d’une base à une autre : 
+o D’un schéma 
+o D’une table 
+o D’un tablespace 
+• 
+Transmettre des données d’un fichier structuré vers un objet de la base de données 
+Situation(s) 
+d’apprentissage 
+Cours intégré 
+Durée 
+3H 
+Rendu(s) 
+TP 
+ 
+ 
+ 
+• 
+Identifier les différents types d’audit : 
+o Audit Standard 
+o Audit de données 
+o Audit détaillé 
+• 
+Identifier la stratégie d’audit : 
+o Audit des instructions 
+o Audit des privilèges 
+o Audit des sessions 
+o Audit des utilisateurs 
+• 
+Examiner les entrées d’audit moyennant les vues du dictionnaire de données 
+Situation(s) 
+d’apprentissage 
+Cours intégré 
+Durée 
+3H 
+Rendu(s) 
+TP 
+Chapitre4 : Export/Import et transposition des données de la base   
+Chapitre5 : Sécurité et audit de la base de données
+
+[Page 4]
+Evaluation : 
+ 
+Oral 
+assessment 
+Written 
+exam/ 
+MCQ 
+Report/ 
+Homework 
+Presentation 
+TP 
+Project 
+Comprendre 
+et 
+analyser 
+les 
+besoins 
+informationnels d’un système d’information (SI) 
+X 
+X 
+X 
+Concevoir le modèle conceptuel de données 
+X 
+X 
+X 
+Déduire le modèle logique de donnée à partir 
+d’un modèle conceptuel 
+X 
+X 
+X 
+Appliquer les règles de normalisation sur un 
+modèle logique 
+X 
+X 
+X 
+Créer et manipuler la structure des objets dans 
+la base de données (BD) relationnelle 
+X 
+X 
+X 
+Manipuler les données existantes dans les 
+différents objets de la base de données 
+X 
+X 
+X 
+Appliquer les commandes d’interrogation des 
+données 
+X 
+X 
+X 
+Identifier les types de programmes et les 
+instructions procédurales 
+X 
+X 
+X 
+Manipuler les programmes procéduraux 
+X 
+X 
+X 
+ 
+Références: 
+ 
+Code 
+Description 
+D50079FR20 
+Oracle Database 11g: Administration Workshop II DBA Release 2 - French 
+Support de certification Oracle DBA (OCA-OCP) 
+ 
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12 
+13 
+14 
+15 16 
+17 
+Objectif(s) 
+touché(s) 
+X 
+X 
+X 
+X 
+X
+
+[OCR Image Page 4]
+BONNE SANTE AT R EAU PROPRE ET D TRA DECENT
+ETBIEN-ETRE 4 U ASSAINISSEMENT UJ SSINCE
+: CONOMIQUE
+| r
+
+oi
+
+1 PAIX, JUSTICE 11 PARTENARIATS
+ET INSTITUTIONS POUR
+EFFICACES LAREALISATION
+
+PSIG “BJECTIFS
+DE DEVELOPPEMENT
+eM DURABLE

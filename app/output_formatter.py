@@ -315,14 +315,28 @@ def format_chapters(chapters: List[Dict]) -> str:
 
     lines: List[str] = []
     for i, ch in enumerate(chapters, 1):
-        seance_num = str(i)
+        seance_num = str(ch.get("seance") or i).strip()
         title_raw = ch.get("title", "")
-        # Nettoyer le préfixe "Chapitre X :" du titre pour éviter la répétition
-        clean_title = re.sub(r"^(?:[Cc]hapitre|[Cc]hap|[Cc]h)\s*\d*[\s:\-]*", "", title_raw).strip()
+        chapter_num = seance_num
+
+        # Détecter un numéro de chapitre explicite dans le titre
+        chapter_match = re.match(
+            r"^(?:[Cc]hapitre|[Cc]hap|[Cc]h|Chapter)\s*(\d+)\s*[:\-\.]?\s*(.*)$",
+            title_raw,
+            re.IGNORECASE,
+        )
+        if chapter_match:
+            chapter_num = chapter_match.group(1)
+            clean_title = chapter_match.group(2).strip()
+        else:
+            clean_title = re.sub(r"^(?:[Cc]hapitre|[Cc]hap|[Cc]h|Chapter)\s*\d*[\s:\-]*", "", title_raw).strip()
+
         if not clean_title:
             clean_title = title_raw.strip()
 
-        header_text = f"Séance {seance_num} – Chapitre {seance_num}" + (f" : {clean_title}" if clean_title else "")
+        header_text = f"Séance {seance_num} – Chapitre {chapter_num}"
+        if clean_title:
+            header_text += f" : {clean_title}"
         lines.append(f"### {header_text}")
         lines.append("")
 

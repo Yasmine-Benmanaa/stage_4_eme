@@ -12,4 +12,4 @@ const routes: Routes = [
   imports: [CommonModule, FormsModule, RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class TranslateModule {}
+export class TranslateModule { }

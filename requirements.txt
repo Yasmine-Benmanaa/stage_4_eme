@@ -20,3 +20,9 @@ uvicorn==0.51.0
 pytesseract
 Pillow
 reportlab
+python-docx
+python-pptx
+pdf2docx
+lxml
+jinja2
+weasyprint

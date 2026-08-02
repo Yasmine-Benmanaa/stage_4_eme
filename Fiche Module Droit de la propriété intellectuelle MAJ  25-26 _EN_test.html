@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Droit de la Propriété Intellectuelle – Module Sheet</title>
+  <style>
+    /* ── Base ───────────────────────────────────────────────────── */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 30px 40px;
+      color: #000;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .doc-header .logo-cell {
+      width: 120px;
+    }
+    .doc-header .logo-cell img {
+      max-width: 110px;
+      max-height: 50px;
+      object-fit: contain;
+    }
+    .doc-header .title-cell {
+      text-align: center;
+      flex: 1;
+    }
+    .doc-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .doc-header .subtitle {
+      font-size: 11px;
+      color: #555;
+      margin-top: 2px;
+    }
+    .doc-header .last-update {
+      font-size: 10px;
+      text-align: right;
+      color: #666;
+      min-width: 130px;
+    }
+
+    /* ── Tables ──────────────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 11px;
+    }
+    th, td {
+      border: 1px solid #666;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+    th {
+      background: #c20000;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+    }
+    td.label {
+      font-weight: bold;
+      background: #f2f2f2;
+      width: 22%;
+      white-space: nowrap;
+    }
+    /* Header metadata table — labels in red row */
+    .meta-table th {
+      background: #c20000;
+      color: #fff;
+      text-align: center;
+      font-size: 10.5px;
+    }
+    .meta-table td {
+      text-align: center;
+      font-size: 10.5px;
+    }
+
+    /* ── Section titles ──────────────────────────────────────────── */
+    .section-title {
+      background: #c20000;
+      color: #fff;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 12px;
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+
+    /* ── Objective ───────────────────────────────────────────────── */
+    .objective-box {
+      border: 1px solid #999;
+      padding: 7px 10px;
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    /* ── Assessment mode ─────────────────────────────────────────── */
+    .assessment-mode-box {
+      border: 1px solid #999;
+      padding: 7px 10px;
+      margin-top: 0;
+      font-size: 11px;
+    }
+    .assessment-mode-box .formula {
+      font-weight: bold;
+      margin: 4px 0;
+    }
+
+    /* ── Learning outcomes table ─────────────────────────────────── */
+    .lo-table th:nth-child(1) { width: 12%; }
+    .lo-table th:nth-child(2) { width: 72%; }
+    .lo-table th:nth-child(3) { width: 16%; text-align: center; }
+    .lo-table td:nth-child(1) { text-align: center; font-weight: bold; }
+    .lo-table td:nth-child(3) { text-align: center; }
+    .lo-legend {
+      font-size: 10px;
+      color: #444;
+      margin-top: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Session blocks ──────────────────────────────────────────── */
+    .session-block {
+      border: 1px solid #bbb;
+      margin-top: 10px;
+      page-break-inside: avoid;
+    }
+    .session-header {
+      background: #e8e8e8;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 11.5px;
+      border-bottom: 1px solid #bbb;
+    }
+    .session-body {
+      padding: 6px 10px;
+    }
+    .session-body ul {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+    }
+    .session-body li {
+      margin-bottom: 2px;
+    }
+    .session-meta {
+      margin-top: 6px;
+      font-size: 10.5px;
+    }
+    .session-meta table {
+      margin: 0;
+      font-size: 10.5px;
+    }
+    .session-meta td {
+      padding: 3px 6px;
+      border: 1px solid #ccc;
+    }
+    .session-meta td.meta-label {
+      font-weight: bold;
+      background: #f2f2f2;
+      width: 38%;
+    }
+
+    /* ── Assessment table ────────────────────────────────────────── */
+    .eval-table th {
+      font-size: 10px;
+      padding: 4px 3px;
+      text-align: center;
+    }
+    .eval-table td {
+      font-size: 10px;
+      padding: 3px 4px;
+    }
+    .eval-table td:first-child {
+      width: 38%;
+    }
+    .eval-table td:not(:first-child) {
+      text-align: center;
+      width: 9%;
+    }
+    .x-mark {
+      color: #c20000;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    /* ── References ──────────────────────────────────────────────── */
+    .ref-list {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 11px;
+    }
+    .ref-list li {
+      margin-bottom: 3px;
+    }
+
+    /* ── Print ───────────────────────────────────────────────────── */
+    @media print {
+      body { margin: 15mm 18mm; }
+      .section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .session-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ DOCUMENT HEADER ════════════════════════════════════════════════════ -->
+  <div class="doc-header">
+    <div class="logo-cell">
+      
+      <img src="file:///C:/Users/Yassmibe%20Belmanaa/fichier_module_pret/frontend/esprit%20logo.png" alt="ESPRIT Logo">
+      
+    </div>
+    <div class="title-cell">
+      <h1>Module Sheet</h1>
+      <div class="subtitle">Droit de la Propriété Intellectuelle</div>
+    </div>
+    <div class="last-update">
+      Last update: --/--/25
+    </div>
+  </div>
+
+  <!-- ══ METADATA TABLE (row 1: Code / HE / HNE / ECTS / Coordinator / Teachers) ══ -->
+  <table class="meta-table">
+    <tr>
+      <th>Code</th>
+      <th>HE</th>
+      <th>HNE</th>
+      <th>ECTS</th>
+      <th>Module Coordinator</th>
+      <th>Instructors – Contributors</th>
+    </tr>
+    <tr>
+      <td>que</td>
+      <td>2</td>
+      <td>3</td>
+      <td>4</td>
+      <td>Eslème Hadj Sassi</td>
+      <td>Dhekra Ben Kerrit</td>
+    </tr>
+  </table>
+
+  <!-- ══ METADATA TABLE (row 2: Teaching Unit / Unit / Prerequisites / Levels) ══ -->
+  <table class="meta-table">
+    <tr>
+      <th>Pedagogical Unit</th>
+      <th>Teaching Unit</th>
+      <th>Prerequisites</th>
+      <th colspan="3">Levels and Options</th>
+    </tr>
+    <tr>
+      <td>UP GED</td>
+      <td></td>
+      <td>5</td>
+      <td colspan="3">4ème année</td>
+    </tr>
+  </table>
+
+  <!-- ══ MODULE OBJECTIVE ═══════════════════════════════════════════════════ -->
+  <div class="section-title">Module Objective</div>
+  <div class="objective-box">
+    A la fin de ce module l’apprenant sera capable de se familiariser avec les principes et les notions de base qui régissent les droits de propriété intellectuelle (DPI) ainsi que les différences entre droits d’auteur et propriété industrielle. L’apprenant sera conscient des enjeux juridiques de l’utilisation des outils de l’intelligence artificielle sous le prisme de la propriété intellectuelle. L’apprenant sera également capable de connaitre les différentes formes de sociétés commerciales, le nouveau statut de l’autoentrepreneur ainsi que les conditions, procédures et avantages de la création d’une startup.
+  </div>
+
+  <!-- ══ ASSESSMENT MODE ════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment Mode</div>
+  <div class="assessment-mode-box">
+    <p>The grade for this module is calculated as follows:</p>
+    <p class="formula">Grade (que) = Continuous Assessment × 40% + Final Exam × 60%</p>
+    <p>
+      The continuous assessment grade is the average of in-class practical work,
+      individual take-home assignments (Homework), and practical workshops
+      conducted at the end of each period.
+    </p>
+  </div>
+
+  <!-- ══ LEARNING OUTCOMES ══════════════════════════════════════════════════ -->
+  <div class="section-title">Learning Outcomes</div>
+  <p style="font-size:11px; margin:4px 0 4px 0;">
+    Upon successful completion of this module, the student will be able to:
+  </p>
+  <table class="lo-table">
+    <tr>
+      <th>Code</th>
+      <th>Learning Outcome</th>
+      <th>Level (*)</th>
+    </tr>
+    
+    
+    <tr><td colspan="3" style="text-align:center;color:#888;">No learning outcomes extracted.</td></tr>
+    
+  </table>
+  <div class="lo-legend">
+    * (1: Remember, 2: Understand, 3: Apply, 4: Analyze, 5: Evaluate, 6: Create)
+  </div>
+
+  <!-- ══ DETAILED CONTENT ═══════════════════════════════════════════════════ -->
+  <div class="section-title">Detailed Content</div>
+
+  
+  <div class="session-block">
+    <div class="session-header">
+      Session 1 — 
+    </div>
+    <div class="session-body">
+      
+      <p style="color:#888;font-size:10px;">No objectives extracted.</p>
+      
+
+      <div class="session-meta">
+        <table>
+          <tr>
+            <td class="meta-label">Learning Situation(s)</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Duration</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Deliverable(s)</td>
+            <td>Not specified</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <div class="session-block">
+    <div class="session-header">
+      Session 2 — 
+    </div>
+    <div class="session-body">
+      
+      <p style="color:#888;font-size:10px;">No objectives extracted.</p>
+      
+
+      <div class="session-meta">
+        <table>
+          <tr>
+            <td class="meta-label">Learning Situation(s)</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Duration</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Deliverable(s)</td>
+            <td>Not specified</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <div class="session-block">
+    <div class="session-header">
+      Session 3 — 
+    </div>
+    <div class="session-body">
+      
+      <p style="color:#888;font-size:10px;">No objectives extracted.</p>
+      
+
+      <div class="session-meta">
+        <table>
+          <tr>
+            <td class="meta-label">Learning Situation(s)</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Duration</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Deliverable(s)</td>
+            <td>Not specified</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <div class="session-block">
+    <div class="session-header">
+      Session 4 — 
+    </div>
+    <div class="session-body">
+      
+      <p style="color:#888;font-size:10px;">No objectives extracted.</p>
+      
+
+      <div class="session-meta">
+        <table>
+          <tr>
+            <td class="meta-label">Learning Situation(s)</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Duration</td>
+            <td>Not specified</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Deliverable(s)</td>
+            <td>Not specified</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+
+  
+
+  <!-- ══ ASSESSMENT TABLE ════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment</div>
+  <table class="eval-table">
+    <tr>
+      <th>Competency</th>
+      <th>Oral Assessment</th>
+      <th>Written Exam / MCQ</th>
+      <th>Report / Homework</th>
+      <th>Presentation</th>
+      <th>Lab Work (TP)</th>
+      <th>Project</th>
+    </tr>
+    
+    <tr>
+      <td>Se former autrement</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Comprendre les concepts de propriété</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>intellectuelle (PI) et des start ups.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Comprendre le rôle stratégique de la PI, sa gestion</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>et son exploitation</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Appliquer les concepts de la gestion de l&#39;innovation</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>en fonction de la PI existante et émergente en</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>milieu professionnel ou universitaire</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Appliquer les concepts du cours afin de</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>comprendre les étapes du processus menant à</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>l’obtention des droits ainsi que les éléments clés</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>pour la gestion du capital intellectuel et l’obtention</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Analyser les divers outils, accords, et ententes</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>contractuelles liés à la PI incluant ceux adaptés aux</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>projets de développement technologique,</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>d&#39;amélioration de la production ou de création d&#39;un</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>nouveau design ou service</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Matrice de compétences</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>L&#39;acquisition</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>connaissances</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>scientifiques et techniques</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>et la maîtrise de leur mise</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>exigences propres</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>de l&#39;entreprise et</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>de la société</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>prise en compte de la dimension</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>organisationnelle</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 1 : La connaissance et la compréhension d&#39;un large champ de sciences fondamentales et la</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>capacité d&#39;analyse et de synthèse qui leur est associée.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 2 : L&#39;aptitude à mobiliser les ressources d&#39;un champ scientifique et technique liées à une</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 3 : La maîtrise des méthodes et des outils de l&#39;ingénieur.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 4 : La capacité à concevoir, concrétiser, tester et valider des solutions, des méthodes, produits,</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>systèmes et services innovants.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Se former autrement</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n°5 : La capacité à effectuer des activités de recherche, maîtriser les dispositifs expérimentaux et le</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>travail collaboratif.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n°6:La capacité à trouver l’information pertinente, à l’évaluer et à l’exploiter : compétence</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>informationnelle.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 7 : L&#39;aptitude à prendre en compte les enjeux de l&#39;entreprise: dimension économique, respect de</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>la qualité, compétitivité et productivité, exigence commerciales, intelligence économique.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 8 : L&#39;aptitude à prendre en compte les enjeux des relations au travail, d&#39;éthique, de sécurité et de</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>santé au travail.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 9 : L&#39;aptitude à prendre en compte les enjeux environnementaux, notamment par application des</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>principes du développement durable.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 10 : L&#39;aptitude à prendre en compte les enjeux et les besoins de la société.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 11 : La capacité à s&#39;insérer dans la vie professionnelle, à s&#39;intégrer dans une organisation, à</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>l&#39;animer et à la faire évoluer: exercice de responsabilité, esprit d&#39;équipe, engagement et leadership, management</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>de projets, maitrise d&#39;ouvrage, communication avec des spécialistes comme avec des non-spécialistes.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 12 : La capacité à entreprendre et innover, dans le cadre de projets personnels ou par l’initiative</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>et l’implication au sein de l’entreprise dans des projets entrepreneuriaux.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 13: l’aptitude à travailler en contexte international : maitrise d’une ou plusieurs langues</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>étrangères et ouverture culturelle associée, capacité d’adaptation aux contextes internationaux.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Compétence n° 14 : La capacité à se connaître, à s&#39;autoévaluer, à gérer ses compétences à opérer ses choix</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>professionnels.</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    
+  </table>
+
+  <!-- ══ BIBLIOGRAPHIC REFERENCES ═══════════════════════════════════════════ -->
+  <div class="section-title">Bibliographic References</div>
+  
+  <ul class="ref-list">
+    
+    <li>bibliographiques : • Corbel, P., Management stratégique des droits de la propriété intellectuelle , Gualino, 2007 : ouvrage qui cherche à appliquer aux droits de la propriété intellectuelle un angle résolument managérial. • François Dessemontet, Cedidac, 2000)La Propriété Intellectuelle, ; • Jean-Michel Bruguière, Droit des propriétés intellectuelles, 2e édition, Paris, Éditions Ellipses, Mise au point, 2011. • Oren Yager, « Intellectual Property : Observations on Efforts to Quantify the Economic Effects of Counterfeit and Pirated Goods », GAO, no 10-423, avril 2010 • A. et H.-J. Lucas, Traité de la propriété littéraire et artistique, 4ème éd., 2012. • C. Caron, Droit d&#39;auteur et droits voisins, Litec, 2ème éd., 2009. • P.-Y. Gautier, Propriété littéraire et artistique, PUF, 7ème éd., 2010. &gt; Se former autrement • F. Pollaud-Dulian, Le droit d&#39;auteur, Economica, 2005. • M. Vivant, J.-M. Bruiguière, Droit d&#39;auteur, Précis Dalloz, 2009. • C. Bernault, J.-P. Clavier, Dictionnaire de droit de la propriété intellectuelle, Ellipses, 2ème éd., 2014. • Jean-François Caillard, Thomas ParisJean-François Caillard, Thomas Paris «La Fabrique des start-up» Pearson , 2 éme édition, 2018 ● Droit de la propriété intellectuelle et le numérique, Dalloz IP/IT, numéro 12, décembre 2018. ● E. Treppoz, “Droit européen de la propriété intellectuelle”, RTD eur, n°4, p. 847 et s. ● A. Essid, Le Droit du numérique en Tunisie, Edition Latrach, 2024. &gt; Se former autrement</li>
+    
+  </ul>
+  
+
+</body>
+</html>

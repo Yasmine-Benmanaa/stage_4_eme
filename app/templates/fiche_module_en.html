@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ module_name }} – Module Sheet</title>
+  <style>
+    /* ══ Base ═══════════════════════════════════════════════════════════════ */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      color: black;
+      margin: 30px 40px;
+    }
+
+    /* ══ Last update line ═══════════════════════════════════════════════════ */
+    .header-date {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    /* ══ Tables ═════════════════════════════════════════════════════════════ */
+    .module-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    .module-table th {
+      background: #c00000;
+      color: white;
+      border: 1px solid black;
+      padding: 12px;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    .module-table td {
+      border: 1px solid black;
+      padding: 14px;
+      height: 28px;
+      vertical-align: middle;
+    }
+
+    .label {
+      width: 260px;
+      color: #c00000;
+      font-weight: bold;
+    }
+
+    /* ══ Section titles (red bar, white text) ════════════════════════════════ */
+    .section-title {
+      background: #c00000;
+      color: white;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 22px;
+      margin-bottom: 0;
+    }
+
+    /* ══ Objective / Assessment mode box ════════════════════════════════════ */
+    .content-box {
+      border: 1px solid black;
+      padding: 12px 14px;
+      font-size: 12pt;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .content-box .formula {
+      font-weight: bold;
+      margin: 6px 0;
+    }
+
+    .assessment-note {
+      min-height: 48px;
+    }
+
+    .learning-outcome-note {
+      font-size: 11pt;
+      margin: 6px 0 4px 0;
+      font-style: italic;
+    }
+
+    .empty-table-cell {
+      text-align: center;
+      color: #888;
+    }
+
+    .session-empty {
+      color: #888;
+      font-size: 10pt;
+      font-style: italic;
+    }
+
+    .empty-sessions {
+      color: #888;
+      padding: 10px;
+      font-style: italic;
+    }
+
+    .ref-empty {
+      color: #888;
+      font-style: italic;
+      padding: 8px 0;
+    }
+
+    /* ══ Learning outcomes table ═════════════════════════════════════════════ */
+    .lo-table th:nth-child(1) {
+      width: 12%;
+    }
+
+    .lo-table th:nth-child(2) {
+      width: 72%;
+    }
+
+    .lo-table th:nth-child(3) {
+      width: 16%;
+      text-align: center;
+    }
+
+    .lo-table td:nth-child(1) {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .lo-table td:nth-child(3) {
+      text-align: center;
+    }
+
+    .lo-legend {
+      font-size: 10px;
+      color: #444;
+      margin: 4px 0 16px 0;
+      font-style: italic;
+    }
+
+    /* ══ Session blocks ══════════════════════════════════════════════════════ */
+    .session-block {
+      border: 1px solid #999;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+
+    .session-header {
+      background: #e8e8e8;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 12pt;
+      border-bottom: 1px solid #999;
+    }
+
+    .session-body {
+      padding: 8px 12px;
+    }
+
+    .session-body ul {
+      margin: 4px 0 8px 20px;
+      padding: 0;
+    }
+
+    .session-body li {
+      margin-bottom: 3px;
+      font-size: 11pt;
+    }
+
+    .session-meta table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 11pt;
+    }
+
+    .session-meta td {
+      padding: 5px 8px;
+      border: 1px solid #ccc;
+      vertical-align: top;
+    }
+
+    .session-meta td.meta-label {
+      font-weight: bold;
+      background: #f2f2f2;
+      width: 40%;
+      color: #c00000;
+    }
+
+    /* ══ Assessment table ════════════════════════════════════════════════════ */
+    .eval-table th {
+      font-size: 10pt;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .eval-table td {
+      font-size: 10pt;
+      padding: 5px 5px;
+    }
+
+    .eval-table td:first-child {
+      width: 38%;
+    }
+
+    .eval-table td:not(:first-child) {
+      text-align: center;
+      width: 9%;
+    }
+
+    .x-mark {
+      color: #c00000;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* ══ References ══════════════════════════════════════════════════════════ */
+    .ref-list {
+      margin: 8px 0 0 20px;
+      padding: 0;
+      font-size: 11pt;
+    }
+
+    .ref-list li {
+      margin-bottom: 4px;
+    }
+
+    /* ══ Print ═══════════════════════════════════════════════════════════════ */
+    @media print {
+      body {
+        margin: 15mm 18mm;
+      }
+
+      .section-title {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .module-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ LAST UPDATE ══════════════════════════════════════════════════════════ -->
+  <div class="header-date">
+    <strong>Last update :</strong>
+    {{ last_update or '___ / ___ / ______' }}
+  </div>
+
+  <!-- ══ CODE / HE / HNE / ECTS TABLE ════════════════════════════════════════ -->
+  <table class="module-table">
+    <tr class="table-header">
+      <th>Code</th>
+      <th>HE</th>
+      <th>HNE</th>
+      <th>ECTS</th>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+
+  <!-- ══ MODULE MANAGER / TEACHERS / PEDAGOGICAL UNIT ════════════════════════ -->
+  <table class="module-table">
+    <tr>
+      <td class="label">Module Manager</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="label">Teachers &ndash; Instructors</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="label">Pedagogical Unit</td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+
+  <!-- ══ TEACHING UNIT / PREREQUISITES / LEVELS ══════════════════════════════ -->
+  <table class="module-table">
+    <tr>
+      <td class="label">Teaching Unit</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="label">Prerequisites</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td class="label">Levels and Options</td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+
+  <!-- ══ MODULE OBJECTIVE ════════════════════════════════════════════════════ -->
+  <div class="section-title">Module Objective</div>
+  <div class="content-box">
+    {{ objective or '&mdash;' }}
+  </div>
+
+  <!-- ══ ASSESSMENT MODE ══════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment Mode</div>
+  <div class="content-box assessment-note">
+    The average for this module is calculated as follows:
+  </div>
+
+  <!-- ══ LEARNING OUTCOMES ═══════════════════════════════════════════════════ -->
+  <div class="section-title">Learning Outcomes</div>
+  <p class="learning-outcome-note">
+    Upon successful completion of this module, the student will be able to:
+  </p>
+  <table class="module-table lo-table">
+    <tr>
+      <th>Code</th>
+      <th>Learning Outcome</th>
+      <th>Level (*)</th>
+    </tr>
+    {% for lo in learning_outcomes %}
+    <tr>
+      <td>{{ lo.code }}</td>
+      <td>{{ lo.text }}</td>
+      <td>{{ lo.level }}</td>
+    </tr>
+    {% endfor %}
+    {% if not learning_outcomes %}
+    <tr>
+      <td colspan="3" class="empty-table-cell">No learning outcomes extracted.</td>
+    </tr>
+    {% endif %}
+  </table>
+  <div class="lo-legend">
+    * (1: Remember, 2: Understand, 3: Apply, 4: Analyze, 5: Evaluate, 6: Create)
+  </div>
+
+  <!-- ══ DETAILED CONTENT ════════════════════════════════════════════════════ -->
+  <div class="section-title">Detailed Content</div>
+
+  {% for ch in chapters %}
+  <div class="session-block">
+    <div class="session-header">
+      Session {{ ch.session }}{% if ch.title %} &mdash; {{ ch.title }}{% endif %}
+    </div>
+    <div class="session-body">
+      {% if ch.objectives %}<ul class="session-objectives">{% for obj in ch.objectives %}<li>{{ obj }}</li>{% endfor %}</ul>{% else %}<p class="session-empty">No objectives extracted.</p>{% endif %}
+
+      <div class="session-meta">
+        <table>
+          <tr>
+            <td class="meta-label">Learning Situation(s)</td>
+            <td>{{ ch.situation or 'Not specified' }}</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Duration</td>
+            <td>{{ ch.duration or 'Not specified' }}</td>
+          </tr>
+          <tr>
+            <td class="meta-label">Deliverable(s)</td>
+            <td>{{ ch.output or 'Not specified' }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  {% if not chapters %}
+  <p class="empty-sessions">No sessions extracted.</p>
+  {% endif %}
+
+  <!-- ══ ASSESSMENT TABLE ═════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment</div>
+  <table class="module-table eval-table">
+    <tr>
+      <th>Competency</th>
+      <th>Oral<br>Assessment</th>
+      <th>Written<br>Exam / MCQ</th>
+      <th>Report /<br>Homework</th>
+      <th>Presen-<br>tation</th>
+      <th>Lab<br>Work</th>
+      <th>Project</th>
+    </tr>
+    {% for row in evaluation %}
+    <tr>
+      <td>{{ row.competence }}</td>
+      <td>{% if row.oral %}<span class="x-mark">✓</span>{% endif %}</td>
+      <td>{% if row.written %}<span class="x-mark">✓</span>{% endif %}</td>
+      <td>{% if row.homework %}<span class="x-mark">✓</span>{% endif %}</td>
+      <td>{% if row.presentation %}<span class="x-mark">✓</span>{% endif %}</td>
+      <td>{% if row.tp %}<span class="x-mark">✓</span>{% endif %}</td>
+      <td>{% if row.project %}<span class="x-mark">✓</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    {% if not evaluation %}
+    <tr>
+      <td colspan="7" class="empty-table-cell">
+        No assessment data extracted.
+      </td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <!-- ══ BIBLIOGRAPHIC REFERENCES ════════════════════════════════════════════ -->
+  <div class="section-title">Bibliographic References</div>
+  {% if references %}<ul class="ref-list">{% for ref in references %}<li>{{ ref }}</li>{% endfor %}</ul>{% else %}<p class="ref-empty">No explicitly mentioned bibliographic references.</p>{% endif %}
+
+</body>
+
+</html>

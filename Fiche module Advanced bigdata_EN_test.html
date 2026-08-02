@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced BigData – Module Sheet</title>
+  <style>
+    /* ── Base ───────────────────────────────────────────────────── */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 30px 40px;
+      color: #000;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .doc-header .logo-cell {
+      width: 120px;
+    }
+    .doc-header .logo-cell img {
+      max-width: 110px;
+      max-height: 50px;
+      object-fit: contain;
+    }
+    .doc-header .title-cell {
+      text-align: center;
+      flex: 1;
+    }
+    .doc-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .doc-header .subtitle {
+      font-size: 11px;
+      color: #555;
+      margin-top: 2px;
+    }
+    .doc-header .last-update {
+      font-size: 10px;
+      text-align: right;
+      color: #666;
+      min-width: 130px;
+    }
+
+    /* ── Tables ──────────────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 11px;
+    }
+    th, td {
+      border: 1px solid #666;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+    th {
+      background: #c20000;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+    }
+    td.label {
+      font-weight: bold;
+      background: #f2f2f2;
+      width: 22%;
+      white-space: nowrap;
+    }
+    /* Header metadata table — labels in red row */
+    .meta-table th {
+      background: #c20000;
+      color: #fff;
+      text-align: center;
+      font-size: 10.5px;
+    }
+    .meta-table td {
+      text-align: center;
+      font-size: 10.5px;
+    }
+
+    /* ── Section titles ──────────────────────────────────────────── */
+    .section-title {
+      background: #c20000;
+      color: #fff;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 12px;
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+
+    /* ── Objective ───────────────────────────────────────────────── */
+    .objective-box {
+      border: 1px solid #999;
+      padding: 7px 10px;
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    /* ── Assessment mode ─────────────────────────────────────────── */
+    .assessment-mode-box {
+      border: 1px solid #999;
+      padding: 7px 10px;
+      margin-top: 0;
+      font-size: 11px;
+    }
+    .assessment-mode-box .formula {
+      font-weight: bold;
+      margin: 4px 0;
+    }
+
+    /* ── Learning outcomes table ─────────────────────────────────── */
+    .lo-table th:nth-child(1) { width: 12%; }
+    .lo-table th:nth-child(2) { width: 72%; }
+    .lo-table th:nth-child(3) { width: 16%; text-align: center; }
+    .lo-table td:nth-child(1) { text-align: center; font-weight: bold; }
+    .lo-table td:nth-child(3) { text-align: center; }
+    .lo-legend {
+      font-size: 10px;
+      color: #444;
+      margin-top: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Session blocks ──────────────────────────────────────────── */
+    .session-block {
+      border: 1px solid #bbb;
+      margin-top: 10px;
+      page-break-inside: avoid;
+    }
+    .session-header {
+      background: #e8e8e8;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 11.5px;
+      border-bottom: 1px solid #bbb;
+    }
+    .session-body {
+      padding: 6px 10px;
+    }
+    .session-body ul {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+    }
+    .session-body li {
+      margin-bottom: 2px;
+    }
+    .session-meta {
+      margin-top: 6px;
+      font-size: 10.5px;
+    }
+    .session-meta table {
+      margin: 0;
+      font-size: 10.5px;
+    }
+    .session-meta td {
+      padding: 3px 6px;
+      border: 1px solid #ccc;
+    }
+    .session-meta td.meta-label {
+      font-weight: bold;
+      background: #f2f2f2;
+      width: 38%;
+    }
+
+    /* ── Assessment table ────────────────────────────────────────── */
+    .eval-table th {
+      font-size: 10px;
+      padding: 4px 3px;
+      text-align: center;
+    }
+    .eval-table td {
+      font-size: 10px;
+      padding: 3px 4px;
+    }
+    .eval-table td:first-child {
+      width: 38%;
+    }
+    .eval-table td:not(:first-child) {
+      text-align: center;
+      width: 9%;
+    }
+    .x-mark {
+      color: #c20000;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    /* ── References ──────────────────────────────────────────────── */
+    .ref-list {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      font-size: 11px;
+    }
+    .ref-list li {
+      margin-bottom: 3px;
+    }
+
+    /* ── Print ───────────────────────────────────────────────────── */
+    @media print {
+      body { margin: 15mm 18mm; }
+      .section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .session-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ DOCUMENT HEADER ════════════════════════════════════════════════════ -->
+  <div class="doc-header">
+    <div class="logo-cell">
+      
+      <img src="file:///C:/Users/Yassmibe%20Belmanaa/fichier_module_pret/frontend/esprit%20logo.png" alt="ESPRIT Logo">
+      
+    </div>
+    <div class="title-cell">
+      <h1>Module Sheet</h1>
+      <div class="subtitle">Advanced BigData</div>
+    </div>
+    <div class="last-update">
+      Last update: Septembre 2025
+    </div>
+  </div>
+
+  <!-- ══ METADATA TABLE (row 1: Code / HE / HNE / ECTS / Coordinator / Teachers) ══ -->
+  <table class="meta-table">
+    <tr>
+      <th>Code</th>
+      <th>HE</th>
+      <th>HNE</th>
+      <th>ECTS</th>
+      <th>Module Coordinator</th>
+      <th>Instructors – Contributors</th>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>Rim Bouhaouel (rim.bouhaouel@esprit.tn)</td>
+      <td>Rim bouhaouel ,Manel Khamessi,Nesrine Bouazizi, mariem glaa, lilia gossa , Noura</td>
+    </tr>
+  </table>
+
+  <!-- ══ METADATA TABLE (row 2: Teaching Unit / Unit / Prerequisites / Levels) ══ -->
+  <table class="meta-table">
+    <tr>
+      <th>Pedagogical Unit</th>
+      <th>Teaching Unit</th>
+      <th>Prerequisites</th>
+      <th colspan="3">Levels and Options</th>
+    </tr>
+    <tr>
+      <td>GL-BD</td>
+      <td></td>
+      <td>Base de données, Pyhton, java</td>
+      <td colspan="3">4ème ERP-BI, 4ème DS, 4ème SAE,4ème TWIN</td>
+    </tr>
+  </table>
+
+  <!-- ══ MODULE OBJECTIVE ═══════════════════════════════════════════════════ -->
+  <div class="section-title">Module Objective</div>
+  <div class="objective-box">
+    A la fin de ce module l’apprenant sera capable d’identifier les concepts du big data, et de manipuler les données NOSQL en utilisant les outils appropriés .
+  </div>
+
+  <!-- ══ ASSESSMENT MODE ════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment Mode</div>
+  <div class="assessment-mode-box">
+    <p>The grade for this module is calculated as follows:</p>
+    <p class="formula">Grade () = Continuous Assessment × 40% + Final Exam × 60%</p>
+    <p>
+      The continuous assessment grade is the average of in-class practical work,
+      individual take-home assignments (Homework), and practical workshops
+      conducted at the end of each period.
+    </p>
+  </div>
+
+  <!-- ══ LEARNING OUTCOMES ══════════════════════════════════════════════════ -->
+  <div class="section-title">Learning Outcomes</div>
+  <p style="font-size:11px; margin:4px 0 4px 0;">
+    Upon successful completion of this module, the student will be able to:
+  </p>
+  <table class="lo-table">
+    <tr>
+      <th>Code</th>
+      <th>Learning Outcome</th>
+      <th>Level (*)</th>
+    </tr>
+    
+    
+    <tr><td colspan="3" style="text-align:center;color:#888;">No learning outcomes extracted.</td></tr>
+    
+  </table>
+  <div class="lo-legend">
+    * (1: Remember, 2: Understand, 3: Apply, 4: Analyze, 5: Evaluate, 6: Create)
+  </div>
+
+  <!-- ══ DETAILED CONTENT ═══════════════════════════════════════════════════ -->
+  <div class="section-title">Detailed Content</div>
+
+  
+
+  
+  <p style="color:#888;padding:8px;">No sessions extracted.</p>
+  
+
+  <!-- ══ ASSESSMENT TABLE ════════════════════════════════════════════════════ -->
+  <div class="section-title">Assessment</div>
+  <table class="eval-table">
+    <tr>
+      <th>Competency</th>
+      <th>Oral Assessment</th>
+      <th>Written Exam / MCQ</th>
+      <th>Report / Homework</th>
+      <th>Presentation</th>
+      <th>Lab Work (TP)</th>
+      <th>Project</th>
+    </tr>
+    
+    <tr>
+      <td>Définir le concept Big Data et citer ses termes</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Illustrer les spécificités d’une architecture</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Faire de la programmation parallèle avec</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Comparer les langages de requête Hadoop</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Identifier et décrire les concepts clé du</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Définir et expliquer les termes clés de</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Décrire l’architecture distribuée du</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Expliquer et Manipuler la base de données</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>NOSQL avecMongoDB</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Manipuler la base de données NOSQL avec</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    <tr>
+      <td>Expliquer et manipuler la base de données</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    
+    
+  </table>
+
+  <!-- ══ BIBLIOGRAPHIC REFERENCES ═══════════════════════════════════════════ -->
+  <div class="section-title">Bibliographic References</div>
+  
+  <ul class="ref-list">
+    
+    <li>bigdatauniversity.com Support formation IBM BigInsight Se former autrement | atabricks.com</li>
+    
+  </ul>
+  
+
+</body>
+</html>

@@ -19,42 +19,74 @@
 
   <main class="content">
     <section class="hero">
-      <h1>Traduire un support de cours</h1>
+      <h1>Traduire une fiche module FR → EN</h1>
+
     </section>
 
+    <!-- Statut / Erreur -->
+    <div class="status-bar" *ngIf="lastError">
+      <div class="status err">⚠️ {{ lastError }}</div>
+    </div>
+    <div class="status-bar" *ngIf="translatingInplace">
+      <div class="status">⏳ Traduction en cours...</div>
+    </div>
+    <div class="status-bar" *ngIf="translationReady && !lastError && !translatingInplace">
+      <div class="status ok">✅ Traduction terminée avec succès :
+      </div>
+    </div>
+
     <section class="translate-panel">
-      <div
-        class="dropzone"
-        [class.has-file]="!!fileName"
-        (click)="fileInput.click()"
-      >
-        <input
-          #fileInput
-          type="file"
-          hidden
-          accept=".txt,.doc,.docx,.pdf,.md"
-          (change)="onFileSelected($event)"
-        />
+      <!-- Zone de dépôt (visible si pas encore de traduction prête) -->
+      <div class="dropzone" [class.has-file]="!!fileName" (click)="fileInput.click()" *ngIf="!translationReady">
+        <input #fileInput type="file" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.markdown"
+          (change)="onFileSelected($event)" />
 
         <div class="dropzone-icon">📄</div>
-        <h2>Glissez votre fichier ici</h2>
-        <p>ou cliquez pour choisir un support de cours</p>
-        <span class="formats">TXT, DOCX, PDF, MD...</span>
+        <h2>Glissez votre fiche module ici</h2>
+        <p>ou cliquez pour choisir un fichier <b>.pdf</b>, <b>.doc(x)</b>, <b>.ppt(x)</b>, <b>.md</b>, <b>.txt</b></p>
+        <span class="formats">Formats supportés : PDF, Word, PowerPoint, Markdown, TXT</span>
       </div>
 
-      <div class="file-info" *ngIf="fileName">
+      <div class="file-info" *ngIf="fileName && !translationReady">
         <span class="file-name">{{ fileName }}</span>
+        <span class="file-meta" *ngIf="extractionMeta">
+          • {{ extractionMeta.chars_md?.toLocaleString() }} caractères extraits
+          • {{ extractionMeta.headings_count ?? 0 }} section(s) détectée(s)
+        </span>
         <button type="button" class="btn-link" (click)="clearFile()">Supprimer</button>
       </div>
 
-      <div class="actions">
-        <button type="button" class="btn secondary" [disabled]="!translatedContent" (click)="onDownload()">
-          Télécharger la traduction
+      <!-- Bouton principal de lancement du traitement -->
+      <div class="actions template-actions" *ngIf="!translationReady">
+        <button type="button" class="btn primary-btn inplace-btn" [disabled]="!selectedFile || translatingInplace"
+          (click)="onTranslateInplace()" title="Traduire la fiche module du français vers l'anglais">
+          <span *ngIf="!translatingInplace">⚙️ Lancer la traduction (FR → EN)</span>
+          <span *ngIf="translatingInplace">⏳ Traduction en cours...</span>
         </button>
-        <button type="button" class="btn primary" [disabled]="!fileContent || translating" (click)="onTranslate()">
-          <span *ngIf="!translating">Traduire FR → EN</span>
-          <span *ngIf="translating">Traduction en cours...</span>
-        </button>
+      </div>
+
+      <!-- CHOIX DE TÉLÉCHARGEMENT APPRÈS LE TRAITEMENT -->
+      <div class="download-section" *ngIf="translationReady">
+        <div class="download-header">
+          <h2>🎉 Votre fiche module traduite est prête !</h2>
+
+        </div>
+
+        <div class="download-buttons">
+          <button type="button" class="btn download-btn zip-btn" (click)="downloadZip()" *ngIf="zipBlob">
+
+            <div class="btn-text">
+              <span class="btn-title">Télécharger</span>
+
+            </div>
+          </button>
+        </div>
+
+        <div class="reset-action">
+          <button type="button" class="btn-secondary" (click)="clearFile()">
+            🔄 Traduire un autre fichier
+          </button>
+        </div>
       </div>
     </section>
   </main>

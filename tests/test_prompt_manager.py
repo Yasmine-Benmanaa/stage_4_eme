@@ -120,6 +120,25 @@ RENDU: TP
     assert parsed[0]["situation"] == "Cours intégré"
 
 
+def test_format_chapters_uses_seance_and_chapitre_numbers():
+    from app.output_formatter import format_chapters
+
+    chapters = [
+        {
+            "seance": "2",
+            "title": "Chapitre 3 : Advanced Topics",
+            "objectives": ["Comprendre le concept"],
+            "content_points": ["Notion A"],
+            "situation": "Cours intégré",
+            "duree": "1h30",
+            "rendu": "TP",
+        }
+    ]
+    result = format_chapters(chapters)
+    assert "### Séance 2 – Chapitre 3 : Advanced Topics" in result
+    assert "| **Situation(s) d'apprentissage** | Cours intégré |" in result
+
+
 def test_validate_prompt_genericity_detects_specific_terms():
     generic_prompt = module_objective_prompt("Synthèse de test")
     result = validate_prompt_genericity(generic_prompt)
