@@ -1,0 +1,160 @@
+[Page 1]
+Fiche Module : droit
+Dernière mise à jour : ___/___/______
+Code
+HE
+HNE
+ECTS
+Responsable Module
+Enseignants – Intervenants
+Unité pédagogique
+Unité d'enseignement
+Prérequis
+Niveaux et Options
+Objectif du module
+À la fin de ce module, l'apprenant sera capable de comprendre et appliquer les principaux concepts de
+droit de la propriété intellectuelle dans divers domaines tels que les applications mobiles, les bases de
+données, l'intelligence artificielle et la création de nouvelles entreprises. Il s'acquerra également d'une
+connaissance approfondie des droits d'auteur, du brevet, de la protection de la vie privée et du droit
+commercial en lien avec ces domaines. En outre, il sera capable de proposer des bonnes pratiques pour
+utiliser l'intelligence artificielle tout en respectant les droits d'auteur et la protection de la vie privée, et
+d'utiliser efficacement le Label Startup pour encourager la croissance économique de ses entreprises.
+Mode d'évaluation
+La moyenne de ce module est calculée comme suit :
+Acquis d'apprentissage
+À la validation de ce module l'étudiant sera capable de :
+Code
+Acquis d'apprentissage
+Niveau (*)
+AA1
+Définir les concepts fondamentaux de la propriété intellectuelle.
+1
+
+[OCR Image Page 1]
+HONORIS UNITED UNIVERSITIES
+
+Se former autrement
+
+[Page 2]
+AA2
+Comprendre les différences entre les droits d'auteur pour le code source
+d'une application mobile et.
+—
+AA3
+Expliquer les conditions requises pour que l'utilisation du code source
+d'une application mobile puisse être.
+2
+AA4
+Analyser la situation de propriété intellectuelle qui résulte lorsqu'un
+développeur crée un produit similaire à.
+4
+AA5
+Évaluer les avantages fiscaux et administratifs liés au Label Startup pour
+une nouvelle entreprise.
+5
+AA6
+Critiquer les méthodes de protection des droits d'auteur lorsqu'elles sont
+utilisées dans l'industrie de la.
+5
+AA7
+Démontrer comment les bonnes pratiques peuvent aider à utiliser
+efficacement l'AI tout en respectant les.
+3
+AA8
+Interpréter les conditions de protection des designs et modèles industriels
+pour protéger l'extérieur d'une nouvelle.
+4
+* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)
+Contenu détaillé
+Séance 1 – Chapitre 1 : Droit de la propriété intellectuelle DROIT & TIC (4ème année)
+  • Analyser les droits d'auteur pour le code source d'une application mobile
+  • Expliquer les conditions requises pour une protection par brevet des applications mobiles
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Non spécifiée
+Séance 2 – Chapitre 2 : Droit de la propriété intellectuelle DROIT & TIC (4ème année)
+  • Définir les limitations et exceptions au droit d'auteur pour les bases de données
+  • Expliquer le régime spécifique des producteurs de bases de donées en Europe et aux États-Unis
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Non spécifiée
+Séance 3 – Chapitre 3 : Droit de la propriété intellectuelle DROIT & TIC (4ème année)
+  • Analyser les controverses autour du droit d'auteur et l'IA
+  • Expliquer les moyens de protéger les droits d'auteur lorsque l'IA est utilisée pour créer du contenu
+original
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Non spécifiée
+Séance 4 – Chapitre 4 : Entreprise, Société & Startup: Aspects Juridiques (4ème année)
+  • Définir le Label Startup et ses avantages fiscaux et administratifs
+
+[Page 3]
+• Expliquer la protection des designs et modèles industriels en matière de création de nouvelles
+entreprises
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Non spécifiée
+Évaluation
+Compétence
+Oral
+assessment
+Written
+exam/MCQ
+Report/Hom
+ework
+Presentation
+TP
+Project
+Définir les concepts fondamentaux de la propriété
+intellectuelle.
+X
+Comprendre les différences entre les droits d'auteur
+pour le code source d'une application mobile et.
+X
+Expliquer les conditions requises pour que
+l'utilisation du code source d'une application mobile
+puisse être.
+X
+X
+Analyser la situation de propriété intellectuelle qui
+résulte lorsqu'un développeur crée un produit
+similaire à.
+X
+Évaluer les avantages fiscaux et administratifs liés
+au Label Startup pour une nouvelle entreprise.
+X
+X
+Critiquer les méthodes de protection des droits
+d'auteur lorsqu'elles sont utilisées dans l'industrie
+de la.
+X
+X
+Démontrer comment les bonnes pratiques peuvent
+aider à utiliser efficacement l'AI tout en respectant
+les.
+X
+X
+Interpréter les conditions de protection des designs
+et modèles industriels pour protéger l'extérieur
+d'une nouvelle.
+X
+Références bibliographiques
+Références bibliographiques
+"Mobile Apps, Copyright, and Patent Law" - John Wiley & Sons (2019)
+"Database Rights in Europe and the US" - Sweet & Maxwell (2018)
+"Intellectual Property Rights in Artificial Intelligence" - Oxford University Press (2020)
+"The Use of Copyrighted Characters in AI Development" - Harvard Law Review (2019)
+"Digital Rights Management and Blockchain Technology for Intellectual Property Protection" - IEEE
+Access (2018)

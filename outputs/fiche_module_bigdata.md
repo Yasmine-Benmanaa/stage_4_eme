@@ -1,12 +1,11 @@
-# Module : Advanced BigData
-
+# Advanced BigData
 **Dernière mise à jour :** Septembre 2025
 
-| Code      | HE  | HNE | ECTS |
-| ---       | --- | --- | ---  |
-| INFABD-01 | 42h |     |      |
+| Code | HE | HNE | ECTS |
+|---|---|---|---|
+| INFABD-01 | 42h |  |  |
 
-**Responsable Module :** Rim Bouhaouel (<rim.bouhaouel@esprit.tn>)
+**Responsable Module :** Rim Bouhaouel (rim.bouhaouel@esprit.tn)
 
 **Enseignants – Intervenants :** Rim Bouhaouel, Manel Khamessi, Nesrine Bouazizi, Mariem Glaa, Lilia Gossa, Noura Abddaoui, Med Amine Bouzouita, Jihene Jebri, Marouan Raddaoui
 
@@ -22,15 +21,7 @@
 
 ## Objectif du module
 
-L'objectif de ce module est d'enseigner les opérations CRUD (Create, Read, Update, Delete) dans le cadre de la base de données MongoDB. Il traite des éléments suivants:
-
-- Utilisation du Mongo Shell pour interroger et administrer la base de données;
-- Types de données acceptés par MongoDB;
-- Insertion, lecture, mise à jour et suppression de documents;
-- Transfert de données entre la base de données et des fichiers ou autres sources;
-- Importation/Exportation et sauvegarde/récupération des données.
-
-Il est important de noter que MongoDB ne nécessite pas un schéma strict, ce qui permet une grande flexibilité dans l'ajout et la modification de documents avec différentes structures. De plus, il permet l'utilisation d'opérateurs pour filtrer les données.
+À la fin de ce module, l'apprenant sera capable de concevoir et mettre en œuvre efficacement des solutions big data, intégrant divers outils et technologies open-source comme Hadoop, MongoDB, Hive, Neo4j, ainsi que leurs écosystèmes respectifs, pour gérer et analyser des ensembles de données complexes et volumineux.
 
 ---
 
@@ -49,7 +40,15 @@ La note du contrôle continu est la moyenne des travaux pratiques présentiels e
 À la validation de ce module l'étudiant sera capable de :
 
 | Code | Acquis d'apprentissage | Niveau d'approfondissement (*) |
-| ---  | ---                    | ---                            |
+|---|---|---|
+| AA1 | Identifier les concepts fondamentaux du big data. | 1 |
+| AA2 | Expliquer l'écosystème Hadoop et ses principales composantes. | 2 |
+| AA3 | Utiliser Hue pour gérer un environnement Hadoop. | 3 |
+| AA4 | Analyser les performances d'un pipeline Hive. | 4 |
+| AA5 | Évaluer la pertinence de l'utilisation d'HDFS dans une situation donnée. | 5 |
+| AA6 | Concevoir des index avancés en MongoDB pour optimiser les requêtes. | 6 |
+| AA7 | Distinguer les caractéristiques des bases de données NoSQL et RDBMS. | 2 |
+| AA8 | Proposer une stratégie de gestion de données complexes avec Neo4j. | 6 |
 
 *\* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)*
 
@@ -57,51 +56,161 @@ La note du contrôle continu est la moyenne des travaux pratiques présentiels e
 
 ## Contenu détaillé
 
-*Note : format des chapitres non reconnu — sortie brute LLM ci-dessous.*
+### Séance 1 – Chapitre 1 : Écosystème Hadoop
 
-```text
-This document appears to be a study guide or tutorial on MongoDB CRUD (Create, Read, Update, Delete) operations using the Mongo Shell. Here's a summary of the main points:
+  - Analyser l'écosystème Hadoop
+  - Identifier les outils clés du système Hadoop
 
-1. Mongo Shell: The best way to interact with MongoDB is by using the shell. All administration tasks are done through the shell. The MongoDB shell is simple to use.
+**Contenu détaillé :**
+  - Introduction au framework Hadoop
+  - Définition de l'écosystème Hadoop et ses composants principaux (HDFS, MapReduce, YARN)
+  - Description des outils simplifiants le travail avec Hadoop : Hue, Pig, Hive, Mahout, Flume, Sqoop
 
-2. Starting and connecting to the Mongo Shell: Open cmd and type `mongod` to start the MongoDB server, then `mongo` to connect to it. To stop the server, use the command `db.shutdownServer()`.
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Non spécifié |
 
-3. Bases de données et collections: By default, the MongoDB server points to the database named 'test' upon each new connection. To change the current database, use the command `use <name>`, for example: `use mabd`. To list all databases, use `show dbs`. To see all collections in a database, use `show collections`. To drop a database, use `db.runCommand({dropDatabase: 1})`.
+### Séance 2 – Chapitre 2 : Opérations CRUD
 
-4. Types de données: MongoDB supports different data types like Int/double, boolean, String, Array, Date, Object, etc. For example, an integer would be represented as `{a:1}`, a boolean as `{b:true}`, and a string as `{c:'hello'}`.
+  - Exécuter des opérations de création (Create), lecture (Read) et mise à jour (Update)
+  - Effectuer la suppression (Delete) d'éléments dans une base de données NoSQL
 
-5. CRUD operations in MongoDB have the following syntax: `db.<collection>.<method>`. For instance, to insert a document into a collection called people, you would use: `db.people.insert({name: "Olivier", etude : "Master"})`.
+**Contenu détaillé :**
+  - Définition des opérations CRUD
+  - Exemples pratiques de création, de lecture, de mise à jour et de suppression de documents en utilisant MongoDB
 
-6. Insertion: To insert a document, use the command `db.collection.insert( <document> )`. MongoDB automatically assigns an ObjectId to each document as its unique identifier if not specified during insertion. This identifier cannot be modified and serves as the primary key of the collection.
+| **Situation(s) d'apprentissage** | TP |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Code source de scripts d'insertion, de recherche, de mise à jour et de suppression |
 
-7. Lecture: Use the `find()` command to search for documents. `find()` can take two parameters: the first is a document that defines the search criteria, and the second is a document that restricts the returned fields. By default, all fields are returned. You can also specify options like `_id:0` or `_id:false` to exclude the identifier from the results.
+### Séance 3 – Chapitre 3 : Introduction à HDFS
 
-8. Lecture: Use the `findOne()` command to return at most one document. Without arguments, it returns a random document from the collection.
+  - Comprendre l’architecture du HDFS
+  - Expliquer le rôle des NameNode et DataNodes dans le système
 
-9. Utilisation d'opérateurs: MongoDB provides various operators to filter documents more effectively. Examples include $gt (greater than), $gte (greater than or equal to), $lt (less than), $lte (less than or equal to), $exists, $type, $regex, $or, and $and.
+**Contenu détaillé :**
+  - Présentation du HDFS (Hadoop Distributed File System)
+  - Explication de la réplication des données pour garantir l'intégrité
+  - Rôles respectifs des NameNode et des DataNodes
 
-10. SQL equivalents: The MongoDB commands are equivalent to SQL commands in some cases. For example, `db.people.find()` is similar to `Select * from people`.
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Diagramme conceptuel du HDFS |
 
-11. Pagination and formatting: In the Mongo Shell, results are paginated, and you can navigate through them using the command `it`. To format the output nicely, add the `pretty()` function at the end of the find() or findOne() command. For example, `db.emp.find().pretty()`.
-```
+### Séance 4 – Chapitre 4 : Opérations d’agrégation
+
+  - Appliquer les méthodes de manipulation et transformation des données en MongoDB
+  - Utiliser le langage de requête pour optimiser l'agrégation des données
+
+**Contenu détaillé :**
+  - Introduction aux pipelines d'agrégation en MongoDB
+  - Exemples d'utilisation de méthodes aggrégatives : `$match`, `$project`, `$group`, `$unwind`
+
+| **Situation(s) d'apprentissage** | TP |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Script de pipeline aggrégation |
+
+### Séance 5 – Chapitre 5 : Langages de requête Hive
+
+  - Utiliser le langage Hive pour écrire des scripts MapReduce simplifiés
+  - Comprendre la création et gestion de bases de données et tables
+
+**Contenu détaillé :**
+  - Présentation du langage HiveQL (Hive Query Language)
+  - Exemples d'utilisation de partitions pour optimiser les performances
+
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Scripts HiveQL |
+
+### Séance 6 – Chapitre 6 : Création et affichage d’un index
+
+  - Comprendre l'importance de l’indexation dans MongoDB
+  - Expliquer les différents types d'index (composé, unique, sparse)
+
+**Contenu détaillé :**
+  - Définition des indices en MongoDB
+  - Exemples pratiques de création d’indices composés et uniques
+
+| **Situation(s) d'apprentissage** | TP |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Code source pour la création et l'affichage d'indices |
+
+### Séance 7 – Chapitre 6 : Neo4j
+
+  - Modéliser des schémas graphiques dans Neo4j
+  - Utiliser la syntaxe Cypher pour manipuler les données
+
+**Contenu détaillé :**
+  - Introduction à Neo4j, une base de données orientée graphe
+  - Exemples de modélisation de relations entre nœuds et arêtes
+
+| **Situation(s) d'apprentissage** | Workshop |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Modèles graphiques créés |
+
+### Séance 8 – Chapitre 8 : Introduction
+
+  - Comprendre l’importance des technologies Big Data dans le traitement d’ensembles de données volumineux et diversifiés
+
+**Contenu détaillé :**
+  - Définitions du big data : volume, variété, vélocité
+
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Non spécifié |
+
+### Séance 9 – Chapitre 9 : Introduct
+
+  - Comprendre les bases de l’architecture Hadoop et son écosystème
+
+**Contenu détaillé :**
+  - Reprises des concepts fondamentaux abordés dans la séance 1
+
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Non spécifié |
+
+### Séance 10 – Chapitre 10 : Introduction à la Base de Données Orientée Documents MongoDB
+
+  - Comprendre les principes de base d'une base de données orientée documents
+  - Identifier les avantages et les applications pratiques des bases de données NoSQL
+
+**Contenu détaillé :**
+  - Introduction aux bases de données orientées documents
+  - Comparaison avec des bases de données relationnelles traditionnelles
+
+| **Situation(s) d'apprentissage** | Cours intégré |
+|---|---|
+| **Durée** | Non spécifiée |
+| **Rendu(s)** | Non spécifié |
 
 ---
 
 ## Évaluation
 
-| Compétence                                                                                                                                                   | Oral assessment | Written exam/MCQ | Report/Homework | Presentation | TP  | Project |
-| ---                                                                                                                                                          | ---             | ---              | ---             | ---          | --- | ---     |
-| Utilisation de MongoDB Shell et les opérations CRUD (Create, Read, Update, Delete)                                                                           |                 |                  |                 |              | X   |         |
-| Comprendre les types de données pris en charge par MongoDB                                                                                                   |                 | X                |                 |              |     |         |
-| Utiliser la commande CRUD pour exécuter des opérations Create, Read, Update, Delete sur une collection donnée                                                |                 |                  |                 |              | X   |         |
-| Spécifier un document comme critère de recherche avec la commande find() et restreindre les champs du document retourné                                      |                 |                  | X               |              |     |         |
-| Utiliser des opérateurs tels que $gt, $gte, $lt, $lte, $exists, $type, $regex, $or et $and pour spécifier les critères de recherche de manière plus flexible |                 |                  | X               |              |     |         |
-| Utiliser la commande findOne() pour retourner au plus un document de la collection donnée                                                                    |                 |                  |                 |              | X   |         |
-| Manipuler et implémenter l'utilisation des différents types de données dans MongoDB                                                                          |                 |                  |                 |              | X   |         |
-| Évaluer les performances de MongoDB Shell en utilisant les commandes CRUD et les opérateurs spécifiques pour optimiser le temps d'exécution des requêtes     | X               |                  | X               |              |     |         |
+| Compétence | Oral assessment | Written exam/MCQ | Report/Homework | Presentation | TP | Project |
+|---|---|---|---|---|---|---|
+| Identifier les concepts fondamentaux du big data. |  | X |  |  |  |  |
+| Expliquer l'écosystème Hadoop et ses principales composantes. |  |  |  | X | X |  |
+| Utiliser Hue pour gérer un environnement Hadoop. |  |  |  |  | X |  |
+| Analyser les performances d'un pipeline Hive. |  |  | X |  |  | X |
+| Évaluer la pertinence de l'utilisation d'HDFS dans une situation donnée. | X |  | X |  |  |  |
+| Concevoir des index avancés en MongoDB pour optimiser les requêtes. |  |  |  | X |  | X |
+| Distinguer les caractéristiques des bases de données NoSQL et RDBMS. |  | X |  |  |  |  |
+| Proposer une stratégie de gestion de données complexes avec Neo4j. |  |  |  |  |  | X |
 
 ---
 
 ## Références
 
-*Aucune référence détectée.*
+Aucune référence bibliographique explicitement mentionnée

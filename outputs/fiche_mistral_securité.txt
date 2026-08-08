@@ -1,0 +1,171 @@
+[Page 1]
+Fiche Module : securité informatique
+Dernière mise à jour : ___/___/______
+Code
+HE
+HNE
+ECTS
+Responsable Module
+Enseignants – Intervenants
+Unité pédagogique
+Unité d'enseignement
+Prérequis
+Niveaux et Options
+Objectif du module
+À la fin de ce module, l'apprenant sera capable de comprendre et mettre en œuvre les principaux
+concepts et outils relatifs à la sécurité informatique pour identifier, prévenir, détecter et réagir à différentes
+menaces cybernétiques, tout en respectant des bonnes pratiques de sécurité. Cette compréhension
+globalement transferable permettra également d'utiliser des systèmes de détection d'intrusion, mettre en
+place une association de sécurité IPsec et de protéger efficacement les réseaux informatiques contre
+différentes attaques.
+Mode d'évaluation
+La moyenne de ce module est calculée comme suit :
+Acquis d'apprentissage
+À la validation de ce module l'étudiant sera capable de :
+Code
+Acquis d'apprentissage
+Niveau (*)
+AA1
+Définir les principaux types d'attaques informatiques et les bonnes
+pratiques de sécurité pour les protéger.
+1
+
+[OCR Image Page 1]
+HONORIS UNITED UNIVERSITIES
+
+Se former autrement
+
+[Page 2]
+AA2
+Expliquer comment fonctionne une Autorité de Certification (CA) dans le
+contexte des communications en ligne.
+2
+AA3
+Décrire les attaques web sur les applications Web, telles que l'injection
+SQL et Cross-Site Scripting.
+2
+AA4
+Analyser des systèmes de détection d'intrusion tels que les IDS (Intrusion
+Detection System) et IPS.
+4
+AA5
+Évaluer la pertinence des solutions proposées pour protéger contre les
+attaques web sur les applications.
+5
+AA6
+Démontrer la capacité à mettre en place une association de sécurité IPsec
+pour sécuriser les.
+3
+AA7
+Comparer différents protocoles courants utilisés dans les réseaux VPN
+(Virtual Private Network).
+2
+AA8
+Critiquer les défis et limites actuelles des systèmes de détection
+d'intrusion.
+5
+* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)
+Contenu détaillé
+Séance 1 – Chapitre 1 : Les principales attaques informatiques
+  • Analyser les différentes formes de menaces cybernétiques (Bloom niveau 2)
+  • Décrire des bonnes pratiques pour protéger contre ces menaces (Bloom niveau 3)
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 2 – Chapitre 2 : La cryptographie
+  • Décrire la signature numérique (Bloom niveau 3)
+  • Expliquer comment fonctionne une Autorité de Certification (CA) (Bloom niveau 3)
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 3 – Chapitre 3 : Les attaques web
+  • Analyser les attaques web sur les applications Web (Bloom niveau 2)
+  • Décrire des stratégies pour protéger contre ces attaques (Bloom niveau 3)
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 4 – Chapitre 4 : Sécurité Informatique - Systèmes de détection d'intrusion
+  • Décrire les systèmes de détection d'intrusion (Bloom niveau 3)
+  • Expliquer leur rôle dans la prévention et la réaction aux attaques informatiques (Bloom niveau 3)
+
+[Page 3]
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 5 – Chapitre 5 : VPNs: Types and Key Features
+  • Décrire les réseaux VPN (Bloom niveau 3)
+  • Expliquer leur rôle dans la sécurité des communications en ligne (Bloom niveau 3)
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 6 – Chapitre 6 : Les notions de base de la sécurité informatique
+  • Décrire des règles de base de la sécurité informatique (Bloom niveau 3)
+  • Analyser les risques humains, logistiques et attaques informatiques (Bloom niveau 2)
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Évaluation
+Compétence
+Oral
+assessment
+Written
+exam/MCQ
+Report/Hom
+ework
+Presentation
+TP
+Project
+Définir les principaux types d'attaques
+informatiques et les bonnes pratiques de sécurité
+pour les protéger.
+X
+Expliquer comment fonctionne une Autorité de
+Certification (CA) dans le contexte des
+communications en ligne.
+X
+Décrire les attaques web sur les applications Web,
+telles que l'injection SQL et Cross-Site Scripting.
+X
+Analyser des systèmes de détection d'intrusion tels
+que les IDS (Intrusion Detection System) et IPS.
+X
+Évaluer la pertinence des solutions proposées pour
+protéger contre les attaques web sur les
+applications.
+X
+Démontrer la capacité à mettre en place une
+association de sécurité IPsec pour sécuriser les
+communications.
+X
+Comparer différents protocoles courants utilisés
+dans les réseaux VPN (Virtual Private Network).
+X
+Critiquer les défis et limites actuels des systèmes
+de détection d'intrusion.
+X
+X
+
+[Page 4]
+Références bibliographiques
+Références bibliographiques
+AttaquesRx_2526 - [Attaques Informatiques (2025)](https://www.attaquesinformatiques.fr/)
+Crypto - [Cryptographie et sécurité des réseaux (2018) - J-P.
+Aumasson](https://books.google.com/books?id=U3pCDwAAQBAJ)
+SQL Injection Prevention Cheat Sheet - [OWASP
+(2021)](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Pr...
+PKI - [Infrastructure de gestion de clés (PKI) (n.d.) -
+Wikipedia](https://fr.wikipedia.org/wiki/Infrastructure_de_ge...
+IDS et IPS - [Guide pratique d'IDPS (2018) -
+Rapid7](https://www.rapid7.com/resources/guide-to-intrusion-detection-pr...

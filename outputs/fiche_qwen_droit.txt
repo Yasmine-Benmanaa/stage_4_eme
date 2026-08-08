@@ -1,0 +1,140 @@
+[Page 1]
+Fiche Module : droit
+Dernière mise à jour : ___/___/______
+Code
+HE
+HNE
+ECTS
+Responsable Module
+Enseignants – Intervenants
+Unité pédagogique
+Unité d'enseignement
+Prérequis
+Niveaux et Options
+Objectif du module
+À la fin de ce module, l'apprenant sera capable de comprendre et d'appliquer les principes juridiques
+fondamentaux liés à la protection intellectuelle et aux droits d'auteur dans le contexte de l’innovation
+technologique et des startups, ainsi que de identifier et de mettre en œuvre des stratégies de protection
+efficaces, y compris l’utilisation de technologies modernes telles que la blockchain.
+Mode d'évaluation
+La moyenne de ce module est calculée comme suit :
+Acquis d'apprentissage
+À la validation de ce module l'étudiant sera capable de :
+Code
+Acquis d'apprentissage
+Niveau (*)
+AA1
+Identifier les principaux types de propriété intellectuelle.
+1
+AA2
+Expliquer les droits d'auteur dans la création numérique.
+2
+AA3
+Appliquer des mécanismes de protection pour le logiciel original.
+3
+AA4
+Analyser les défis en matière de protection du droit d'auteur en IA.
+4
+
+[OCR Image Page 1]
+HONORIS UNITED UNIVERSITIES
+
+Se former autrement
+
+[Page 2]
+AA5
+Évaluer l'efficacité des systèmes DRM et blockchain pour la protection des
+droits.
+5
+AA6
+Concevoir une stratégie de marque pour une entreprise innovante.
+6
+AA7
+Distinguer entre marques identiques et similaires en termes de protection.
+2
+AA8
+Justifier l’attribution d’un label Startup basé sur les critères établis.
+5
+* (1 : Mémoriser, 2 : Comprendre, 3 : Appliquer, 4 : Analyser, 5 : Évaluer, 6 : Créer)
+Contenu détaillé
+Séance 1 – Chapitre 1 : OBJET DE PROTECTION
+  • Identifier [Compréhension] les principaux types d'objets de protection liés au logiciel et aux applications
+mobiles
+  • Expliquer l'importance des droits d'auteur, des brevets, et du droit des bases de données dans la
+protection de l'innovation technologique
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 2 – Chapitre 2 : IA Générative et Droit d'Auteur
+  • Analyser les défis liés à l'utilisation non autorisée de contenus protégés par le droit d'auteur dans l'IA
+  • Évaluer [Evalué] la pertinence des systèmes DRM et de blockchain pour la protection des droits
+d'auteur en IA
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 3 – Chapitre 3 : Brevets d'invention
+  • Identifier [Compréhension] les principes de protection et des conditions nécessaires à l'enregistrement
+des brevets d'invention
+  • Analyser la coexistence de marques identiques ou similaires en matière de brevets d'invention
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+Séance 4 – Chapitre 4 : Statut de l’auto-entrepreneur
+  • Identifier [Compréhension] les critères d'obtention du statut d'auto-entrepreneur dans le cadre des
+startups
+  • Évaluer [Evalué] les avantages fiscaux et administratifs associés au statut d'auto-entrepreneur pour les
+startups
+Situation(s) d'apprentissage
+Cours intégré
+Durée
+Non spécifiée
+Rendu(s)
+
+[Page 3]
+Évaluation
+Compétence
+Oral
+assessment
+Written
+exam/MCQ
+Report/Hom
+ework
+Presentation
+TP
+Project
+Identifier les principaux types de propriété
+intellectuelle.
+X
+Expliquer les droits d'auteur dans la création
+numérique.
+X
+X
+Appliquer des mécanismes de protection pour le
+logiciel original.
+X
+Analyser les défis en matière de protection du droit
+d'auteur en IA.
+X
+X
+Évaluer l'efficacité des systèmes DRM et blockchain
+pour la protection des droits.
+X
+X
+Concevoir une stratégie de marque pour une
+entreprise innovante.
+X
+X
+Distinguer entre marques identiques et similaires en
+termes de protection.
+X
+Justifier l’attribution d’un label Startup basé sur les
+critères établis.
+X
+Références bibliographiques
+Aucune référence bibliographique explicitement mentionnée

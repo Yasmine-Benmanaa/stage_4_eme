@@ -30,22 +30,23 @@ import os
 import requests
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
-MODEL_NAME = os.getenv("OLLAMA_MODEL", "mistral")
+DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 OLLAMA_FALLBACK_MESSAGE = (
     "Erreur Ollama : le service local n'est pas disponible. "
-    "Vérifiez que Ollama est démarré et que le modèle 'mistral' existe."
+    "Vérifiez que Ollama est démarré et que le modèle existe."
 )
 
 
-def ask_ollama(prompt):
+def ask_ollama(prompt, model_name=None, timeout=180):
+    model = model_name or DEFAULT_MODEL
     payload = {
-        "model": MODEL_NAME,
+        "model": model,
         "prompt": prompt,
         "stream": False,
     }
 
     try:
-        response = requests.post(OLLAMA_URL, json=payload, timeout=60)
+        response = requests.post(OLLAMA_URL, json=payload, timeout=timeout)
         response.raise_for_status()
         data = response.json()
 
@@ -68,5 +69,5 @@ if __name__ == "__main__":
     question = """
     Explique Hadoop en cinq lignes.
     """
-    reponse = ask_ollama(question)
+    reponse = ask_ollama(question, model_name="qwen2.5:7b")
     print(reponse)

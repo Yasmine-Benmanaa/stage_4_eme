@@ -772,7 +772,7 @@ async def translate_file_template_endpoint(
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tf:
                 tf.write(raw_bytes)
                 tmp_path = tf.name
-            # ⚠️ Do NOT delete tmp_path here — we pass it to the renderer
+            
             # so coordinate-based evaluation extraction can re-open it.
             raw_text = _extract_text(tmp_path)
         except Exception as exc:
