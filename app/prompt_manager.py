@@ -261,19 +261,22 @@ Tableau d'évaluation :
 
 
 def references_prompt(course_text: str) -> str:
-    """Extrait les références bibliographiques du cours ou retourne un message spécifique."""
+    """Extrait les références bibliographiques du cours ou en propose de pertinentes."""
     return f"""Tu es un expert en ingénierie pédagogique universitaire.
 
-Analyse la synthèse/résumé de cours ci-dessous et extrait UNIQUEMENT les références bibliographiques (sites web, livres, documentations, plateformes) qui y sont EXPLICITEMENT mentionnées.
+Analyse la synthèse/résumé de cours ci-dessous et extrait les références bibliographiques (sites web, livres, documentations, plateformes) qui y sont EXPLICITEMENT mentionnées.
 
 Règles impératives :
-- NE propose et n'invente AUCUNE référence si elle n'est pas présente dans le texte de cours.
-- Si le texte de cours ne contient aucune référence bibliographique explicite, réponds EXACTEMENT par la phrase suivante : "Aucune référence bibliographique explicitement mentionnée" et rien d'autre.
-- Si des références sont présentes, réponds uniquement par des lignes commençant par :
+- Cherche d'abord les références explicitement présentes dans le texte de cours.
+- Si le texte de cours ne contient AUCUNE référence bibliographique explicite, tu DOIS OBLIGATOIREMENT proposer entre 3 et 5 références bibliographiques PERTINENTES et RÉALISTES en rapport avec le sujet du cours. Ces références doivent être des ouvrages, articles ou ressources académiques reconnus et crédibles dans le domaine traité.
+- Dans tous les cas, tu DOIS fournir des références. Ne réponds JAMAIS par "Aucune référence" ou toute phrase similaire.
+- Réponds uniquement par des lignes commençant par :
 REFERENCE: [Titre ou Nom du support - Auteur/Éditeur (Année ou Lien URL)]
-- Génère entre 1 et 5 références clés au MAXIMUM.
+- Génère entre 3 et 5 références au total.
+- Chaque référence doit inclure un titre, un auteur ou éditeur, et une année de publication entre parenthèses, par exemple : (2020).
 - Chaque référence doit être courte, claire et tenir sur une seule ligne concise (max 15 mots par référence).
 - N'ajoute pas de descriptions longues, de résumés ou de paragraphes explicatifs.
+- N'écris aucune phrase d'introduction ou de conclusion.
 
 Synthèse de cours :
 -----------------------
