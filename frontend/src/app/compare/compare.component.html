@@ -1,0 +1,317 @@
+<div class="compare-page">
+    <header class="topbar">
+        <div class="brand">
+            <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+            <div class="brand-text">
+                <span class="brand-name">SmartModuleGenerator</span>
+                <span class="brand-subtitle">Comparateur Automatisé Mistral vs Qwen2.5</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button class="nav-btn" (click)="navigateTo('/selector')">📝 Générateur</button>
+            <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
+            <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit Fiche</button>
+            <button class="nav-btn active">⚖️ Comparateur</button>
+        </nav>
+
+        <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
+            <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
+            <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+        </button>
+    </header>
+
+    <main class="content">
+        <section class="hero">
+            <h1>Comparaison entre les modèles Mistral et Qwen2.5 </h1>
+            <p>Évaluation rigoureuse de la qualité pédagogique.</p>
+        </section>
+
+
+
+        <!-- Section Upload Single -->
+        <section class="upload-panel" *ngIf="mode === 'SINGLE'">
+            <div class="file-pickers-grid">
+                <!-- Fiche Mistral -->
+                <div class="picker-card mistral-card">
+                    <div class="card-header">
+                        <span class="badge mistral">Mistral 7B</span>
+                        <h3>Fiche Module Mistral</h3>
+                    </div>
+                    <div class="file-box" (click)="mistralInput.click()">
+                        <input #mistralInput type="file" hidden accept=".pdf,.doc,.docx,.txt,.md"
+                            (change)="onMistralSelected($event)" />
+                        <span class="icon">🤖</span>
+                        <p *ngIf="!mistralFile">Sélectionner la fiche Mistral</p>
+                        <p *ngIf="mistralFile" class="file-name">📄 {{ mistralFile.name }}</p>
+                    </div>
+                </div>
+
+                <!-- Fiche Qwen -->
+                <div class="picker-card qwen-card">
+                    <div class="card-header">
+                        <span class="badge qwen">Qwen 2.5 7B</span>
+                        <h3>Fiche Module Qwen</h3>
+                    </div>
+                    <div class="file-box" (click)="qwenInput.click()">
+                        <input #qwenInput type="file" hidden accept=".pdf,.doc,.docx,.txt,.md"
+                            (change)="onQwenSelected($event)" />
+                        <span class="icon">⚡</span>
+                        <p *ngIf="!qwenFile">Sélectionner la fiche Qwen</p>
+                        <p *ngIf="qwenFile" class="file-name">📄 {{ qwenFile.name }}</p>
+                    </div>
+                </div>
+
+                <!-- Support optionnel -->
+                <div class="picker-card support-card">
+                    <div class="card-header">
+                        <h3>Support de cours original</h3>
+                    </div>
+                    <div class="file-box" (click)="supportInput.click()">
+                        <input #supportInput type="file" hidden accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx" multiple
+                            (change)="onSupportSelected($event)" />
+                        <span class="icon">📚</span>
+                        <p *ngIf="!courseSupportFiles.length">Support de cours (pour score Fidélité)</p>
+                        <div *ngIf="courseSupportFiles.length">
+                            <p class="file-name" *ngFor="let f of courseSupportFiles">📄 {{ f.name }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn secondary" (click)="clearSingleFiles()"
+                    [disabled]="comparing">Effacer</button>
+                <button type="button" class="btn primary" (click)="runComparison()"
+                    [disabled]="comparing || !mistralFile || !qwenFile">
+                    <span *ngIf="!comparing">⚖️ Comparer les deux fiches</span>
+                    <span *ngIf="comparing">Évaluation comparative en cours...</span>
+                </button>
+            </div>
+
+            <div class="error-banner" *ngIf="lastError">
+                ⚠️ {{ lastError }}
+            </div>
+        </section>
+
+
+
+        <!-- Résultat Mode Single -->
+        <section class="results-panel" *ngIf="mode === 'SINGLE' && singleReport">
+            <!-- Modèle Recommandé Banner -->
+            <div class="winner-hero-banner" [ngClass]="singleReport.recommended_model.toLowerCase()">
+                <div class="winner-trophy">🏆</div>
+                <div class="winner-info">
+                    <span class="winner-label">MODELE RECOMMANDÉ</span>
+                    <h2>{{ singleReport.recommended_model }}</h2>
+                    <p class="explanation-text">{{ singleReport.explanation }}</p>
+                </div>
+            </div>
+
+            <!-- Tableau Comparatif Officiel -->
+            <div class="comparison-table-card">
+                <h3>📊 Évaluation de la Qualité Pédagogique (Scores /100)</h3>
+                <p class="weights-subtitle">Final Score = 30% Fidélité + 20% Structure + 15% Objectifs + 15% Bloom + 10%
+                    Cohérence + 10% Langue</p>
+
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Critère d'évaluation</th>
+                            <th>Pondération</th>
+                            <th class="model-col mistral-header">Mistral 7B</th>
+                            <th class="model-col qwen-header">Qwen 2.5 7B</th>
+                            <th>Vainqueur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Fidelity Score</strong> (Fidélité au support)</td>
+                            <td>30 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.fidelity_score.mistral)">{{
+                                singleReport.comparison_table.fidelity_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.fidelity_score.qwen)">{{
+                                singleReport.comparison_table.fidelity_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.fidelity_score.qwen > singleReport.comparison_table.fidelity_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.fidelity_score.mistral > singleReport.comparison_table.fidelity_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.fidelity_score.mistral === singleReport.comparison_table.fidelity_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Structure Score</strong> (Qualité structurelle)</td>
+                            <td>20 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.structure_score.mistral)">{{
+                                singleReport.comparison_table.structure_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.structure_score.qwen)">{{
+                                singleReport.comparison_table.structure_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.structure_score.qwen > singleReport.comparison_table.structure_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.structure_score.mistral > singleReport.comparison_table.structure_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.structure_score.mistral === singleReport.comparison_table.structure_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Learning Objectives Score</strong> (Acquis AA)</td>
+                            <td>15 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.learning_objectives_score.mistral)">
+                                {{ singleReport.comparison_table.learning_objectives_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.learning_objectives_score.qwen)">
+                                {{ singleReport.comparison_table.learning_objectives_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.learning_objectives_score.qwen > singleReport.comparison_table.learning_objectives_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.learning_objectives_score.mistral > singleReport.comparison_table.learning_objectives_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.learning_objectives_score.mistral === singleReport.comparison_table.learning_objectives_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr class="bloom-highlight-row">
+                            <td><strong>4. Bloom Score</strong> (Taxonomie de Bloom)</td>
+                            <td>15 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.bloom_score.mistral)">{{
+                                singleReport.comparison_table.bloom_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.bloom_score.qwen)">{{
+                                singleReport.comparison_table.bloom_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.bloom_score.qwen > singleReport.comparison_table.bloom_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.bloom_score.mistral > singleReport.comparison_table.bloom_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.bloom_score.mistral === singleReport.comparison_table.bloom_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Pedagogical Coherence Score</strong> (Cohérence)</td>
+                            <td>10 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.pedagogical_coherence_score.mistral)">
+                                {{ singleReport.comparison_table.pedagogical_coherence_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.pedagogical_coherence_score.qwen)">
+                                {{ singleReport.comparison_table.pedagogical_coherence_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.pedagogical_coherence_score.qwen > singleReport.comparison_table.pedagogical_coherence_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.pedagogical_coherence_score.mistral > singleReport.comparison_table.pedagogical_coherence_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.pedagogical_coherence_score.mistral === singleReport.comparison_table.pedagogical_coherence_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Language Quality Score</strong> (Linguistique)</td>
+                            <td>10 %</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.language_score.mistral)">{{
+                                singleReport.comparison_table.language_score.mistral }}</td>
+                            <td class="score-cell"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.language_score.qwen)">{{
+                                singleReport.comparison_table.language_score.qwen }}</td>
+                            <td><span class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.language_score.qwen > singleReport.comparison_table.language_score.mistral">Qwen</span><span
+                                    class="mini-tag"
+                                    *ngIf="singleReport.comparison_table.language_score.mistral > singleReport.comparison_table.language_score.qwen">Mistral</span><span
+                                    *ngIf="singleReport.comparison_table.language_score.mistral === singleReport.comparison_table.language_score.qwen">=</span>
+                            </td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>SCORE QUALITÉ GLOBAL</strong></td>
+                            <td>100 %</td>
+                            <td class="score-cell total"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.final_quality_score.mistral)">
+                                {{ singleReport.comparison_table.final_quality_score.mistral }}</td>
+                            <td class="score-cell total"
+                                [ngClass]="getScoreColorClass(singleReport.comparison_table.final_quality_score.qwen)">
+                                {{ singleReport.comparison_table.final_quality_score.qwen }}</td>
+                            <td><strong>{{ singleReport.recommended_model }}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bloc Diagnostic d'Extraction du Support de Cours -->
+            <div class="support-diagnostic-card"
+                *ngIf="singleReport.support_extraction_diagnostic && singleReport.support_extraction_diagnostic.files_provided > 0">
+
+                <!-- Alerte fidelity_warning -->
+                <div class="fidelity-alert-banner" *ngIf="singleReport.fidelity_warning">
+                    <span class="alert-icon">⚠️</span>
+                    <div class="alert-content">
+                        <strong>Alerte — Fidélité potentiellement non fiable</strong>
+                        <p>{{ singleReport.fidelity_warning }}</p>
+                    </div>
+                </div>
+
+                <!-- Résumé extraction -->
+                <div class="diagnostic-header">
+                    <h3>📁 Diagnostic d'extraction du support de cours</h3>
+                    <div class="diag-summary-chips">
+                        <span class="chip chip-info">{{ singleReport.support_extraction_diagnostic.files_provided }} fichier(s) fourni(s)</span>
+                        <span class="chip chip-ok">{{ singleReport.support_extraction_diagnostic.files_extracted_ok }} OK</span>
+                        <span class="chip chip-warn"
+                            *ngIf="singleReport.support_extraction_diagnostic.files_suspect > 0">
+                            ⚠️ {{ singleReport.support_extraction_diagnostic.files_suspect }} suspect(s)
+                        </span>
+                        <span class="chip chip-chars">{{ singleReport.support_extraction_diagnostic.total_chars | number }} caractères extraits</span>
+                    </div>
+                </div>
+
+                <!-- Tableau par fichier -->
+                <table class="diag-table" *ngIf="singleReport.support_extraction_diagnostic.per_file_details.length > 0">
+                    <thead>
+                        <tr>
+                            <th>Fichier source</th>
+                            <th>Caractères extraits</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let f of singleReport.support_extraction_diagnostic.per_file_details"
+                            [ngClass]="{'diag-row-ok': f.status === 'OK', 'diag-row-warn': f.status !== 'OK'}">
+                            <td class="diag-source">{{ f.source | slice:0:60 }}{{ f.source.length > 60 ? '…' : '' }}</td>
+                            <td class="diag-chars">{{ f.chars | number }}</td>
+                            <td>
+                                <span class="status-badge status-ok" *ngIf="f.status === 'OK'">✅ OK</span>
+                                <span class="status-badge status-vide" *ngIf="f.status === 'ECHEC_VIDE'">❌ Vide</span>
+                                <span class="status-badge status-suspect" *ngIf="f.status === 'SUSPECT_TROP_COURT'">⚠️ Trop court</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bloc Dédié Taxonomie de Bloom (Demande explicite du prompt) -->
+            <div class="bloom-dedicated-card">
+                <h3>🌺 Section Dédiée : Cohérence avec la Taxonomie de Bloom</h3>
+                <p>Vérification de la correspondance exacte entre les verbes d'action utilisés et le niveau Bloom
+                    déclaré, ainsi que la diversité des 6 niveaux d'approfondissement.</p>
+
+                <div class="bloom-comparison-grid">
+                    <div class="bloom-model-box mistral">
+                        <h4>Mistral 7B</h4>
+                        <div class="bloom-score-display">{{ singleReport.bloom_section.mistral.bloom_score }} / 100
+                        </div>
+                        <p>Score Bloom pur (détection de verbes, cohérence verbe/niveau, diversité cognitive).</p>
+                    </div>
+
+                    <div class="bloom-model-box qwen">
+                        <h4>Qwen 2.5 7B</h4>
+                        <div class="bloom-score-display">{{ singleReport.bloom_section.qwen.bloom_score }} / 100</div>
+                        <p>Score Bloom pur (détection de verbes, cohérence verbe/niveau, diversité cognitive).</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+
+    </main>
+</div>

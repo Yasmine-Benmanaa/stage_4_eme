@@ -33,6 +33,10 @@ export class SelectorComponent {
         this.router.navigate(['/translate']);
     }
 
+    navigateTo(path: string): void {
+        this.router.navigate([path]);
+    }
+
     private sortFiles(files: File[]): File[] {
         return [...files].sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })

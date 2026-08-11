@@ -8,7 +8,7 @@ import shutil
 import os
 import tempfile
 import zipfile
-from typing import Optional
+from typing import Optional, List, Dict
 from pydantic import BaseModel
 
 from app.fiche_generator import generate_complete_fiche
@@ -17,6 +17,9 @@ from app.pdf_word_generator import generate_zip_bundle
 from app.translator import translate_markdown
 from app.md_pdf_generator import markdown_to_pdf_bytes
 from app.document_to_md import document_file_to_markdown
+from app.fiche_auditor import audit_fiche
+from app.model_comparator import compare_fiches, compare_batch
+from app.time_instrumenter import StageTimer
 
 app = FastAPI(title="SmartModuleGenerator API")
 
@@ -886,3 +889,150 @@ async def translate_file_template_endpoint(
             "Content-Disposition": f'attachment; filename="{download_name}.zip"',
         },
     )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MODULE 1 — ENDPOINT AUDIT D'UNE ANCIENNE FICHE MODULE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+@app.post("/api/audit-fiche")
+async def audit_fiche_endpoint(file: UploadFile = File(...)):
+    """
+    Analyse automatiquement une fiche module importée (PDF/DOCX/TXT/MD),
+    détecte les erreurs/incohérences pédagogiques et produit un rapport de diagnostic complet.
+    """
+    temp_dir = tempfile.mkdtemp(dir=str(UPLOAD_DIR))
+    temp_file = Path(temp_dir) / file.filename
+    try:
+        with temp_file.open("wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+            
+        timer = StageTimer()
+        timer.start_stage("evaluation_time_ms")
+        report = audit_fiche(str(temp_file))
+        timer.stop_stage("evaluation_time_ms")
+        
+        report["execution_metrics"] = timer.get_summary()
+        return JSONResponse(content=report)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erreur lors de l'audit de la fiche : {exc}") from exc
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MODULE 2 — ENDPOINTS COMPARAISON MISTRAL VS QWEN2.5 (QUALITÉ PÉDAGOGIQUE)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+@app.post("/api/compare-models")
+async def compare_models_endpoint(
+    mistral_file: UploadFile = File(...),
+    qwen_file: UploadFile = File(...),
+    course_supports: Optional[list[UploadFile]] = File(None),
+    mistral_time_ms: Optional[float] = Form(None),
+    qwen_time_ms: Optional[float] = Form(None)
+):
+    """
+    Compare deux fiches modules générées par Mistral et Qwen2.5 pour la même matière.
+    Évalue la qualité pédagogique sur 6 critères /100 et recommande le meilleur résultat.
+    Le temps d'exécution (Module 3) est transmis à titre indicatif et exclu du calcul de qualité.
+    """
+    temp_dir = tempfile.mkdtemp(dir=str(UPLOAD_DIR))
+    try:
+        mistral_path = Path(temp_dir) / f"mistral_{mistral_file.filename}"
+        with mistral_path.open("wb") as b:
+            shutil.copyfileobj(mistral_file.file, b)
+
+        qwen_path = Path(temp_dir) / f"qwen_{qwen_file.filename}"
+        with qwen_path.open("wb") as b:
+            shutil.copyfileobj(qwen_file.file, b)
+
+        support_paths = []
+        if course_supports:
+            for idx, sup in enumerate(course_supports):
+                spath = Path(temp_dir) / f"support_{idx}_{sup.filename}"
+                with spath.open("wb") as b:
+                    shutil.copyfileobj(sup.file, b)
+                support_paths.append(str(spath))
+
+        timer = StageTimer()
+        timer.start_stage("evaluation_time_ms")
+        result = compare_fiches(
+            mistral_input=str(mistral_path),
+            qwen_input=str(qwen_path),
+            course_support_input=support_paths if support_paths else None,
+            mistral_time_ms=mistral_time_ms,
+            qwen_time_ms=qwen_time_ms
+        )
+        timer.stop_stage("evaluation_time_ms")
+        result["comparison_execution_metrics"] = timer.get_summary()
+
+        return JSONResponse(content=result)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erreur lors de la comparaison des modèles : {exc}") from exc
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+@app.post("/api/compare-models/batch")
+async def compare_models_batch_endpoint(
+    files: List[UploadFile] = File(...)
+):
+    """
+    Comparaison batch sur plusieurs matières.
+    Accepte une liste de fichiers où les paires sont identifiées par leur nom (ex: matiere_mistral.txt vs matiere_qwen.txt).
+    """
+    temp_dir = tempfile.mkdtemp(dir=str(UPLOAD_DIR))
+    try:
+        saved_files: Dict[str, Dict[str, str]] = {}
+        
+        for upload in files:
+            fname = upload.filename
+            dest = Path(temp_dir) / fname
+            with dest.open("wb") as b:
+                shutil.copyfileobj(upload.file, b)
+                
+            # Identifier la matière et le modèle depuis le nom de fichier
+            lname = fname.lower()
+            subject_key = re.sub(r"(mistral|qwen2?\.?5?|fiche|_|-|\.pdf|\.docx|\.txt)", "", lname, flags=re.I).strip("_ -")
+            if not subject_key:
+                subject_key = "Matière_" + str(len(saved_files) + 1)
+                
+            if subject_key not in saved_files:
+                saved_files[subject_key] = {}
+                
+            if "mistral" in lname:
+                saved_files[subject_key]["mistral"] = str(dest)
+            elif "qwen" in lname:
+                saved_files[subject_key]["qwen"] = str(dest)
+            elif "support" in lname or "cours" in lname:
+                saved_files[subject_key]["support"] = str(dest)
+            else:
+                if "mistral" not in saved_files[subject_key]:
+                    saved_files[subject_key]["mistral"] = str(dest)
+                elif "qwen" not in saved_files[subject_key]:
+                    saved_files[subject_key]["qwen"] = str(dest)
+
+        pairs = []
+        for subj, fdict in saved_files.items():
+            if "mistral" in fdict and "qwen" in fdict:
+                pairs.append({
+                    "subject": subj.title().replace("_", " "),
+                    "mistral_file": fdict["mistral"],
+                    "qwen_file": fdict["qwen"],
+                    "support_file": fdict.get("support")
+                })
+                
+        if not pairs:
+            raise HTTPException(
+                status_code=400,
+                detail="Impossible de coupler les fichiers par paire Mistral / Qwen. Assurez-vous d'inclure 'mistral' et 'qwen' dans les noms de fichiers."
+            )
+            
+        batch_result = compare_batch(pairs)
+        return JSONResponse(content=batch_result)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Erreur lors de la comparaison batch : {exc}") from exc
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+

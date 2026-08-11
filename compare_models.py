@@ -45,11 +45,7 @@ ENGLISH_MARKERS = [
     r"\bthe\b", r"\band\b", r"\bwith\b", r"\bof\b", r"\bfor\b", r"\bhow\b",
     r"\bintroduction to\b", r"\bkey features\b",
 ]
-TRUNCATION_ENDINGS = [
-    r"\bà\.$", r"\bde\.$", r"\bde la\.$", r"\bdu\.$", r"\bles\.$", r"\bla\.$",
-    r"\ble\.$", r"\bdes\.$", r"\bun\.$", r"\bune\.$", r"\bet\.$", r"\bau\.$",
-    r"\bqui\.$", r"\bpour\.$", r"\bavec\.$", r"\bque\.$",
-]
+
 
 
 def load_bloom_verbs() -> dict:
@@ -79,65 +75,60 @@ def read_document_text(file_path: str) -> str:
 
 def extract_aa_rows(text: str):
     """
-    Extrait les lignes du tableau 'Acquis d'apprentissage' :
-    (code, texte, niveau_declare_ou_None)
+    Extrait les lignes d'Acquis d'apprentissage sous forme de n-uplets (code, texte, niveau_declare_ou_None).
+    S'appuie sur la logique centralisée bloom_utils.
     """
+    from app.bloom_utils import parse_aa_units
+    units = parse_aa_units(text)
     rows = []
-    pattern = re.compile(
-        r"(AA\d+)\s+(.+?)\s+(\d|—|-)\s*(?=AA\d+|\*|\n\n|Contenu détaillé|$)",
-        re.DOTALL,
-    )
-    for match in pattern.finditer(text):
-        code, aa_text, niveau = match.groups()
-        aa_text_clean = re.sub(r"\s+", " ", aa_text).strip()
-        niveau_val = int(niveau) if niveau.isdigit() else None
-        rows.append((code, aa_text_clean, niveau_val))
+    for u in units:
+        code = u.get("sub_id") or u.get("id")
+        rows.append((code, u.get("text", ""), u.get("declared_level")))
     return rows
 
 
 def check_truncation(aa_rows):
     """Retourne le nombre d'AA dont le texte semble coupé en milieu de phrase."""
+    from app.bloom_utils import is_aa_truncated
     count = 0
     examples = []
     for code, aa_text, _ in aa_rows:
         stripped = aa_text.strip()
-        for pattern in TRUNCATION_ENDINGS:
-            if re.search(pattern, stripped, re.IGNORECASE):
-                count += 1
-                examples.append(f"{code}: \"...{stripped[-40:]}\"")
-                break
+        if is_aa_truncated(stripped):
+            count += 1
+            examples.append(f"{code}: \"...{stripped[-40:]}\"")
     return count, examples
 
 
 def check_bloom_coherence(aa_rows):
     """
-    Compare le verbe d'action de chaque AA à son niveau de Bloom déclaré.
+    Compare les verbes d'action de chaque AA à leur niveau de Bloom déclaré (s'appuie sur bloom_utils).
     Retourne (nb_coherents, nb_incoherents, nb_non_verifiables, details).
     """
+    from app.bloom_utils import evaluate_bloom_coherence, parse_declared_levels
     coherent, incoherent, unknown = 0, 0, 0
     details = []
     for code, aa_text, niveau_declare in aa_rows:
-        if niveau_declare is None:
-            unknown += 1
-            details.append(f"{code}: niveau non renseigné")
-            continue
-        first_word = re.match(r"[A-Za-zÀ-ÿ]+", aa_text)
-        if not first_word:
-            unknown += 1
-            continue
-        verbe = first_word.group(0).lower()
-        niveau_attendu = VERB_TO_LEVEL.get(verbe)
-        if niveau_attendu is None:
-            unknown += 1
-            details.append(f"{code}: verbe \"{verbe}\" absent du glossaire Bloom")
-        elif niveau_attendu == niveau_declare:
+        declared_lvls = parse_declared_levels(niveau_declare, aa_text)
+        unit = {
+            "id": code,
+            "sub_id": code,
+            "text": aa_text,
+            "declared_level": declared_lvls[0] if declared_lvls else None,
+            "declared_levels": declared_lvls,
+            "is_ambiguous": False
+        }
+        res = evaluate_bloom_coherence(unit)
+        status = res.get("status")
+        if status in ("COHERENT", "PARTIALLY_COHERENT"):
             coherent += 1
-        else:
+        elif status == "INCOHERENT":
             incoherent += 1
-            details.append(
-                f"{code}: verbe \"{verbe}\" -> niveau attendu {niveau_attendu}, "
-                f"déclaré {niveau_declare}"
-            )
+            details.append(res.get("details", f"{code}: incohérence Bloom"))
+        else:
+            unknown += 1
+            details.append(res.get("details", f"{code}: vérification manuelle"))
+
     return coherent, incoherent, unknown, details
 
 

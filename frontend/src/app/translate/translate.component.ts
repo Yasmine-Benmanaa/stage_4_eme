@@ -71,6 +71,10 @@ export class TranslateComponent {
     this.router.navigate(['/selector']);
   }
 
+  navigateTo(path: string): void {
+    this.router.navigate([path]);
+  }
+
   clearFile(): void {
     this.fileName = '';
     this.fileContent = '';

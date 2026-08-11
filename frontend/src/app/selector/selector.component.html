@@ -8,6 +8,13 @@
             </div>
         </div>
 
+        <nav class="nav-links">
+            <button class="nav-btn active">📝 Générateur</button>
+            <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
+            <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit Fiche</button>
+            <button class="nav-btn" (click)="navigateTo('/compare')">⚖️ Comparateur</button>
+        </nav>
+
         <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
             <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
             <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>

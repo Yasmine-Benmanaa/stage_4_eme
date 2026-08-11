@@ -1,0 +1,224 @@
+<div class="audit-page">
+    <header class="topbar">
+        <div class="brand">
+            <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+            <div class="brand-text">
+                <span class="brand-name">SmartModuleGenerator</span>
+                <span class="brand-subtitle">Audit Pédagogique & Évaluation Automatique</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button class="nav-btn" (click)="navigateTo('/selector')">📝 Générateur</button>
+            <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
+            <button class="nav-btn active">🔍 Audit Fiche</button>
+            <button class="nav-btn" (click)="navigateTo('/compare')">⚖️ Comparateur</button>
+        </nav>
+
+        <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
+            <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
+            <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+        </button>
+    </header>
+
+    <main class="content">
+        <section class="hero">
+            <h1> Évaluation & Audit d'une Ancienne Fiche Module</h1>
+            <p>Importez une fiche pédagogique (PDF, DOCX) pour détecter automatiquement les erreurs, incohérences Bloom,
+                ruptures de cohérence et obtenir vos recommandations d'amélioration.</p>
+        </section>
+
+        <!-- Formulaire d'upload -->
+        <section class="upload-panel">
+            <div class="dropzone" [class.dragover]="isDragOver" [class.has-file]="!!selectedFile"
+                (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)"
+                (click)="fileInput.click()">
+                <input #fileInput type="file" hidden accept=".pdf,.doc,.docx,.txt,.md"
+                    (change)="onFileSelected($event)" />
+
+                <div class="dropzone-icon" *ngIf="!selectedFile">📁</div>
+                <div class="dropzone-icon" *ngIf="selectedFile">📄</div>
+
+                <h2 *ngIf="!selectedFile">Glissez votre fiche module ici</h2>
+                <h2 *ngIf="selectedFile">{{ fileName }}</h2>
+
+                <p *ngIf="!selectedFile">ou cliquez pour sélectionner un fichier (PDF, DOCX, TXT, MD)</p>
+                <p *ngIf="selectedFile" class="file-size">{{ (selectedFile.size / 1024).toFixed(1) }} Ko</p>
+            </div>
+
+            <div class="actions" *ngIf="selectedFile">
+                <button type="button" class="btn secondary" (click)="clearFile()" [disabled]="analyzing">Changer de
+                    fichier</button>
+                <button type="button" class="btn primary" (click)="runAudit()" [disabled]="analyzing">
+                    <span *ngIf="!analyzing">🔍 Lancer l'analyse complète</span>
+                    <span *ngIf="analyzing">Analyse pédagogique en cours...</span>
+                </button>
+            </div>
+
+            <div class="error-banner" *ngIf="lastError">
+                ⚠️ {{ lastError }}
+            </div>
+        </section>
+
+        <!-- Résultats de l'audit -->
+        <section class="results-panel" *ngIf="auditReport">
+            <!-- Score Global Header Card -->
+            <div class="score-hero-card">
+                <div class="score-badge-main" [ngClass]="getScoreColorClass(auditReport.global_score)">
+                    <span class="score-value">{{ auditReport.global_score }}</span>
+                    <span class="score-max">/100</span>
+                </div>
+                <div class="hero-details">
+                    <h2>Score Qualité Global</h2>
+                    <p>Synthèse calculée sur la structure, la taxonomie de Bloom, les acquis d'apprentissage, la
+                        cohérence et la langue.</p>
+                    <div class="severity-summary">
+                        <span class="badge high">HIGH : {{ auditReport.high_severity_count }}</span>
+                        <span class="badge medium">MEDIUM : {{ auditReport.medium_severity_count }}</span>
+                        <span class="badge low">LOW : {{ auditReport.low_severity_count }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des Scores par Catégorie -->
+            <div class="category-scores-grid">
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">📐</span>
+                        <h3>Structure</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.structure_score)">
+                        {{ auditReport.structure_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.structure_score"
+                            [ngClass]="getScoreColorClass(auditReport.structure_score)"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">🎯</span>
+                        <h3>Objectifs & AA</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.learning_objectives_score)">
+                        {{ auditReport.learning_objectives_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.learning_objectives_score"
+                            [ngClass]="getScoreColorClass(auditReport.learning_objectives_score)"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">🌺</span>
+                        <h3>Taxonomie Bloom</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.bloom_score)">
+                        {{ auditReport.bloom_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.bloom_score"
+                            [ngClass]="getScoreColorClass(auditReport.bloom_score)"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">🔗</span>
+                        <h3>Cohérence Pédagogique</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.pedagogical_coherence_score)">
+                        {{ auditReport.pedagogical_coherence_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.pedagogical_coherence_score"
+                            [ngClass]="getScoreColorClass(auditReport.pedagogical_coherence_score)"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">✍️</span>
+                        <h3>Qualité Linguistique</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.language_score)">
+                        {{ auditReport.language_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.language_score"
+                            [ngClass]="getScoreColorClass(auditReport.language_score)"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="card-header">
+                        <span class="icon">📋</span>
+                        <h3>Complétude</h3>
+                    </div>
+                    <div class="card-score" [ngClass]="getScoreColorClass(auditReport.completeness_score)">
+                        {{ auditReport.completeness_score }} / 100
+                    </div>
+                    <div class="progress-bar">
+                        <div class="fill" [style.width.%]="auditReport.completeness_score"
+                            [ngClass]="getScoreColorClass(auditReport.completeness_score)"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommandations Globales -->
+            <div class="recommendations-card" *ngIf="auditReport.recommendations.length">
+                <h3>💡 Recommandations d'Amélioration</h3>
+                <ul>
+                    <li *ngFor="let rec of auditReport.recommendations">{{ rec }}</li>
+                </ul>
+            </div>
+
+            <!-- Liste Détaillée des Erreurs -->
+            <div class="errors-section">
+                <div class="section-header">
+                    <h3>⚠️ Erreurs et Incohérences Détectées ({{ auditReport.errors.length }})</h3>
+
+                    <!-- Filtres -->
+                    <div class="filters">
+                        <label>Sévérité :
+                            <select [(ngModel)]="selectedSeverityFilter">
+                                <option value="ALL">Toutes les sévérités</option>
+                                <option value="HIGH">HIGH uniquement</option>
+                                <option value="MEDIUM">MEDIUM uniquement</option>
+                                <option value="LOW">LOW uniquement</option>
+                            </select>
+                        </label>
+
+                        <label>Catégorie :
+                            <select [(ngModel)]="selectedCategoryFilter">
+                                <option value="ALL">Toutes les catégories</option>
+                                <option *ngFor="let cat of categoriesList" [value]="cat">{{ cat }}</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="error-cards-list" *ngIf="filteredErrors.length">
+                    <div class="error-item-card" *ngFor="let err of filteredErrors"
+                        [ngClass]="err.severity.toLowerCase()">
+                        <div class="error-header">
+                            <span class="badge" [ngClass]="err.severity.toLowerCase()">{{ err.severity }}</span>
+                            <span class="category-tag">{{ err.category }}</span>
+                            <span class="location-tag">📍 {{ err.location }}</span>
+                        </div>
+                        <div class="error-body">
+                            <p class="problem-text"><strong>Problème :</strong> {{ err.problem }}</p>
+                            <p class="rec-text"><strong>Action recommandée :</strong> {{ err.recommendation }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-errors" *ngIf="!filteredErrors.length">
+                    <p>✅ Aucune erreur ne correspond aux filtres sélectionnés.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>

@@ -50,6 +50,33 @@
     color: var(--text-muted);
 }
 
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(0,0,0,0.05);
+    color: #0f172a;
+}
+
+.nav-btn.active {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
 .theme-toggle {
     padding: 10px 16px;
     border-radius: 999px;
