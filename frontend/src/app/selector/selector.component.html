@@ -13,12 +13,26 @@
             <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
             <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit Fiche</button>
             <button class="nav-btn" (click)="navigateTo('/compare')">⚖️ Comparateur</button>
+            <button class="nav-btn" (click)="navigateTo('/chat')">💬 Chatbot</button>
         </nav>
 
         <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
             <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
             <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
         </button>
+        <div class="topbar-user">
+            <button class="btn theme-toggle" (click)="toggleTheme()">
+                <span *ngIf="themeService.isDarkMode">☀️</span>
+                <span *ngIf="!themeService.isDarkMode">🌙</span>
+            </button>
+            <button class="user-avatar-btn" (click)="navigateTo('/profile')" title="Mon profil"
+                aria-label="Accéder au profil">
+                <span class="avatar-initials" *ngIf="auth.getCurrentUser() as u">
+                    {{ auth.getInitials(u) }}
+                </span>
+                <span class="avatar-initials" *ngIf="!auth.getCurrentUser()">👤</span>
+            </button>
+        </div>
     </header>
 
     <main class="content">
@@ -29,31 +43,14 @@
         <section class="upload-panel">
             <div class="subject-name-field">
                 <label for="subjectName">Nom de la matière *</label>
-                <input
-                    id="subjectName"
-                    type="text"
-                    placeholder="Ex : Droit de la Propriété Intellectuelle"
-                    [(ngModel)]="subjectName"
-                    (click)="$event.stopPropagation()"
-                />
+                <input id="subjectName" type="text" placeholder="Ex : Droit de la Propriété Intellectuelle"
+                    [(ngModel)]="subjectName" (click)="$event.stopPropagation()" />
             </div>
-            <div
-                class="dropzone"
-                [class.dragover]="isDragOver"
-                [class.has-files]="files.length > 0"
-                (dragover)="onDragOver($event)"
-                (dragleave)="onDragLeave($event)"
-                (drop)="onDrop($event)"
-                (click)="fileInput.click()"
-            >
-                <input
-                    #fileInput
-                    type="file"
-                    multiple
-                    hidden
-                    accept=".pdf,.doc,.docx,.txt,.ppt,.pptx"
-                    (change)="onFiles($event)"
-                />
+            <div class="dropzone" [class.dragover]="isDragOver" [class.has-files]="files.length > 0"
+                (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)"
+                (click)="fileInput.click()">
+                <input #fileInput type="file" multiple hidden accept=".pdf,.doc,.docx,.txt,.ppt,.pptx"
+                    (change)="onFiles($event)" />
 
                 <div class="dropzone-icon">📁</div>
                 <h2>Glissez vos supports ici</h2>
@@ -70,31 +67,18 @@
                     <li *ngFor="let file of files; let i = index">
                         <span class="file-name">{{ file.name }}</span>
                         <span class="file-size">{{ formatSize(file.size) }}</span>
-                        <button
-                            type="button"
-                            class="remove-btn"
-                            (click)="removeFile(i); $event.stopPropagation()"
-                        >×</button>
+                        <button type="button" class="remove-btn"
+                            (click)="removeFile(i); $event.stopPropagation()">×</button>
                     </li>
                 </ul>
             </div>
 
             <div class="actions">
-                <button
-                    type="button"
-                    class="btn arrow-btn"
-                    (click)="navigateToTranslate()"
-                    title="Aller à la traduction"
-                    aria-label="Aller à la page de traduction"
-                >
+                <button type="button" class="btn arrow-btn" (click)="navigateToTranslate()"
+                    title="Aller à la traduction" aria-label="Aller à la page de traduction">
                     →
                 </button>
-                <button
-                    type="button"
-                    class="btn primary"
-                    [disabled]="!files.length || loading"
-                    (click)="generate()"
-                >
+                <button type="button" class="btn primary" [disabled]="!files.length || loading" (click)="generate()">
                     <span *ngIf="!loading">Générer et télécharger</span>
                     <span *ngIf="loading">Génération en cours...</span>
                 </button>

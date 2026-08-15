@@ -1,0 +1,210 @@
+<div class="chat-page">
+
+  <!-- ══════════════════════════ TOPBAR ══════════════════════════ -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+      <div class="brand-text">
+        <span class="brand-name">SmartModuleGenerator</span>
+        <span class="brand-subtitle">Assistant pédagogique RAG — 100 % local</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn" (click)="navigateTo('/selector')">📝 Générateur</button>
+      <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
+      <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit</button>
+      <button class="nav-btn" (click)="navigateTo('/compare')">⚖️ Comparateur</button>
+      <button class="nav-btn active">💬 Chatbot</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn lang-toggle" (click)="toggleLang()"
+        [title]="uiLang === 'fr' ? 'Switch to English' : 'Passer en français'">
+        {{ uiLang === 'fr' ? '🇫🇷 FR' : '🇬🇧 EN' }}
+      </button>
+      <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
+        <span *ngIf="themeService.isDarkMode">☀️</span>
+        <span *ngIf="!themeService.isDarkMode">🌙</span>
+      </button>
+      <button class="user-avatar-btn" (click)="navigateTo('/profile')" title="Mon profil"
+        aria-label="Accéder au profil">
+        <span class="avatar-initials" *ngIf="auth.getCurrentUser() as u">{{ auth.getInitials(u) }}</span>
+        <span class="avatar-initials" *ngIf="!auth.getCurrentUser()">👤</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════ LAYOUT ══════════════════════════ -->
+  <div class="chat-layout">
+
+    <!-- ───────────── SIDEBAR GAUCHE ───────────── -->
+    <aside class="sidebar">
+
+      <!-- Zone upload -->
+      <div class="sidebar-section upload-section">
+        <h3 class="sidebar-title">
+          <span>📁</span>
+          {{ uiLang === 'fr' ? 'Documents chargés' : 'Loaded documents' }}
+        </h3>
+
+        <div class="dropzone" [class.dragover]="isDragOver" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="triggerFileInput()" role="button"
+          tabindex="0" (keydown.enter)="triggerFileInput()"
+          [attr.aria-label]="uiLang === 'fr' ? 'Zone de dépôt de fichiers' : 'File drop zone'">
+          <input #fileInput type="file" multiple hidden accept=".pdf,.docx,.doc,.pptx,.ppt,.txt,.md"
+            (change)="onFileSelected($event)" />
+
+          <span class="dz-icon">{{ isUploading ? '⏳' : '⬆️' }}</span>
+          <p class="dz-label">
+            {{ isUploading
+            ? (uiLang === 'fr' ? 'Chargement...' : 'Loading...')
+            : (uiLang === 'fr' ? 'Glisser ou cliquer' : 'Drag or click') }}
+          </p>
+          <p class="dz-formats">PDF · DOCX · PPTX · TXT · MD</p>
+        </div>
+
+        <div class="upload-error" *ngIf="uploadError">⚠️ {{ uploadError }}</div>
+
+        <!-- Liste des fichiers -->
+        <ul class="file-list" *ngIf="uploadedFiles.length">
+          <li *ngFor="let f of uploadedFiles; let i = index" class="file-item" [class]="f.status">
+            <span class="file-icon">
+              {{ f.status === 'ok' ? '✅' : f.status === 'error' ? '❌' : '⏳' }}
+            </span>
+            <div class="file-info">
+              <span class="file-name" [title]="f.name">{{ f.name }}</span>
+              <span class="file-meta">
+                {{ formatSize(f.size) }}
+                <span *ngIf="f.chunks" class="file-chunks"> · {{ f.chunks }} chunks</span>
+              </span>
+              <span class="file-error" *ngIf="f.error">{{ f.error }}</span>
+            </div>
+            <button class="file-remove" (click)="removeFile(i)" [attr.aria-label]="'Remove ' + f.name">×</button>
+          </li>
+        </ul>
+
+        <div class="sidebar-actions" *ngIf="uploadedFiles.length">
+          <button class="btn-ghost danger" (click)="clearSession()">
+            🗑️ {{ uiLang === 'fr' ? 'Effacer tout' : 'Clear all' }}
+          </button>
+        </div>
+
+        <!-- Status session -->
+        <div class="session-status" *ngIf="sessionId">
+          <span class="dot" [class.active]="hasReadyFiles"></span>
+          <span class="session-label">
+            {{ hasReadyFiles
+            ? (uiLang === 'fr' ? 'Session active' : 'Active session')
+            : (uiLang === 'fr' ? 'En attente de fichiers' : 'Waiting for files') }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Questions prédéfinies -->
+      <div class="sidebar-section questions-section" *ngIf="predefinedQuestions">
+        <h3 class="sidebar-title">
+          <span>❓</span>
+          {{ uiLang === 'fr' ? 'Questions fréquentes' : 'Common questions' }}
+        </h3>
+
+        <div class="question-category" *ngFor="let cat of getCategoryKeys()">
+          <div class="cat-header">
+            <span>{{ categoryLabels[cat].icon }}</span>
+            <strong>{{ uiLang === 'fr' ? categoryLabels[cat].fr : categoryLabels[cat].en }}</strong>
+          </div>
+          <button class="question-chip" *ngFor="let q of getQuestionsForCategory(cat)" (click)="clickPredefined(q)"
+            [disabled]="isLoading" [title]="uiLang === 'fr' ? q.fr : q.en">
+            {{ uiLang === 'fr' ? q.fr : q.en }}
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ───────────── ZONE CHAT ───────────── -->
+    <section class="chat-area">
+
+      <!-- Messages -->
+      <div class="messages-container" role="log" aria-live="polite" aria-label="Chat messages">
+
+        <div class="message" *ngFor="let msg of messages" [class.user]="msg.role === 'user'"
+          [class.assistant]="msg.role === 'assistant'">
+          <div class="msg-avatar">
+            {{ msg.role === 'user' ? '👤' : '🤖' }}
+          </div>
+
+          <div class="msg-bubble">
+            <div class="msg-content" [innerHTML]="formatContent(msg.content)">
+            </div>
+
+            <!-- Curseur de streaming -->
+            <span class="streaming-cursor" *ngIf="msg.streaming">▌</span>
+
+            <!-- Sources -->
+            <div class="msg-sources" *ngIf="msg.sources && msg.sources.length">
+              <span class="sources-label">
+                📎 {{ uiLang === 'fr' ? 'Sources' : 'Sources' }} :
+              </span>
+              <span class="source-tag" *ngFor="let src of msg.sources">{{ src }}</span>
+            </div>
+
+            <span class="msg-time">{{ formatTime(msg.timestamp) }}</span>
+          </div>
+        </div>
+
+        <!-- Indicateur de chargement -->
+        <div class="message assistant" *ngIf="isLoading && messages[messages.length-1]?.role !== 'assistant'">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">
+            <div class="typing-indicator">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div #messagesEnd></div>
+      </div>
+
+      <!-- Zone de saisie -->
+      <div class="input-area">
+
+        <!-- Avertissement si pas de fichiers -->
+        <div class="no-files-hint" *ngIf="!hasReadyFiles">
+          <span>⬅️</span>
+          <span>
+            {{ uiLang === 'fr'
+            ? 'Uploadez vos fichiers dans le panneau gauche pour commencer.'
+            : 'Upload your files in the left panel to get started.' }}
+          </span>
+        </div>
+
+        <div class="input-row">
+          <textarea class="chat-input" [(ngModel)]="question" (keydown)="onKeydown($event)" [placeholder]="uiLang === 'fr'
+              ? 'Posez votre question sur les documents uploadés... (Entrée pour envoyer)'
+              : 'Ask a question about your uploaded documents... (Enter to send)'" [disabled]="isLoading" rows="2"
+            aria-label="Question"></textarea>
+
+          <button class="send-btn" (click)="sendMessage()" [disabled]="!question.trim() || isLoading"
+            [title]="uiLang === 'fr' ? 'Envoyer' : 'Send'" aria-label="Send message">
+            <span *ngIf="!isLoading">➤</span>
+            <span *ngIf="isLoading" class="spinner"></span>
+          </button>
+        </div>
+
+        <div class="input-footer">
+          <span class="footer-hint">
+            {{ uiLang === 'fr'
+            ? '💡 Les réponses sont basées uniquement sur vos documents — aucune donnée internet.'
+            : '💡 Answers are based only on your documents — no internet data.' }}
+          </span>
+          <button class="btn-ghost" (click)="clearChat()" *ngIf="messages.length > 1">
+            🗑️ {{ uiLang === 'fr' ? 'Effacer le chat' : 'Clear chat' }}
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>

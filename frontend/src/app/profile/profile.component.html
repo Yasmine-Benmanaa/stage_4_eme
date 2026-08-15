@@ -1,0 +1,323 @@
+<div class="profile-page" *ngIf="user">
+
+  <!-- ══════════════ TOPBAR ══════════════ -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
+      <div class="brand-text">
+        <span class="brand-name">SmartModuleGenerator</span>
+        <span class="brand-subtitle">Mon Profil</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn" (click)="navigateTo('/selector')">📝 Générateur</button>
+      <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
+      <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit</button>
+      <button class="nav-btn" (click)="navigateTo('/compare')">⚖️ Comparateur</button>
+      <button class="nav-btn" (click)="navigateTo('/chat')">💬 Chatbot</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" class="btn-theme" (click)="toggleTheme()">
+        <span *ngIf="themeService.isDarkMode">☀️</span>
+        <span *ngIf="!themeService.isDarkMode">🌙</span>
+      </button>
+      <button type="button" class="btn-logout" (click)="logout()">
+        🚪 Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════ CONTENU ══════════════ -->
+  <main class="profile-content">
+
+    <!-- ── Hero carte profil ── -->
+    <div class="profile-hero">
+      <div class="avatar-ring">
+        <div class="avatar">{{ getInitials() }}</div>
+      </div>
+
+      <div class="hero-info">
+        <h1 class="hero-name">{{ user.firstName }} {{ user.lastName }}</h1>
+        <div class="hero-meta">
+          <span class="role-badge" [class]="getRoleBadgeClass()">{{ getRoleLabel() }}</span>
+          <span class="meta-sep">·</span>
+          <span class="meta-item">🏛️ {{ user.department }}</span>
+          <span class="meta-sep">·</span>
+          <span class="meta-item">✉️ {{ user.email }}</span>
+        </div>
+        <div class="hero-dates">
+          <span>📅 Membre depuis {{ formatDate(user.createdAt) }}</span>
+          <span *ngIf="user.lastLogin" class="last-login">
+            · Dernière connexion : {{ formatDate(user.lastLogin) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-edit" (click)="startEdit()" *ngIf="!editMode && activeTab === 'info'">
+          ✏️ Modifier
+        </button>
+        <button class="btn-logout-hero" (click)="logout()">
+          🚪 Se déconnecter
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Onglets ── -->
+    <div class="tabs">
+      <button class="tab" [class.active]="activeTab === 'info'" (click)="setTab('info')">
+        👤 Informations
+      </button>
+      <button class="tab" [class.active]="activeTab === 'security'" (click)="setTab('security')">
+        🔒 Sécurité
+      </button>
+      <button class="tab" [class.active]="activeTab === 'activity'" (click)="setTab('activity')">
+        📊 Activité
+      </button>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         ONGLET : INFORMATIONS
+         ───────────────────────────────────────────── -->
+    <div class="tab-panel" *ngIf="activeTab === 'info'">
+
+      <div class="success-toast" *ngIf="profileSuccess">✅ {{ profileSuccess }}</div>
+      <div class="error-toast" *ngIf="profileError">⚠️ {{ profileError }}</div>
+
+      <!-- Mode lecture -->
+      <div class="info-grid" *ngIf="!editMode">
+        <div class="info-card">
+          <span class="info-icon">👤</span>
+          <div>
+            <div class="info-label">Prénom</div>
+            <div class="info-value">{{ user.firstName }}</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">👤</span>
+          <div>
+            <div class="info-label">Nom</div>
+            <div class="info-value">{{ user.lastName }}</div>
+          </div>
+        </div>
+        <div class="info-card full-width">
+          <span class="info-icon">✉️</span>
+          <div>
+            <div class="info-label">Email institutionnel</div>
+            <div class="info-value">{{ user.email }}</div>
+          </div>
+          <span class="verified-badge">✅ Vérifié</span>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🎓</span>
+          <div>
+            <div class="info-label">Rôle</div>
+            <div class="info-value">{{ getRoleLabel() }}</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🏛️</span>
+          <div>
+            <div class="info-label">Département</div>
+            <div class="info-value">{{ user.department || '—' }}</div>
+          </div>
+        </div>
+        <div class="info-card full-width">
+          <span class="info-icon">🪪</span>
+          <div>
+            <div class="info-label">Identifiant</div>
+            <div class="info-value id-value">{{ user.id }}</div>
+          </div>
+        </div>
+
+        <div class="edit-cta">
+          <button class="btn-primary" (click)="startEdit()">✏️ Modifier mes informations</button>
+        </div>
+      </div>
+
+      <!-- Mode édition -->
+      <div class="edit-form" *ngIf="editMode">
+        <h3>Modifier le profil</h3>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Prénom *</label>
+            <input type="text" [(ngModel)]="editFirstName" placeholder="Prénom" />
+          </div>
+          <div class="field-group">
+            <label>Nom *</label>
+            <input type="text" [(ngModel)]="editLastName" placeholder="Nom" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" [value]="user.email" disabled class="input-disabled"
+            title="L'email ne peut pas être modifié" />
+          <span class="field-hint">L'adresse email institutionnelle ne peut pas être modifiée.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Rôle</label>
+            <select [(ngModel)]="editRole">
+              <option value="enseignant">Enseignant</option>
+              <option value="coordinateur">Coordinateur Pédagogique</option>
+              <option value="admin">Administrateur</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Département</label>
+            <input type="text" [(ngModel)]="editDepartment" placeholder="Ex : Informatique" />
+          </div>
+        </div>
+
+        <div class="edit-actions">
+          <button class="btn-secondary" (click)="cancelEdit()">Annuler</button>
+          <button class="btn-primary" (click)="saveProfile()">💾 Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         ONGLET : SÉCURITÉ
+         ───────────────────────────────────────────── -->
+    <div class="tab-panel" *ngIf="activeTab === 'security'">
+
+      <div class="security-section">
+        <h3>🔑 Changer le mot de passe</h3>
+        <p class="section-desc">Votre nouveau mot de passe doit contenir au moins 8 caractères.</p>
+
+        <div class="success-toast" *ngIf="pwdSuccess">✅ {{ pwdSuccess }}</div>
+        <div class="error-toast" *ngIf="pwdError">⚠️ {{ pwdError }}</div>
+
+        <div class="field-group">
+          <label>Mot de passe actuel</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔑</span>
+            <input [type]="showCurrent ? 'text' : 'password'" [(ngModel)]="currentPwd"
+              placeholder="Mot de passe actuel" />
+            <button type="button" class="eye-btn" (click)="showCurrent = !showCurrent">
+              {{ showCurrent ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Nouveau mot de passe</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input [type]="showNew ? 'text' : 'password'" [(ngModel)]="newPwd" placeholder="Nouveau mot de passe"
+              (input)="onNewPwdInput()" />
+            <button type="button" class="eye-btn" (click)="showNew = !showNew">
+              {{ showNew ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <div class="pwd-strength" *ngIf="newPwd">
+            <div class="pwd-bar">
+              <div class="pwd-fill" [class]="getPwdStrengthClass()" [style.width.%]="getPwdStrengthWidth()"></div>
+            </div>
+            <span class="pwd-label" [class]="getPwdStrengthClass()">{{ pwdStrengthLabel }}</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Confirmer le nouveau mot de passe</label>
+          <div class="input-wrap" [class.input-error]="confirmPwd && confirmPwd !== newPwd"
+            [class.input-ok]="confirmPwd && confirmPwd === newPwd">
+            <span class="input-icon">🔒</span>
+            <input [type]="showConfirm ? 'text' : 'password'" [(ngModel)]="confirmPwd"
+              placeholder="Confirmer le mot de passe" />
+            <button type="button" class="eye-btn" (click)="showConfirm = !showConfirm">
+              {{ showConfirm ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-primary" (click)="changePassword()">
+          🔐 Mettre à jour le mot de passe
+        </button>
+      </div>
+
+      <!-- Infos de sécurité -->
+      <div class="security-info">
+        <h3>🛡️ Informations de sécurité</h3>
+        <div class="security-items">
+          <div class="security-item ok">
+            <span>✅</span>
+            <div>
+              <strong>Email institutionnel vérifié</strong>
+              <span>{{ user.email }}</span>
+            </div>
+          </div>
+          <div class="security-item ok">
+            <span>✅</span>
+            <div>
+              <strong>Domaine ESPRIT confirmé</strong>
+              <span>Accès restreint aux membres &#64;esprit.tn</span>
+            </div>
+          </div>
+          <div class="security-item warn">
+            <span>⚠️</span>
+            <div>
+              <strong>Authentification à deux facteurs</strong>
+              <span>Non activée — disponible dans une prochaine version</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         ONGLET : ACTIVITÉ
+         ───────────────────────────────────────────── -->
+    <div class="tab-panel" *ngIf="activeTab === 'activity'">
+      <h3>📊 Historique d'activité récente</h3>
+      <p class="section-desc">Les dernières actions effectuées sur la plateforme.</p>
+
+      <div class="activity-list" *ngIf="activityLog.length > 0">
+        <div class="activity-item" *ngFor="let item of activityLog">
+          <div class="activity-icon">{{ item.icon }}</div>
+          <div class="activity-body">
+            <span class="activity-action">{{ item.action }}</span>
+            <span class="activity-date">{{ formatDate(item.date) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-activity" *ngIf="activityLog.length === 0">
+        <span>📭</span>
+        <p>Aucune activité enregistrée pour le moment.<br>
+          Générez une fiche, traduisez un cours ou lancez un audit pour commencer.</p>
+      </div>
+
+      <!-- Stats rapides -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">{{ stats.generations }}</div>
+          <div class="stat-label">Fiches générées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ stats.translations }}</div>
+          <div class="stat-label">Cours traduits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ stats.audits }}</div>
+          <div class="stat-label">Audits effectués</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">{{ stats.comparisons }}</div>
+          <div class="stat-label">Comparaisons</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Redirection si non connecté -->
+<div class="loading-redirect" *ngIf="!user">
+  <p>Redirection vers la connexion...</p>
+</div>

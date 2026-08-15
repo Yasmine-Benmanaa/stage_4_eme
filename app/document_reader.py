@@ -214,6 +214,10 @@ def extract_text(file_path):
 
         return read_powerpoint(file_path)
 
+    elif extension in [".txt", ".md", ".markdown"]:
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+            return f.read()
+
     elif extension in [
         ".png",
         ".jpg",

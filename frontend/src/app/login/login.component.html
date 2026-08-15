@@ -1,26 +1,280 @@
-<div class="login-page">
+<div class="auth-page">
+
+  <!-- ── Bouton thème ── -->
   <button type="button" class="theme-toggle" (click)="toggleTheme()">
-    <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
-    <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
+    <span *ngIf="themeService.isDarkMode">☀️</span>
+    <span *ngIf="!themeService.isDarkMode">🌙</span>
   </button>
 
-  <div class="login-card">
-    <div class="login-header">
-      <img src="assets/esprit-logo.png" alt="ESPRIT" class="logo" />
-      <p class="eyebrow">SmartModuleGenerator</p>
-      <h1>Connexion administrateur</h1>
-      <p class="subtitle">Accédez à la plateforme d'automatisation des fiches modules.</p>
+  <!-- ══════════════ PANNEAU GAUCHE ══════════════ -->
+  <div class="left-panel">
+    <div class="left-content">
+
+
+      <h2 class="left-title">SmartModuleGenerator</h2>
+      <p class="left-subtitle">
+        Plateforme intelligente d'ingénierie pédagogique pour l'automatisation
+        des fiches modules et la traduction des supports de cours.
+      </p>
     </div>
-
-    <form class="login-form" (ngSubmit)="login()">
-      <label for="username">Utilisateur</label>
-      <input id="username" [(ngModel)]="username" name="username" placeholder="admin" />
-
-      <label for="password">Mot de passe</label>
-      <input id="password" [(ngModel)]="password" name="password" type="password" placeholder="admin" />
-
-      <button type="submit" class="btn primary">Se connecter</button>
-      <div class="error" *ngIf="error">{{ error }}</div>
-    </form>
   </div>
+
+  <!-- ══════════════ PANNEAU DROIT ══════════════ -->
+  <div class="right-panel">
+    <div class="auth-card">
+
+      <!-- ─────────── VUE : CONNEXION ─────────── -->
+      <ng-container *ngIf="view === 'login'">
+        <div class="card-header">
+          <div class="card-icon">🔐</div>
+          <h1>Connexion</h1>
+          <p>Accédez à votre espace pédagogique</p>
+        </div>
+
+        <form class="auth-form" (ngSubmit)="onLogin()" novalidate>
+
+          <div class="field-group">
+            <label for="loginEmail">Adresse email</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input id="loginEmail" type="email" [(ngModel)]="loginEmail" name="loginEmail"
+                placeholder="prenom.nom@esprit.tn" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="loginPassword">Mot de passe</label>
+              <button type="button" class="link-btn" (click)="goTo('forgot')">
+                Mot de passe oublié ?
+              </button>
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon">🔑</span>
+              <input id="loginPassword" [type]="showLoginPwd ? 'text' : 'password'" [(ngModel)]="loginPassword"
+                name="loginPassword" placeholder="Votre mot de passe" autocomplete="current-password" />
+              <button type="button" class="eye-btn" (click)="showLoginPwd = !showLoginPwd"
+                [attr.aria-label]="showLoginPwd ? 'Masquer' : 'Afficher'">
+                {{ showLoginPwd ? '🙈' : '👁️' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="error-box" *ngIf="loginError">
+            <span>⚠️</span> {{ loginError }}
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Se connecter →</span>
+            <span *ngIf="isLoading" class="loading-dots">Connexion<span>.</span><span>.</span><span>.</span></span>
+          </button>
+
+        </form>
+
+        <div class="card-footer">
+          Pas encore de compte ?
+          <button type="button" class="link-btn bold" (click)="goTo('register')">
+            Créer un compte
+          </button>
+        </div>
+
+        <div class="demo-hint">
+          <span>💡</span>
+          <span>Compte démo : <code>admin&#64;esprit.tn</code> / <code>Admin&#64;2025</code></span>
+        </div>
+      </ng-container>
+
+      <!-- ─────────── VUE : INSCRIPTION ─────────── -->
+      <ng-container *ngIf="view === 'register'">
+        <div class="card-header">
+          <div class="card-icon">✨</div>
+          <h1>Créer un compte</h1>
+          <p>Rejoignez la plateforme ESPRIT</p>
+        </div>
+
+        <form class="auth-form" (ngSubmit)="onRegister()" novalidate>
+
+          <!-- Prénom + Nom -->
+          <div class="field-row">
+            <div class="field-group">
+              <label for="regFirst">Prénom *</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input id="regFirst" type="text" [(ngModel)]="regFirstName" name="regFirstName"
+                  placeholder="Ex : Yasmine" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regLast">Nom *</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input id="regLast" type="text" [(ngModel)]="regLastName" name="regLastName"
+                  placeholder="Ex : Ben Ali" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="field-group">
+            <label for="regEmail">Email institutionnel *</label>
+            <div class="input-wrap" [class.input-error]="emailDomainHint" [class.input-ok]="emailValid">
+              <span class="input-icon">✉️</span>
+              <input id="regEmail" type="email" [(ngModel)]="regEmail" name="regEmail"
+                placeholder="prenom.nom@esprit.tn" (input)="onEmailInput()" />
+              <span class="input-status" *ngIf="emailValid">✅</span>
+            </div>
+            <div class="field-hint error" *ngIf="emailDomainHint">{{ emailDomainHint }}</div>
+            <div class="field-hint info" *ngIf="!emailDomainHint && !emailValid && regEmail">
+              Seules les adresses &#64;esprit.tn sont acceptées
+            </div>
+          </div>
+
+          <!-- Rôle + Département -->
+          <div class="field-row">
+            <div class="field-group">
+              <label for="regRole">Rôle *</label>
+              <div class="input-wrap select-wrap">
+                <span class="input-icon">🎓</span>
+                <select id="regRole" [(ngModel)]="regRole" name="regRole">
+                  <option value="enseignant">Enseignant</option>
+                  <option value="coordinateur">Coordinateur Pédagogique</option>
+                  <option value="admin">Administrateur</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regDept">Département</label>
+              <div class="input-wrap">
+                <span class="input-icon">🏛️</span>
+                <input id="regDept" type="text" [(ngModel)]="regDepartment" name="regDepartment"
+                  placeholder="Ex : Informatique" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="field-group">
+            <label for="regPwd">Mot de passe *</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔑</span>
+              <input id="regPwd" [type]="showRegPwd ? 'text' : 'password'" [(ngModel)]="regPassword" name="regPassword"
+                placeholder="Min. 8 caractères" (input)="onPasswordInput()" />
+              <button type="button" class="eye-btn" (click)="showRegPwd = !showRegPwd">
+                {{ showRegPwd ? '🙈' : '👁️' }}
+              </button>
+            </div>
+            <!-- Barre de force -->
+            <div class="pwd-strength" *ngIf="regPassword">
+              <div class="pwd-bar">
+                <div class="pwd-fill" [class]="getPwdStrengthClass()" [style.width.%]="getPwdStrengthWidth()"></div>
+              </div>
+              <span class="pwd-label" [class]="getPwdStrengthClass()">{{ pwdStrengthLabel }}</span>
+            </div>
+          </div>
+
+          <!-- Confirmer -->
+          <div class="field-group">
+            <label for="regConfirm">Confirmer le mot de passe *</label>
+            <div class="input-wrap" [class.input-error]="regConfirm && regConfirm !== regPassword"
+              [class.input-ok]="regConfirm && regConfirm === regPassword">
+              <span class="input-icon">🔒</span>
+              <input id="regConfirm" [type]="showRegConfirm ? 'text' : 'password'" [(ngModel)]="regConfirm"
+                name="regConfirm" placeholder="Répéter le mot de passe" />
+              <button type="button" class="eye-btn" (click)="showRegConfirm = !showRegConfirm">
+                {{ showRegConfirm ? '🙈' : '👁️' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- CGU -->
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="acceptTerms" name="acceptTerms" />
+            <span>
+              J'accepte les
+              <a href="#" class="link-btn" onclick="return false">conditions d'utilisation</a>
+              de la plateforme ESPRIT
+            </span>
+          </label>
+
+          <div class="error-box" *ngIf="registerError">
+            <span>⚠️</span> {{ registerError }}
+          </div>
+          <div class="success-box" *ngIf="registerSuccess">
+            <span>✅</span> {{ registerSuccess }}
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Créer mon compte →</span>
+            <span *ngIf="isLoading" class="loading-dots">Création<span>.</span><span>.</span><span>.</span></span>
+          </button>
+
+        </form>
+
+        <div class="card-footer">
+          Déjà un compte ?
+          <button type="button" class="link-btn bold" (click)="goTo('login')">
+            Se connecter
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- ─────────── VUE : MOT DE PASSE OUBLIÉ ─────────── -->
+      <ng-container *ngIf="view === 'forgot'">
+        <div class="card-header">
+          <div class="card-icon">🔓</div>
+          <h1>Mot de passe oublié</h1>
+          <p>Entrez votre email pour réinitialiser</p>
+        </div>
+
+        <form class="auth-form" (ngSubmit)="onForgot()" novalidate>
+          <div class="field-group">
+            <label for="forgotEmail">Adresse email institutionnelle</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input id="forgotEmail" type="email" [(ngModel)]="forgotEmail" name="forgotEmail"
+                placeholder="prenom.nom@esprit.tn" />
+            </div>
+          </div>
+
+          <div class="error-box" *ngIf="forgotError">
+            <span>⚠️</span> {{ forgotError }}
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Envoyer le lien →</span>
+            <span *ngIf="isLoading" class="loading-dots">Envoi<span>.</span><span>.</span><span>.</span></span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <button type="button" class="link-btn bold" (click)="goTo('login')">
+            ← Retour à la connexion
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- ─────────── VUE : EMAIL ENVOYÉ ─────────── -->
+      <ng-container *ngIf="view === 'forgot-success'">
+        <div class="card-header">
+          <div class="card-icon success-icon">📬</div>
+          <h1>Email envoyé !</h1>
+          <p>Consultez votre boîte de réception</p>
+        </div>
+
+        <div class="success-message">
+          <p>{{ forgotSuccess }}</p>
+          <p class="hint-text">
+            Si vous ne recevez pas l'email dans quelques minutes,
+            vérifiez votre dossier spam.
+          </p>
+        </div>
+
+        <button type="button" class="btn-primary" (click)="goTo('login')">
+          ← Retour à la connexion
+        </button>
+      </ng-container>
+
+    </div>
+  </div>
+
 </div>

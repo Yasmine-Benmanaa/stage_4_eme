@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from typing import List
+from typing import List, Optional, Tuple
 
 from .document_reader import extract_text
 from .text_processor import clean_text
@@ -10,7 +10,7 @@ from .prompt_manager import (
     learning_outcomes_prompt,
     module_consolidation_prompt,
 )
-from .ollama_service import ask_ollama
+from .ollama_service import ask_ollama, calculate_num_ctx
 
 MAX_DOC_CHARS = 3_000
 
@@ -20,9 +20,9 @@ def natural_sort_key(path: Path) -> list:
     return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', path.name)]
 
 
-def collect_course_documents(source_path: str) -> List[tuple[str, str]]:
+def collect_course_documents(source_path: str) -> List[Tuple[str, str]]:
     """Lit plusieurs supports de cours et retourne leurs noms et textes nettoyés."""
-    documents: List[tuple[str, str]] = []
+    documents: List[Tuple[str, str]] = []
     source = Path(source_path)
 
     if source.is_file():
@@ -56,7 +56,14 @@ def summarize_document(name: str, text: str) -> str:
     if len(text) <= MAX_DOC_CHARS:
         return f"Document : {name}\n{text}"
 
-    summary = ask_ollama(document_summary_prompt(name, text)).strip()
+    prompt = document_summary_prompt(name, text)
+    max_pred = 400
+    ctx = calculate_num_ctx(prompt, max_pred)
+    summary = ask_ollama(
+        prompt,
+        options={"num_predict": max_pred, "num_ctx": ctx},
+        keep_alive="30m"
+    ).strip()
     if not summary:
         summary = text[:MAX_DOC_CHARS].strip()
 
@@ -67,14 +74,40 @@ def generate_consolidated_summary(summaries: List[str]) -> str:
     """Demande au LLM de fusionner et équilibrer tous les résumés individuels."""
     combined_summaries = "\n\n".join(summaries)
     print(f"[INFO] Consolidation globale de {len(summaries)} résumés de cours...")
-    consolidated = ask_ollama(module_consolidation_prompt(combined_summaries)).strip()
+    prompt = module_consolidation_prompt(combined_summaries)
+    max_pred = 600
+    ctx = calculate_num_ctx(prompt, max_pred)
+    consolidated = ask_ollama(
+        prompt,
+        options={"num_predict": max_pred, "num_ctx": ctx},
+        keep_alive="30m"
+    ).strip()
     return consolidated
 
 
-def prepare_course_text_for_llm(source_path: str) -> str:
-    """Prépare le texte envoyé au LLM en résumant d'abord chaque doc, puis en les consolidant."""
-    documents = collect_course_documents(source_path)
-    
+def prepare_course_text_for_llm(
+    source_path: str,
+    documents: Optional[List[Tuple[str, str]]] = None,
+) -> str:
+    """
+    Prépare le texte envoyé au LLM en résumant d'abord chaque doc, puis en les
+    consolidant.
+
+    IMPORTANT (correction perf) : accepte désormais un paramètre optionnel
+    "documents" déjà collecté par un appelant qui a besoin de cette liste par
+    ailleurs (ex: fiche_generator.py qui utilise `documents` pour compter les
+    fichiers ET pour extraire les titres de chapitre). Si non fourni, la
+    fonction collecte elle-même les documents comme avant (rétrocompatible).
+
+    Avant cette correction, cette fonction ré-appelait systématiquement
+    collect_course_documents(source_path), qui relit et ré-extrait TOUS les
+    fichiers du disque, même si l'appelant avait déjà fait ce travail juste
+    avant. Sur un support de plusieurs fichiers PDF/PPTX volumineux, cela
+    doublait purement et simplement le temps d'extraction de texte.
+    """
+    if documents is None:
+        documents = collect_course_documents(source_path)
+
     # Cas simple : 1 seul document
     if len(documents) == 1:
         if len(documents[0][1]) <= 10_000:
@@ -103,7 +136,9 @@ def generate_module_from_sources(source_path: str) -> dict:
     if not documents:
         raise ValueError("Aucun support de cours trouvé dans le chemin fourni.")
 
-    merged_text = prepare_course_text_for_llm(source_path)
+    # Correction perf : transmet les documents déjà collectés, évite une
+    # seconde extraction complète à l'intérieur de prepare_course_text_for_llm.
+    merged_text = prepare_course_text_for_llm(source_path, documents=documents)
 
     module_objective = ask_ollama(module_objective_prompt(merged_text))
     learning_outcomes = ask_ollama(learning_outcomes_prompt(merged_text))

@@ -1,31 +1,37 @@
-.login-page {
+/* ════════════════════════════════════════════════════
+   login.component.css — Authentification ESPRIT
+   Layout 2 colonnes : branding gauche / formulaire droit
+   ════════════════════════════════════════════════════ */
+
+/* ── Page ─────────────────────────────────────────── */
+.auth-page {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   position: relative;
-  background:
-    radial-gradient(circle at top right, rgba(194, 0, 0, 0.1), transparent 30%),
-    radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.08), transparent 28%),
-    var(--bg);
+  overflow: hidden;
+  background: var(--bg);
 }
 
+/* ── Bouton thème ─────────────────────────────────── */
 .theme-toggle {
   position: fixed;
   top: 18px;
-  right: 32px;
-  z-index: 10;
-  padding: 10px 16px;
-  border-radius: 999px;
+  right: 24px;
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 1.1rem;
   cursor: pointer;
-  white-space: nowrap;
-  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
 }
 
 .theme-toggle:hover {
@@ -33,99 +39,536 @@
   background: var(--primary-soft);
 }
 
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: var(--shadow);
+/* ════════════════════════════════════════════════════
+   PANNEAU GAUCHE — Branding
+   ════════════════════════════════════════════════════ */
+.left-panel {
+  background: linear-gradient(150deg, #c20000 0%, #7a0000 55%, #1a0000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
 }
 
-.login-header {
-  text-align: center;
-  margin-bottom: 24px;
+/* Motif géométrique décoratif */
+.left-panel::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 60px solid rgba(255, 255, 255, .06);
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
 }
 
-.logo {
-  height: 56px;
+.left-panel::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 40px solid rgba(255, 255, 255, .05);
+  bottom: -80px;
+  left: -60px;
+  pointer-events: none;
+}
+
+.left-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  max-width: 380px;
+}
+
+.left-logo {
+  height: 90px;
   width: auto;
   object-fit: contain;
-  margin-bottom: 16px;
+  margin-bottom: 28px;
 }
 
-.eyebrow {
-  margin: 0 0 8px;
-  color: var(--primary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.left-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0 0 14px;
+  line-height: 1.2;
 }
 
-.login-header h1 {
-  margin: 0 0 8px;
-  font-size: 1.5rem;
+.left-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.7;
+  margin-bottom: 0;
 }
 
-.subtitle {
+/* ════════════════════════════════════════════════════
+   PANNEAU DROIT — Formulaire
+   ════════════════════════════════════════════════════ */
+.right-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  overflow-y: auto;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── En-tête de la carte ──────────────────────────── */
+.card-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  display: block;
+  animation: pop 0.4s ease;
+}
+
+.success-icon {
+  animation: none;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.card-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.card-header p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.login-form label {
-  display: block;
-  margin-top: 16px;
-  margin-bottom: 8px;
-  font-weight: 600;
   font-size: 0.92rem;
 }
 
-.login-form input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-muted);
-  color: var(--text);
-  font-size: 0.95rem;
+/* ── Formulaire ───────────────────────────────────── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-.login-form input:focus {
-  outline: none;
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.label-row label {
+  margin-bottom: 0;
+}
+
+/* ── Input wrap ───────────────────────────────────── */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.input-wrap:focus-within {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
+  background: var(--surface);
 }
 
-.btn {
-  width: 100%;
-  margin-top: 22px;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: 12px;
-  font-size: 0.95rem;
+.input-wrap.input-error {
+  border-color: #ef4444;
+}
+
+.input-wrap.input-ok {
+  border-color: #22c55e;
+}
+
+.input-icon {
+  padding: 0 10px 0 14px;
+  font-size: 1rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.input-wrap input,
+.input-wrap select {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 12px 12px 0;
+  font-size: 0.92rem;
+  color: var(--text);
+  font-family: inherit;
+  outline: none;
+  min-width: 0;
+}
+
+.input-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-status {
+  padding-right: 12px;
+  font-size: 1rem;
+}
+
+.select-wrap select {
+  cursor: pointer;
+  padding-right: 8px;
+}
+
+/* Bouton afficher/masquer mdp */
+.eye-btn {
+  border: none;
+  background: transparent;
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.eye-btn:hover {
+  color: var(--text);
+}
+
+/* ── Hints sous les champs ────────────────────────── */
+.field-hint {
+  font-size: 0.78rem;
+  margin-top: 5px;
+  padding-left: 4px;
+}
+
+.field-hint.error {
+  color: #ef4444;
+}
+
+.field-hint.info {
+  color: var(--text-muted);
+}
+
+/* ── Barre de force mot de passe ──────────────────── */
+.pwd-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.pwd-bar {
+  flex: 1;
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pwd-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease, background 0.3s;
+}
+
+.pwd-fill.weak {
+  background: #ef4444;
+}
+
+.pwd-fill.fair {
+  background: #f59e0b;
+}
+
+.pwd-fill.good {
+  background: #3b82f6;
+}
+
+.pwd-fill.strong {
+  background: #22c55e;
+}
+
+.pwd-label {
+  font-size: 0.75rem;
   font-weight: 600;
+  min-width: 60px;
+  text-align: right;
+}
+
+.pwd-label.weak {
+  color: #ef4444;
+}
+
+.pwd-label.fair {
+  color: #f59e0b;
+}
+
+.pwd-label.good {
+  color: #3b82f6;
+}
+
+.pwd-label.strong {
+  color: #22c55e;
+}
+
+/* ── Checkbox CGU ─────────────────────────────────── */
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
   cursor: pointer;
 }
 
-.btn.primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(194, 0, 0, 0.25);
+/* ── Erreurs & succès ─────────────────────────────── */
+.error-box,
+.success-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  line-height: 1.5;
 }
 
-.error {
+.error-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.success-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* ── Bouton principal ─────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(194, 0, 0, .28);
+  transition: 0.2s;
+  font-family: inherit;
+  margin-top: 4px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(194, 0, 0, .35);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Loading dots ─────────────────────────────────── */
+.loading-dots span {
+  animation: blink 1.2s infinite;
+  opacity: 0;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+/* ── Lien bouton ──────────────────────────────────── */
+.link-btn {
+  background: none;
+  border: none;
   color: var(--primary);
-  margin-top: 12px;
-  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+
+.link-btn:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.link-btn.bold {
   font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
-  .theme-toggle {
-    top: 16px;
-    right: 16px;
+/* ── Pied de carte ────────────────────────────────── */
+.card-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ── Hint démo ────────────────────────────────────── */
+.demo-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--surface-muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.demo-hint code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+/* ── Message succès (forgot) ──────────────────────── */
+.success-message {
+  text-align: center;
+  padding: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  color: #166534;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.success-message .hint-text {
+  color: #64748b;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 860px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    display: none;
+  }
+
+  .right-panel {
+    padding: 48px 20px 32px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
   }
 }

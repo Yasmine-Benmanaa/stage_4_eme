@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { ThemeService } from '../services/theme.service';
 import { FormsModule } from '@angular/forms';
 import { ApiService, AuditReport, AuditError } from '../services/api.service';
+import { AuthService } from '../services/auth.service';
+import { incrementStat, addActivityEntry } from '../profile/profile.component';
 
 @Component({
   selector: 'app-audit',
@@ -28,8 +30,9 @@ export class AuditComponent {
   constructor(
     public themeService: ThemeService,
     private router: Router,
-    private api: ApiService
-  ) {}
+    private api: ApiService,
+    public auth: AuthService
+  ) { }
 
   toggleTheme(): void {
     this.themeService.toggle();
@@ -93,6 +96,8 @@ export class AuditComponent {
 
     try {
       this.auditReport = await this.api.auditFiche(this.selectedFile);
+      incrementStat('audits');
+      addActivityEntry('🔍', 'Audit fiche');
     } catch (err: any) {
       console.error('Erreur audit:', err);
       this.lastError = err?.message || 'Erreur lors de l\'analyse de la fiche module.';

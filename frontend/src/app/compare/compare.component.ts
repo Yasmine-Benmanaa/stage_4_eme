@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ThemeService } from '../services/theme.service';
 import { ApiService, ModelComparisonReport, BatchComparisonReport } from '../services/api.service';
+import { AuthService } from '../services/auth.service';
+import { incrementStat, addActivityEntry } from '../profile/profile.component';
 
 @Component({
   selector: 'app-comparison',
@@ -31,8 +33,9 @@ export class ComparisonComponent {
   constructor(
     public themeService: ThemeService,
     private router: Router,
-    private api: ApiService
-  ) {}
+    private api: ApiService,
+    public auth: AuthService
+  ) { }
 
   toggleTheme(): void {
     this.themeService.toggle();
@@ -105,6 +108,8 @@ export class ComparisonComponent {
           this.qwenFile,
           this.courseSupportFiles.length ? this.courseSupportFiles : undefined
         );
+        incrementStat('comparisons');
+        addActivityEntry('⚖️', 'Comparaison Mistral vs Qwen');
       } catch (err: any) {
         console.error('Erreur comparaison:', err);
         this.lastError = err?.message || 'Erreur lors de la comparaison des modèles.';
@@ -120,6 +125,8 @@ export class ComparisonComponent {
       this.comparing = true;
       try {
         this.batchReport = await this.api.compareModelsBatch(this.batchFiles);
+        incrementStat('comparisons');
+        addActivityEntry('⚖️', 'Comparaison batch');
       } catch (err: any) {
         console.error('Erreur comparaison batch:', err);
         this.lastError = err?.message || 'Erreur lors de la comparaison batch.';

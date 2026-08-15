@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService } from '../services/api.service';
 import { ThemeService } from '../services/theme.service';
+import { AuthService } from '../services/auth.service';
+import { incrementStat, addActivityEntry } from '../profile/profile.component';
 
 @Component({
     selector: 'app-selector',
@@ -22,7 +24,8 @@ export class SelectorComponent {
     constructor(
         private api: ApiService,
         public themeService: ThemeService,
-        private router: Router
+        private router: Router,
+        public auth: AuthService
     ) { }
 
     toggleTheme(): void {
@@ -102,6 +105,9 @@ export class SelectorComponent {
             a.download = downloadName;
             a.click();
             window.URL.revokeObjectURL(url);
+            // Incrémenter le compteur de générations dans localStorage
+            incrementStat('generations');
+            addActivityEntry('📝', 'Génération fiche module');
         } catch (err) {
             console.error(err);
             alert('Erreur lors de la génération');

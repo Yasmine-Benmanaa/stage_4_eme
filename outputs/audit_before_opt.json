@@ -1,0 +1,46 @@
+{
+  "global_score": 97.0,
+  "structure_score": 95.0,
+  "learning_objectives_score": 100.0,
+  "bloom_score": 100.0,
+  "pedagogical_coherence_score": 100.0,
+  "language_score": 90.0,
+  "completeness_score": 92.0,
+  "errors_count": 4,
+  "high_severity_count": 0,
+  "medium_severity_count": 1,
+  "low_severity_count": 3,
+  "errors": [
+    {
+      "category": "Structure",
+      "severity": "LOW",
+      "location": "Section Références",
+      "problem": "Références incomplètes : Références bibliographiques présentes mais partiellement incomplètes (éditeur ou auteur identifié, sans date/URL/ISBN).",
+      "recommendation": "Enrichir les références bibliographiques en précisant l'année d'édition, l'Éditeur ou le numéro ISBN."
+    },
+    {
+      "category": "Structure",
+      "severity": "MEDIUM",
+      "location": "Document",
+      "problem": "Présence de la mention générique/placeholder 'non spécifiée'.",
+      "recommendation": "Remplacer les mentions incomplètes 'non spécifiée' par des informations définitives."
+    },
+    {
+      "category": "Bloom",
+      "severity": "LOW",
+      "location": "AA6",
+      "problem": "Impossible d'extraire le verbe d'action initial dans AA6.",
+      "recommendation": "Faire commencer AA6 par un verbe d'action observable."
+    },
+    {
+      "category": "Qualité Linguistique",
+      "severity": "LOW",
+      "location": "Document",
+      "problem": "Phrases ou paragraphes identiques répétés plusieurs fois dans la fiche.",
+      "recommendation": "Supprimer les paragraphes dupliqués."
+    }
+  ],
+  "recommendations": [
+    "Remplacer les mentions incomplètes 'non spécifiée' par des informations définitives."
+  ]
+}

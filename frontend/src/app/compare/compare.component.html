@@ -13,12 +13,24 @@
             <button class="nav-btn" (click)="navigateTo('/translate')">🌐 Traduction</button>
             <button class="nav-btn" (click)="navigateTo('/audit')">🔍 Audit Fiche</button>
             <button class="nav-btn active">⚖️ Comparateur</button>
+            <button class="nav-btn" (click)="navigateTo('/chat')">💬 Chatbot</button>
         </nav>
 
         <button type="button" class="btn theme-toggle" (click)="toggleTheme()">
             <span *ngIf="themeService.isDarkMode">☀️ Mode clair</span>
             <span *ngIf="!themeService.isDarkMode">🌙 Mode sombre</span>
         </button>
+        <div class="topbar-user">
+            <button class="btn theme-toggle" (click)="toggleTheme()">
+                <span *ngIf="themeService.isDarkMode">☀️</span>
+                <span *ngIf="!themeService.isDarkMode">🌙</span>
+            </button>
+            <button class="user-avatar-btn" (click)="navigateTo('/profile')" title="Mon profil"
+                aria-label="Accéder au profil">
+                <span class="avatar-initials" *ngIf="auth.getCurrentUser() as u">{{ auth.getInitials(u) }}</span>
+                <span class="avatar-initials" *ngIf="!auth.getCurrentUser()">👤</span>
+            </button>
+        </div>
     </header>
 
     <main class="content">
@@ -236,55 +248,13 @@
                 </table>
             </div>
 
-            <!-- Bloc Diagnostic d'Extraction du Support de Cours -->
-            <div class="support-diagnostic-card"
-                *ngIf="singleReport.support_extraction_diagnostic && singleReport.support_extraction_diagnostic.files_provided > 0">
-
-                <!-- Alerte fidelity_warning -->
-                <div class="fidelity-alert-banner" *ngIf="singleReport.fidelity_warning">
-                    <span class="alert-icon">⚠️</span>
-                    <div class="alert-content">
-                        <strong>Alerte — Fidélité potentiellement non fiable</strong>
-                        <p>{{ singleReport.fidelity_warning }}</p>
-                    </div>
+            <!-- Alerte fidelity_warning (garde-fou de fiabilité) -->
+            <div class="fidelity-alert-banner" *ngIf="singleReport.fidelity_warning">
+                <span class="alert-icon">⚠️</span>
+                <div class="alert-content">
+                    <strong>Alerte — Fidélité potentiellement non fiable</strong>
+                    <p>{{ singleReport.fidelity_warning }}</p>
                 </div>
-
-                <!-- Résumé extraction -->
-                <div class="diagnostic-header">
-                    <h3>📁 Diagnostic d'extraction du support de cours</h3>
-                    <div class="diag-summary-chips">
-                        <span class="chip chip-info">{{ singleReport.support_extraction_diagnostic.files_provided }} fichier(s) fourni(s)</span>
-                        <span class="chip chip-ok">{{ singleReport.support_extraction_diagnostic.files_extracted_ok }} OK</span>
-                        <span class="chip chip-warn"
-                            *ngIf="singleReport.support_extraction_diagnostic.files_suspect > 0">
-                            ⚠️ {{ singleReport.support_extraction_diagnostic.files_suspect }} suspect(s)
-                        </span>
-                        <span class="chip chip-chars">{{ singleReport.support_extraction_diagnostic.total_chars | number }} caractères extraits</span>
-                    </div>
-                </div>
-
-                <!-- Tableau par fichier -->
-                <table class="diag-table" *ngIf="singleReport.support_extraction_diagnostic.per_file_details.length > 0">
-                    <thead>
-                        <tr>
-                            <th>Fichier source</th>
-                            <th>Caractères extraits</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let f of singleReport.support_extraction_diagnostic.per_file_details"
-                            [ngClass]="{'diag-row-ok': f.status === 'OK', 'diag-row-warn': f.status !== 'OK'}">
-                            <td class="diag-source">{{ f.source | slice:0:60 }}{{ f.source.length > 60 ? '…' : '' }}</td>
-                            <td class="diag-chars">{{ f.chars | number }}</td>
-                            <td>
-                                <span class="status-badge status-ok" *ngIf="f.status === 'OK'">✅ OK</span>
-                                <span class="status-badge status-vide" *ngIf="f.status === 'ECHEC_VIDE'">❌ Vide</span>
-                                <span class="status-badge status-suspect" *ngIf="f.status === 'SUSPECT_TROP_COURT'">⚠️ Trop court</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
 
             <!-- Bloc Dédié Taxonomie de Bloom (Demande explicite du prompt) -->

@@ -1,0 +1,40 @@
+{
+  "global_score": 97.0,
+  "structure_score": 100.0,
+  "learning_objectives_score": 100.0,
+  "bloom_score": 100.0,
+  "pedagogical_coherence_score": 100.0,
+  "language_score": 78.0,
+  "completeness_score": 92.0,
+  "errors_count": 3,
+  "high_severity_count": 0,
+  "medium_severity_count": 2,
+  "low_severity_count": 1,
+  "errors": [
+    {
+      "category": "Structure",
+      "severity": "MEDIUM",
+      "location": "Document",
+      "problem": "Présence de la mention générique/placeholder 'non spécifiée'.",
+      "recommendation": "Remplacer les mentions incomplètes 'non spécifiée' par des informations définitives."
+    },
+    {
+      "category": "Qualité Linguistique",
+      "severity": "MEDIUM",
+      "location": "Document",
+      "problem": "Présence de mots/expressions en anglais résiduel dans un document en français (and).",
+      "recommendation": "Traduire intégralement en français les termes anglais résiduels."
+    },
+    {
+      "category": "Qualité Linguistique",
+      "severity": "LOW",
+      "location": "Document",
+      "problem": "Phrases ou paragraphes identiques répétés plusieurs fois dans la fiche.",
+      "recommendation": "Supprimer les paragraphes dupliqués."
+    }
+  ],
+  "recommendations": [
+    "Remplacer les mentions incomplètes 'non spécifiée' par des informations définitives.",
+    "Traduire intégralement en français les termes anglais résiduels."
+  ]
+}

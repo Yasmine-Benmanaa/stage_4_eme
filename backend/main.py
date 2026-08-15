@@ -1,6 +1,8 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, JSONResponse
+from contextlib import asynccontextmanager
+import asyncio
 from pathlib import Path
 import io
 import re
@@ -21,7 +23,16 @@ from app.fiche_auditor import audit_fiche
 from app.model_comparator import compare_fiches, compare_batch
 from app.time_instrumenter import StageTimer
 
-app = FastAPI(title="SmartModuleGenerator API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        yield
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        pass
+
+
+app = FastAPI(title="SmartModuleGenerator API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -1036,3 +1047,176 @@ async def compare_models_batch_endpoint(
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MODULE RAG — CHATBOT PÉDAGOGIQUE (upload + questions + chat libre FR/EN)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+from app.rag_service import (
+    get_or_create_session,
+    get_session,
+    delete_session,
+    rag_answer,
+    rag_stream,
+    PREDEFINED_QUESTIONS,
+)
+from fastapi.responses import StreamingResponse
+
+
+SUPPORTED_RAG_EXT = {
+    ".pdf", ".docx", ".doc", ".pptx", ".ppt", ".txt", ".md", ".markdown",
+}
+
+
+@app.post("/api/rag/upload")
+async def rag_upload_endpoint(
+    files: List[UploadFile] = File(...),
+    session_id: Optional[str] = Form(None),
+):
+    """
+    Upload de fichiers dans la session RAG (fiches modules, supports de cours).
+
+    - Crée une nouvelle session si session_id est absent ou inconnu.
+    - Ajoute les fichiers à une session existante pour enrichir le contexte.
+    - Accepte : PDF, DOCX, PPTX, TXT, MD.
+    - Retourne le session_id à conserver côté client pour les appels /api/rag/chat.
+    """
+    store = get_or_create_session(session_id)
+    results = []
+    errors = []
+
+    for upload in files:
+        fname = upload.filename or "fichier_inconnu"
+        ext = Path(fname).suffix.lower()
+
+        if ext not in SUPPORTED_RAG_EXT:
+            errors.append({
+                "filename": fname,
+                "error": f"Format non supporté ({ext}). Acceptés : {', '.join(sorted(SUPPORTED_RAG_EXT))}",
+            })
+            continue
+
+        try:
+            raw_bytes = await upload.read()
+        except Exception as exc:
+            errors.append({"filename": fname, "error": f"Erreur de lecture : {exc}"})
+            continue
+
+        if not raw_bytes:
+            errors.append({"filename": fname, "error": "Fichier vide."})
+            continue
+
+        try:
+            n_chunks = store.add_file(fname, raw_bytes)
+            results.append({"filename": fname, "chunks": n_chunks, "status": "ok"})
+            print(f"[RAG] Uploaded: {fname} → {n_chunks} chunks (session {store.session_id})")
+        except Exception as exc:
+            import traceback
+            traceback.print_exc()
+            errors.append({"filename": fname, "error": str(exc)})
+
+    return JSONResponse({
+        "session_id": store.session_id,
+        "files_processed": len(results),
+        "files_failed": len(errors),
+        "results": results,
+        "errors": errors,
+        "store_info": store.info(),
+    })
+
+
+class RagChatRequest(BaseModel):
+    session_id: str
+    question: str
+    model: Optional[str] = None
+    stream: Optional[bool] = False
+
+
+@app.post("/api/rag/chat")
+async def rag_chat_endpoint(req: RagChatRequest):
+    """
+    Pose une question au chatbot RAG.
+
+    - Répond uniquement à partir des documents uploadés dans la session.
+    - Détecte automatiquement la langue (FR ou EN) et répond dans la même langue.
+    - Si stream=false : retourne { answer, session_id, sources }
+    - Si stream=true  : retourne un flux SSE text/event-stream
+    """
+    if not req.question or not req.question.strip():
+        raise HTTPException(status_code=400, detail="Question vide.")
+
+    store = get_session(req.session_id)
+    if store is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Session RAG '{req.session_id}' introuvable. Uploadez d'abord vos fichiers.",
+        )
+
+    # ── Mode streaming SSE ────────────────────────────────────────────────
+    if req.stream:
+        def _generate():
+            try:
+                for token in rag_stream(store, req.question.strip(), model=req.model):
+                    # Format SSE : "data: <token>\n\n"
+                    safe_token = token.replace("\n", "\\n")
+                    yield f"data: {safe_token}\n\n"
+                yield "data: [DONE]\n\n"
+            except Exception as exc:
+                yield f"data: [ERROR] {exc}\n\n"
+
+        return StreamingResponse(
+            _generate(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    # ── Mode non-streaming ────────────────────────────────────────────────
+    try:
+        answer = rag_answer(store, req.question.strip(), model=req.model)
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Erreur RAG : {exc}") from exc
+
+    # Sources utilisées
+    top_chunks = store.search(req.question.strip())
+    sources = list(dict.fromkeys(c.source for c in top_chunks))  # dédupliqué, ordre conservé
+
+    return JSONResponse({
+        "answer": answer,
+        "session_id": req.session_id,
+        "sources": sources,
+    })
+
+
+@app.get("/api/rag/questions")
+async def rag_predefined_questions():
+    """
+    Retourne la liste complète des questions prédéfinies (FR + EN),
+    organisées par catégorie : structure, bloom, content.
+    """
+    return JSONResponse({"questions": PREDEFINED_QUESTIONS})
+
+
+@app.get("/api/rag/session/{session_id}")
+async def rag_session_info(session_id: str):
+    """
+    Retourne les informations de la session RAG :
+    fichiers chargés, nombre de chunks, horodatages.
+    """
+    store = get_session(session_id)
+    if store is None:
+        raise HTTPException(status_code=404, detail=f"Session '{session_id}' introuvable.")
+    return JSONResponse(store.info())
+
+
+@app.delete("/api/rag/session/{session_id}")
+async def rag_delete_session(session_id: str):
+    """Supprime une session RAG et libère la mémoire."""
+    deleted = delete_session(session_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail=f"Session '{session_id}' introuvable.")
+    return JSONResponse({"deleted": True, "session_id": session_id})

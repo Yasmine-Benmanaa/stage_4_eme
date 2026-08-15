@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ThemeService } from '../services/theme.service';
 import { ApiService, TranslateResult } from '../services/api.service';
+import { AuthService } from '../services/auth.service';
+import { incrementStat, addActivityEntry } from '../profile/profile.component';
 import JSZip from 'jszip';
 
 /**
@@ -60,7 +62,8 @@ export class TranslateComponent {
   constructor(
     public themeService: ThemeService,
     private router: Router,
-    private api: ApiService
+    private api: ApiService,
+    public auth: AuthService
   ) { }
 
   toggleTheme(): void {
@@ -165,6 +168,8 @@ export class TranslateComponent {
       }
 
       this.translationReady = true;
+      incrementStat('translations');
+      addActivityEntry('🌐', 'Traduction FR→EN');
     } catch (err: any) {
       console.error(err);
       this.lastError =
